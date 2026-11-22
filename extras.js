@@ -210,9 +210,12 @@
         return h < 500 ? "At the pool: lowering the arm" : h < 1050 ? "At the pool: measuring depth" : h < 1400 ? "At the pool: reading the water color" : h < 1900 ? "At the pool: pumping a sample" : "At the pool: stowing the arm";
       }
       if (s.d < 150) return "Driving to the pool";
-      if (s.x < 170 && s.y > 50) return "Heading for the top wall";
-      if (s.x < 515) return "Following the top wall past the obstacles";
-      if (s.x < 640) return "Dropping to the limbo lane";
+      if (s.x < 205) return "Heading for column 1";
+      if (s.x < 215 && s.y > 110) return "Middle lane blocked: trying the top lane";
+      if (s.x < 362) return "Top lane open: through column 1";
+      if (s.x < 375) return "Column 2: its middle lane must be open";
+      if (s.x < 522) return "Through column 2, middle lane";
+      if (s.x < 640) return "Lining up with the limbo lane";
       if (s.x < 690) return "Driving under the limbo";
       return "Into the goal zone";
     };

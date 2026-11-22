@@ -143,25 +143,25 @@
             <text class="a-lab" x="20" y="380">START</text>
             <circle class="a-rip" cx="100" cy="100" r="34"><animate attributeName="r" values="34;34;34;70;34;34" keyTimes="0;.16;.2;.3;.3;1" dur="10s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0;.9;0;0;0" keyTimes="0;.16;.2;.3;.3;1" dur="10s" repeatCount="indefinite" /></circle>
             <circle class="a-pool" cx="100" cy="100" r="34" />
-            <g class="a-wall"><rect x="280" y="50" width="40" height="300" rx="4" /><rect x="440" y="50" width="40" height="300" rx="4" /><rect x="652" y="0" width="16" height="44" /><rect x="652" y="156" width="16" height="244" /></g>
-            <path class="a-ghost" d="M100,310 V160 L160,200 V41 Q160,25 200,25 H510 C560,25 560,100 600,100 H760" />
-            <path class="a-trail" d="M100,310 V160 L160,200 V41 Q160,25 200,25 H510 C560,25 560,100 600,100 H760" pathLength="1"><animate attributeName="stroke-dashoffset" values="1;.853;.853;0;0;0" keyTimes="0;.15;.32;.88;.94;1" dur="10s" repeatCount="indefinite" /><animate attributeName="opacity" values="1;1;1;1;1;0" keyTimes="0;.15;.32;.88;.94;1" dur="10s" repeatCount="indefinite" /></path>
+            <g class="a-wall"><rect x="280" y="150" width="40" height="100" rx="4" /><rect x="440" y="50" width="40" height="100" rx="4" /><rect x="440" y="250" width="40" height="100" rx="4" /><rect x="652" y="0" width="16" height="44" /><rect x="652" y="156" width="16" height="244" /></g>
+            <path class="a-ghost" d="M100,310 V160 L210,200 V100 H360 L370,200 H520 L600,100 H760" />
+            <path class="a-trail" d="M100,310 V160 L210,200 V100 H360 L370,200 H520 L600,100 H760" pathLength="1"><animate attributeName="stroke-dashoffset" values="1;.858;.858;0;0;0" keyTimes="0;.15;.32;.88;.94;1" dur="10s" repeatCount="indefinite" /><animate attributeName="opacity" values="1;1;1;1;1;0" keyTimes="0;.15;.32;.88;.94;1" dur="10s" repeatCount="indefinite" /></path>
             <text class="a-tag" x="150" y="112"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.15;.17;.3;.32;1" dur="10s" repeatCount="indefinite" />Sampling</text>
             <g class="a-bot">
-              <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" keyPoints="0;.147;.147;1;1;1" keyTimes="0;.15;.32;.88;.94;1" calcMode="linear"><mpath href="#otv-art-route" /></animateMotion>
+              <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" keyPoints="0;.142;.142;1;1;1" keyTimes="0;.15;.32;.88;.94;1" calcMode="linear"><mpath href="#otv-art-route" /></animateMotion>
               <animate attributeName="opacity" values="1;1;1;1;1;0" keyTimes="0;.15;.32;.88;.94;1" dur="10s" repeatCount="indefinite" />
               <rect class="a-wheel" x="-16" y="-27" width="22" height="8" rx="2" /><rect class="a-wheel" x="-16" y="19" width="22" height="8" rx="2" />
               <rect class="a-body" x="-24" y="-21" width="48" height="42" rx="6" />
               <rect class="a-aruco" x="-12" y="-12" width="24" height="24" /><rect class="a-aruco-in" x="-7" y="-7" width="7" height="7" /><rect class="a-aruco-in" x="2" y="0" width="5" height="7" />
               <path class="a-arm" d="M24,0 H40" />
             </g>
-            <path id="otv-art-route" d="M100,310 V160 L160,200 V41 Q160,25 200,25 H510 C560,25 560,100 600,100 H760" fill="none" stroke="none" />
+            <path id="otv-art-route" d="M100,310 V160 L210,200 V100 H360 L370,200 H520 L600,100 H760" fill="none" stroke="none" />
           </svg></div>
           <span class="card-ref" aria-hidden="true">U2</span>
           <h3>ENES100 OTV</h3>
           <p class="card-meta">Fall 2026 · Electrical and navigation lead, eight-person team</p>
-          <p class="card-lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it follows the wall past the obstacles and drives under the limbo to the goal.</p>
-          <dl class="card-specs"><div><dt>40/40</dt><dd>simulator runs passed</dd></div><div><dt>1,620</dt><dd>lines of firmware</dd></div></dl>
+          <p class="card-lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
+          <dl class="card-specs"><div><dt>3/3</dt><dd>simulator runs passed</dd></div><div><dt>1,620</dt><dd>lines of firmware</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
       </li>

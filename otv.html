@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ENES100 OTV, Micah Andelman</title>
-<meta name="description" content="An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it follows the wall past the obstacles and drives under the limbo to the goal.">
+<meta name="description" content="An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.">
 <link rel="canonical" href="https://meandelman.com/otv">
 <meta property="og:url" content="https://meandelman.com/otv">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ENES100 OTV, Micah Andelman">
-<meta property="og:description" content="An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it follows the wall past the obstacles and drives under the limbo to the goal.">
+<meta property="og:description" content="An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.">
 <meta property="og:image" content="https://meandelman.com/og-otv.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -83,10 +83,10 @@
     </div>
     <p class="glance-skip"><a href="#otv-parts">Skip the 3D tour</a></p>
     <div class="p-body">
-      <p class="lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it follows the wall past the obstacles and drives under the limbo to the goal.</p>
+      <p class="lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
       <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I test everything in ENES100's browser simulator first, and a single build flag switches the same code between the simulator and the real robot.</p>
       <dl class="specs">
-        <div><dt>40/40</dt><dd>randomized simulator runs passed</dd></div>
+        <div><dt>3/3</dt><dd>randomized simulator runs passed</dd></div>
         <div><dt>1,620</dt><dd>lines of firmware</dd></div>
       </dl>
     </div>
@@ -356,13 +356,13 @@ const int  MAX_PWM      = 153;</code></template>
           <li><span class="o3-n">01 / 08</span><h3>Start</h3><p>It starts in a random square, A or B, facing a random way. An overhead camera finds the ArUco marker on top and sends position and heading over Wi-Fi. If that signal drops out, the robot stops and waits for it.</p></li>
           <li><span class="o3-n">02 / 08</span><h3>To the pool</h3><p>It turns in place to face the pool, with wheel speed proportional to how far off its heading is, then drives at it. It has to stop within 150 mm of the edge.</p></li>
           <li><span class="o3-n">03 / 08</span><h3>Sample</h3><p>The arm comes down one degree at a time. The HC-SR04 pings the water several times and keeps the median for the depth. The color sensor calls the water polluted if any channel sees a strong non-black color. The pump pulls at least 20 mL up the hose.</p></li>
-          <li><span class="o3-n">04 / 08</span><h3>Back off</h3><p>Arm up. It backs away from the pool and turns toward the top wall.</p></li>
-          <li><span class="o3-n">05 / 08</span><h3>To the wall</h3><p>Up to the top wall, then along it, 12.5 cm off. The front HC-SR04 watches ahead the whole way.</p></li>
-          <li><span class="o3-n">06 / 08</span><h3>Obstacles</h3><p>Along the wall past both obstacle rows. Underneath: a worm-gear motor for each wheel in a printed mount, the rear caster and the front HC-SR04, which only calls an obstacle after several close pings in a row.</p></li>
+          <li><span class="o3-n">04 / 08</span><h3>Back off</h3><p>Arm up. It backs away from the pool and heads for the first column of obstacles.</p></li>
+          <li><span class="o3-n">05 / 08</span><h3>Look</h3><p>Vision parks it in a lane 35 cm short of the column, facing straight down it. The front HC-SR04 takes the median of several pings. Anything closer than 55 cm means the lane is blocked, so it moves to the next lane and looks again.</p></li>
+          <li><span class="o3-n">06 / 08</span><h3>Obstacles</h3><p>Through the open lane. There are three obstacles in three rows, at most one per row, so a lane blocked at the first column is open at the second, and it goes straight there. Underneath: a worm-gear motor for each wheel in a printed mount, the rear caster and the front HC-SR04, which stops it if anything turns up while it passes.</p></li>
           <li><span class="o3-n">07 / 08</span><h3>Limbo</h3><p>Down into the 56 cm limbo lane and under the bar, which clears the floor by 18.4 cm.</p></li>
-          <li><span class="o3-n">08 / 08</span><h3>Goal</h3><p>In the goal zone. In 40 randomized simulator runs it never went more than 1 mm past a wall and cleared the obstacles by 1.6 to 2 cm.</p></li>
+          <li><span class="o3-n">08 / 08</span><h3>Goal</h3><p>In the goal zone. In randomized simulator runs, each with a different obstacle layout, it reached the goal every time and stayed at least 13 cm from every obstacle.</p></li>
         </ol>
-        <div class="o3-bar" aria-hidden="true"><span>Start</span><span>Pool</span><span>Sample</span><span>Back off</span><span>Wall</span><span>Obstacles</span><span>Limbo</span><span>Goal</span></div>
+        <div class="o3-bar" aria-hidden="true"><span>Start</span><span>Pool</span><span>Sample</span><span>Back off</span><span>Look</span><span>Obstacles</span><span>Limbo</span><span>Goal</span></div>
         <button type="button" class="o3r-replay">Replay, other start</button>
         <button type="button" class="o3r-skip">Skip the run</button>
         <p class="o3r-hint" aria-live="polite"></p>
@@ -372,7 +372,7 @@ const int  MAX_PWM      = 153;</code></template>
     <p class="o3r-note"></p>
     <figure class="arena" id="otv-route">
       <svg viewBox="0 0 880 476" role="img" aria-labelledby="arena-t">
-        <title id="arena-t">Top-down map of the 4 by 2 meter ENES100 arena with the route the OTV drives: start square, mission site, up to the top wall, along it past two obstacle rows, then down through the limbo to the goal.</title>
+        <title id="arena-t">Top-down map of the 4 by 2 meter ENES100 arena with the route the OTV drives: start square, mission site, a look down the middle lane of the first obstacle column, which is blocked, through the top lane instead, through the middle lane of the second column, then under the limbo to the goal.</title>
         <defs>
           <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" /></pattern>
           <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto"><line x1="5" y1="0" x2="5" y2="10" /></marker>
@@ -390,20 +390,18 @@ const int  MAX_PWM      = 153;</code></template>
             <g class="site"><circle class="ring" cx="100" cy="300" r="34" /><circle class="rip" cx="100" cy="300" r="34" /><circle class="rip two" cx="100" cy="300" r="34" /><circle class="dot" cx="100" cy="300" r="3" /></g>
           </g>
           <g class="keepout">
-            <rect x="280" y="50" width="40" height="300" /><rect x="440" y="50" width="40" height="300" />
+            <rect x="280" y="150" width="40" height="100" /><rect x="440" y="50" width="40" height="100" /><rect x="440" y="250" width="40" height="100" />
             <rect x="652" y="0" width="16" height="44" /><rect x="652" y="156" width="16" height="244" />
           </g>
           <g class="posts"><rect x="649" y="40" width="22" height="8" rx="2" /><rect x="649" y="152" width="22" height="8" rx="2" /></g>
 
           <g class="dimn" aria-hidden="true">
-            <path d="M380,2 V48" marker-start="url(#tick)" marker-end="url(#tick)" />
-            <text x="388" y="46">25 cm</text>
             <path d="M630,44 V156" marker-start="url(#tick)" marker-end="url(#tick)" />
             <text x="624" y="140" text-anchor="end">56 cm</text>
           </g>
 
-          <path class="route ghost" id="route-a" d="M100,260 V160 V180 L160,200 V41 Q160,25 200,25 H510 C560,25 560,100 600,100 H760" />
-          <path class="route ghost" id="route-b" d="M100,140 V240 V220 L160,200 V41 Q160,25 200,25 H510 C560,25 560,100 600,100 H760" />
+          <path class="route ghost" id="route-a" d="M100,260 V160 V180 L210,200 V100 H360 L370,200 H520 L600,100 H760" />
+          <path class="route ghost" id="route-b" d="M100,140 V240 V220 L210,200 V100 H360 L370,200 H520 L600,100 H760" />
           <path class="route glow" />
           <path class="route trail" />
 
@@ -438,7 +436,7 @@ const int  MAX_PWM      = 153;</code></template>
         </g>
       </svg>
       <figcaption>
-        <p>The route my code drives in ENES100's simulator, drawn to scale on the 4 × 2 m arena. The robot starts in a random square and samples the pool in the other one. It then drives up to the top wall, follows it through the 25 cm gap past both rows of obstacles, and cuts down to the limbo lane to reach the goal. I checked 40 randomized runs against the robot's footprint. It never went more than 1 mm past a wall, and it cleared the obstacles by 1.6 to 2 cm.</p>
+        <p>The route my code drives in ENES100's simulator, drawn to scale on the 4 × 2 m arena. The robot starts in a random square and samples the pool in the other one. At each column of obstacles it stops in a lane and checks it with the front ultrasonic sensor. Here the middle lane of the first column is blocked, so it moves up and takes the top lane. Each row holds exactly one obstacle, so the middle lane must be open at the second column. Then it lines up with the limbo lane and drives to the goal. I checked randomized runs, each with a different obstacle layout, against the robot's footprint. It finished every one and stayed at least 13 cm from every obstacle.</p>
         <button type="button" class="replay">Replay</button>
       </figcaption>
     </figure>
