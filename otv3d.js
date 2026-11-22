@@ -910,7 +910,7 @@ async function course(sec, routes) {
     }
     const x = (i) => R.pts[i][0];
     const firstAfter = (from, test) => { for (let i = from; i < n; i++) if (test(i)) return i; return n - 1; };
-    const iWall = firstAfter(SAMPLE_AT + 5, (i) => Math.abs(x(i) - 160) < 0.6); // the turn toward the top wall
+    const iWall = firstAfter(SAMPLE_AT + 5, (i) => Math.abs(x(i) - 160) < 0.6); // on the way to the first scan point
     R.phase = [0, 30, SAMPLE_AT, SAMPLE_AT + 0.001, iWall, firstAfter(iWall, (i) => x(i) >= 230), firstAfter(iWall, (i) => x(i) >= 500), firstAfter(iWall, (i) => x(i) >= 700)];
     // where the arm reaches when the robot stops to sample: 16 cm ahead of the axle, the CAD's pool spot
     const a = R.head[SAMPLE_AT] * Math.PI / 180, p = R.pts[SAMPLE_AT];
@@ -979,17 +979,18 @@ async function course(sec, routes) {
   block(-WT, -WT, 4 + WT, 0, WH, wallMat); block(-WT, 2, 4 + WT, 2 + WT, WH, wallMat);
   block(-WT, 0, 0, 2, WH, wallMat); block(4, 0, 4 + WT, 2, WH, wallMat);
   // obstacle rows and the limbo, from the 2D map
-  // each row is drawn as three foam blocks with hairline gaps; the route and the sonar use the whole row
-  [[280, 320], [440, 480]].forEach(([x0, x1]) => [0, 1, 2].forEach((k) => block(x0 * U, (50 + k * 100) * U + 0.002, x1 * U, (150 + k * 100) * U - 0.002, 0.16, foamMat)));
+  // one obstacle per row, as on the 2D map: column 1 blocks the middle lane, column 2 the top and bottom
+  const OBST = [[280, 150, 320, 250], [440, 50, 480, 150], [440, 250, 480, 350]];
+  OBST.forEach(([x0, z0, x1, z1]) => block(x0 * U, z0 * U, x1 * U, z1 * U, 0.16, foamMat));
   block(652 * U, 0, 668 * U, 44 * U, 0.08, woodMat); block(652 * U, 156 * U, 668 * U, 2, 0.08, woodMat);
   const LB = 0.184 + 0.0125; // rod centre: 18.4 cm clearance under a 2.5 cm rod (Arena Details)
   block(649 * U, 40 * U, 671 * U, 48 * U, LB + 0.02, darkMat); block(649 * U, 152 * U, 671 * U, 160 * U, LB + 0.02, darkMat);
   const barM = new Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, (152 - 48) * U, 20), darkMat);
   barM.rotation.x = Math.PI / 2; barM.position.set(660 * U, LB, 100 * U); arena.add(barM);
 
-  // what the front ultrasonic can see (x0, z0, x1, z1): walls, obstacle rows, limbo side walls
+  // what the front ultrasonic can see (x0, z0, x1, z1): walls, obstacles, limbo side walls
   const solids = [[-WT, -WT, 4 + WT, 0], [-WT, 2, 4 + WT, 2 + WT], [-WT, 0, 0, 2], [4, 0, 4 + WT, 2],
-    [280 * U, 50 * U, 320 * U, 350 * U], [440 * U, 50 * U, 480 * U, 350 * U], [652 * U, 0, 668 * U, 44 * U], [652 * U, 156 * U, 668 * U, 2]];
+    ...OBST.map((r) => r.map((v) => v * U)), [652 * U, 0, 668 * U, 44 * U], [652 * U, 156 * U, 668 * U, 2]];
   const rayHit = (ox, oz, dx, dz) => { // nearest hit along a ray in the floor plane (slab method)
     let best = Infinity;
     solids.forEach(([x0, z0, x1, z1]) => {
@@ -1101,13 +1102,13 @@ async function course(sec, routes) {
       return R.T - OUTRO;
     };
     const h0 = R.segs[0].hold;
-    // chapter start times: Start, To the pool, Sample, Back off, To the wall, Obstacles, Limbo, Goal, end
+    // chapter start times: Start, To the pool, Sample, Back off, Look, Obstacles, Limbo, Goal, end
     R.tb = [0, INTRO + 0.6, h0, h0 + HOLD, tAt(turn), tAt(wall), tAt(limbo), tAt(goal), R.T];
   });
   // Scroll moves the robot between stops. At a stop (the pool, the underside, the limbo) the moment plays
   // out at its own pace once you get there, even if you stop scrolling; scrolling faster pushes it
   // along, scrolling back rewinds it, and coming back down later plays it again. Nothing locks.
-  // Share of the scroll per chapter: Start, To the pool, Sample, Back off, To the wall, Obstacles, Limbo, Goal
+  // Share of the scroll per chapter: Start, To the pool, Sample, Back off, Look, Obstacles, Limbo, Goal
   const WEIGHTS = [0.5, 0.7, 1.4, 0.5, 0.5, 1.6, 1.1, 0.8];
   const STOPS = new Set([2, 5, 6]);
   const WSUM = WEIGHTS.reduce((a, b) => a + b, 0);
@@ -1181,14 +1182,14 @@ async function course(sec, routes) {
       [[0, -0.061, 0.135], "Color sensor: a strong non-black color = polluted"],
       [[-0.014, -0.1, 0.146], "Pump: 5 V, switched by a MOSFET on D10"]],
     back: [[[0, -0.01, 0.11], "Arm up first, so it clears the rim"],
-      [[0, -0.045, -0.04], "Backs straight out, then turns for the top wall"]],
+      [[0, -0.045, -0.04], "Backs straight out, then heads for column 1"]],
     under: [[[0, -0.064, 0.02], "Tenergy 9.6 V NiMH pack: both drivers, the 5 V converter and the Arduino's VIN"],
       [[0.046, -0.06, 0.062], "DRV8871 driver per motor, on D3 D5 and D6 D9"],
       [[-0.083, -0.08, 0.04], "JGY370 worm-gear motor, one per wheel"],
       [[0, -0.118, -0.046], "Rear caster on a spacer"],
       [[0, -0.068, 0.084], "Front HC-SR04 on D2 A4"]],
-    ahead: [[[0, -0.045, -0.01], "Rides the top wall, 12.5 cm off, outside the obstacle rows"],
-      [[0, -0.068, 0.084], "Front sonar: an obstacle only after several close pings in a row"]],
+    ahead: [[[0, -0.045, -0.01], "One obstacle per row: blocked at column 1 means open here"],
+      [[0, -0.068, 0.084], "Front sonar: under 55 cm at the scan point = lane blocked"]],
     limbo: [[[0, 0.0, 0.0], "About 16 cm tall under an 18.4 cm bar"],
       [[0, -0.01, 0.11], "Arm held low for the bar"]],
   };
@@ -1500,7 +1501,7 @@ async function course(sec, routes) {
     const lines = [`Vision   x ${(mx * U).toFixed(2)} m  y ${((400 - my) * U).toFixed(2)} m  θ ${Math.round(((-headDeg % 360) + 540) % 360 - 180)}°`];
     lines.push(`Front    ${ahead < 4 ? (ahead * 100).toFixed(0) + " cm" : "no echo, clear"}`);
     if (atPoolNow) lines.push(h < 1.4 ? "Arm      lowering, 1° steps" : h < 3.6 ? "Depth    pinging, keeping the median" : h < 5 ? "Color    no strong color: clean" : h < 7.8 ? "Pump     on, D10" : "Arm      raising");
-    else lines.push(ph <= 1 ? "Target   the pool" : ph >= 7 ? "Target   goal zone" : ph >= 6 ? "Target   limbo lane" : "Target   top wall, then goal");
+    else lines.push(ph <= 1 ? "Target   the pool" : ph >= 7 ? "Target   goal zone" : ph >= 6 ? "Target   limbo lane" : "Target   an open lane");
     const txt = lines.join("\n");
     if (txt !== hudText) { hudText = txt; hud.textContent = txt; }
     if (hint) {
