@@ -190,7 +190,7 @@
       <figcaption>
         <p class="cap" data-default="Select a part to see what it does, how it is wired and the code that runs it.">Select a part to see what it does, how it is wired and the code that runs it.</p>
         <template data-k="vision">The arena's overhead camera reads an ArUco marker on top of the robot and sends its position and heading over Wi-Fi. Every navigation decision uses that position.</template>
-        <template data-k="front">Watches for obstacles ahead so the robot can steer around them. Each reading is the median of several pings, so a single bad echo will not stop the robot.</template>
+        <template data-k="front">Finds the pool by sweeping across the mission square, then checks each lane through the obstacles before the robot commits to it. Each reading is the median of several pings, so a single bad echo will not fool it.</template>
         <template data-k="depth">Points down at the water from a known height. The depth is that height minus the distance to the surface.</template>
         <template data-k="color">Reads the water's color through filtered channels to check for pollution. It uses six pins, more than any other part.</template>
         <template data-k="mcu">The same C++ runs on the real robot and in ENES100's browser simulator, chosen by a build flag. GitHub Actions compiles both versions on every push.</template>
@@ -354,7 +354,7 @@ const int  MAX_PWM      = 153;</code></template>
         <p class="o3r-hud" aria-hidden="true"></p>
         <ol class="o3-steps">
           <li><span class="o3-n">01 / 08</span><h3>Start</h3><p>It starts in a random square, A or B, facing a random way. An overhead camera finds the ArUco marker on top and sends position and heading over Wi-Fi. If that signal drops out, the robot stops and waits for it.</p></li>
-          <li><span class="o3-n">02 / 08</span><h3>To the pool</h3><p>It turns in place to face the pool, with wheel speed proportional to how far off its heading is, then drives at it. It has to stop within 150 mm of the edge.</p></li>
+          <li><span class="o3-n">02 / 08</span><h3>To the pool</h3><p>Vision gets it to 25 cm from the square's center, but the pool can sit 5 cm off center and the arm has to land within about 3 cm. So it sweeps the front HC-SR04 across the square and takes the closest echoes as the pool. It turns to face them and creeps forward until the sensor reads the rim 35 mm away.</p></li>
           <li><span class="o3-n">03 / 08</span><h3>Sample</h3><p>The arm comes down one degree at a time. The HC-SR04 pings the water several times and keeps the median for the depth. The color sensor calls the water polluted if any channel sees a strong non-black color. The pump pulls at least 20 mL up the hose.</p></li>
           <li><span class="o3-n">04 / 08</span><h3>Back off</h3><p>Arm up. It backs away from the pool and heads for the first column of obstacles.</p></li>
           <li><span class="o3-n">05 / 08</span><h3>Look</h3><p>Vision parks it in a lane 35 cm short of the column, facing straight down it. The front HC-SR04 takes the median of several pings. Anything closer than 55 cm means the lane is blocked, so it moves to the next lane and looks again.</p></li>
