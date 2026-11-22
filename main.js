@@ -1,5 +1,8 @@
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// iOS Safari ignores user-scalable=no in the viewport tag; cancelling its gesture events stops pinch-zoom.
+["gesturestart", "gesturechange", "gestureend"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+
 // Diagram blocks: screen readers announce the visible text (name, detail, designator), so the
 // accessible name always matches what's on screen. The short name stays in data-name.
 document.querySelectorAll(".blk[aria-label]").forEach((b) => {
