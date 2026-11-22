@@ -57,6 +57,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+/* Phones: no pinch-zoom or sideways drift; the page only scrolls down. clip (not hidden) keeps position: sticky working. Diagram boxes still scroll sideways on their own. */
+html, body { overflow-x: clip; }
+html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
