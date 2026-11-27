@@ -391,7 +391,7 @@ onScroll();
   const stops = [...document.querySelectorAll(".project :is(h1, h2), .work h2, .experience h2, .contact h2")];
   if (!hero || !line || !stops.length) return;
   const sections = [...document.querySelectorAll(".project, .work, .experience, .contact")];
-  let svg, base, drawn, len = 0, vias = [], pts = [], branches = [];
+  let svg, base, drawn, len = 0, vias = [], pts = [], branches = [], need = 0;
 
   const build = () => {
     svg?.remove();
@@ -427,6 +427,7 @@ onScroll();
       fill.style.strokeDasharray = `${bl} ${bl}`;
       return { y: bys[i], bl, fill, tee: g.querySelector(".tee"), end: g.querySelector(".bend") };
     });
+    need = Math.max(end, bys[bys.length - 1] + innerHeight * 0.35);
     document.documentElement.classList.add("mtrace-on");
     update();
   };
@@ -453,7 +454,13 @@ onScroll();
   const update = () => {
     queued = false;
     if (!svg) return;
-    const target = scrollY + innerHeight * 0.6;
+    let target = scrollY + innerHeight * 0.6;
+    // The last section sits too close to the page's end for the scroll point to get far enough past it,
+    // so its wire never filled to the right edge. Over the last screen of scroll, push the point ahead
+    // so everything is fully drawn exactly when the page bottoms out.
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const short = need - (maxScroll + innerHeight * 0.6);
+    if (short > 0) target += short * Math.min(1, Math.max(0, 1 - (maxScroll - scrollY) / innerHeight));
     drawn.style.strokeDashoffset = len - lengthAtY(target);
     vias.forEach((g, i) => g.classList.toggle("lit", pts[i] <= target));
     // Copper runs across a section's wire over the next third of a screen after the trace reaches it.

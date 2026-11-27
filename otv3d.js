@@ -2341,14 +2341,15 @@ if (cardEls.length && GL && !REDUCED) {
   let lastScroll = -1e9;
   addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
   const scrolling = () => performance.now() - lastScroll < 160;
-  // About 30 fps while on screen and still, 15 while scrolling, nothing off screen. Two cards share the
-  // GPU (often an integrated one) with the page, and their clocks run on time, so a lower rate only means
-  // fewer steps, not slower motion. One frame is drawn right away, in the idle slot the card is built in,
-  // so shaders compile then.
+  // Up to 60 fps while on screen and still, 30 while scrolling, nothing off screen. The cards share one
+  // WebGL context, so this is affordable; 30/15 looked choppy. The thresholds sit 2 ms under the frame
+  // time so pacing stays even on 60, 120, 144 and 165 Hz screens (the same number of display frames
+  // apart every time, instead of alternating). One frame is drawn right away, in the idle slot the card
+  // is built in, so shaders compile then.
   const cardLoop = (sec, frame) => {
     let last = -1e9;
     loopWhileVisible(sec, (t) => {
-      if (t - last < (scrolling() ? 64 : 31)) return;
+      if (t - last < (scrolling() ? 1000 / 30 - 2 : 1000 / 60 - 2)) return;
       last = t; frame(t);
     });
   };
