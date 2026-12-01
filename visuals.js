@@ -980,8 +980,8 @@
     const pulse = svgEl("path", { class: "ct-pulse", pathLength: "1000" }, svg);
     const vias = [0, 1, 2, 3].map(() => {
       const g = svgEl("g", { class: "ct-via" }, svg);
-      svgEl("circle", { r: "4.6" }, g);
-      svgEl("circle", { r: "1.9", class: "ct-hole" }, g);
+      svgEl("circle", { r: "3.8" }, g);
+      svgEl("circle", { r: "1.6", class: "ct-hole" }, g);
       return g;
     });
     a.appendChild(svg);
@@ -1014,8 +1014,8 @@
           const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
           a.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
           a.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-          a.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
-          a.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+          a.style.setProperty("--rx", ((0.5 - py) * 2.5).toFixed(2) + "deg");
+          a.style.setProperty("--ry", ((px - 0.5) * 3.5).toFixed(2) + "deg");
           a.classList.add("tilt-on");
         });
       });
