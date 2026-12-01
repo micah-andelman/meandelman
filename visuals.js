@@ -971,6 +971,34 @@
     });
   });
 
+  // ------------------------------------------------------------ Project cards
+  // Each home card tilts a few degrees toward the pointer, with a soft shine where the pointer is.
+  if (FINE.matches && !REDUCED) {
+    $$(".card > a").forEach((a) => {
+      const shine = document.createElement("i");
+      shine.className = "card-shine";
+      shine.setAttribute("aria-hidden", "true");
+      a.appendChild(shine);
+      let raf = 0;
+      a.addEventListener("pointermove", (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = a.parentNode.getBoundingClientRect(); // the untilted list item, so the tilt doesn't feed back
+          const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          a.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          a.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          a.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
+          a.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+          a.classList.add("tilt-on");
+        });
+      });
+      a.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(raf);
+        a.classList.remove("tilt-on");
+      });
+    });
+  }
+
   // ------------------------------------------------------------ Cursor lighting
   // A highlight follows the pointer across diagrams, like a board under a lamp.
   if (FINE.matches && !REDUCED) {
