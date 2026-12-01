@@ -806,29 +806,3 @@ const lenis = (() => {
   const r = row.getBoundingClientRect(), c = cur.getBoundingClientRect();
   row.scrollLeft = Math.max(0, c.left - r.left - (r.width - c.width) / 2);
 })();
-
-// ---------------------------------------------------------------- photo gallery
-// The OTV photos scroll sideways (swipe, trackpad or the arrow buttons), snapping one photo at a time.
-document.querySelectorAll(".ph-gal").forEach((gal) => {
-  const strip = gal.querySelector(".ph-grid"), nav = gal.querySelector(".ph-nav");
-  const figs = [...strip.children], prev = nav.querySelector(".ph-prev"), next = nav.querySelector(".ph-next"), count = nav.querySelector(".ph-count");
-  // the photo whose left edge is nearest the strip's left edge is the current one
-  const at = () => { let k = 0, best = Infinity; figs.forEach((f, i) => { const d = Math.abs(f.offsetLeft - figs[0].offsetLeft - strip.scrollLeft); if (d < best) { best = d; k = i; } }); return k; };
-  const go = (k) => strip.scrollTo({ left: figs[Math.max(0, Math.min(figs.length - 1, k))].offsetLeft - figs[0].offsetLeft });
-  const update = () => {
-    const end = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 4;
-    count.textContent = `${end ? figs.length : at() + 1} of ${figs.length}`;
-    prev.disabled = strip.scrollLeft < 4;
-    next.disabled = end;
-    nav.hidden = strip.scrollWidth <= strip.clientWidth + 4;
-  };
-  prev.addEventListener("click", () => go(at() - 1));
-  next.addEventListener("click", () => go(at() + 1));
-  strip.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
-  });
-  strip.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
-  new ResizeObserver(update).observe(strip);
-  update();
-});
