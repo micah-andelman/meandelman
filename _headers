@@ -22,10 +22,6 @@
 /img/*
   Cache-Control: public, max-age=2592000
 
-# The résumé keeps its name across updates, so browsers check for a new copy every time.
-/micahandelman-resume.pdf
-  Cache-Control: public, max-age=0, must-revalidate
-
 # The robot model's name doesn't change when it's updated, so a day rather than a year.
 /models/*
   Cache-Control: public, max-age=86400
