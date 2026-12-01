@@ -30,6 +30,10 @@ for page in index.html buildfest.html otv.html brimcam.html pluto.html 404.html;
     sed -i "s#<template data-k=\"$k\">#<template data-k=\"$k\" data-photo=\"$f\">#" "dist/$page"
   done
 done
+# The résumé keeps its name, so its links carry a content hash: the domain lets browsers keep
+# PDFs for 4 hours, and a new hash makes them fetch an updated copy right away.
+rpdf=$(md5sum micahandelman-resume.pdf | cut -c1-8)
+sed -i "s#micahandelman-resume.pdf\"#micahandelman-resume.pdf?v=$rpdf\"#g" dist/*.html
 # This month's revision letter and date in every title block.
 python stamp.py
 # Minify the shipped CSS and JS (sources stay readable in the repo).
