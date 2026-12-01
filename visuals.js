@@ -166,7 +166,8 @@
   const silk = document.createElement("div");
   silk.className = "silk";
   silk.setAttribute("aria-hidden", "true");
-  silk.innerHTML = '<i class="mh tl"></i><i class="mh tr"></i><i class="fid"></i><span class="silk-id">MA-01</span><span class="silk-rev">Rev C, College Park, MD</span>';
+  silk.innerHTML = '<i class="mh tl"></i><i class="mh tr"></i><i class="fid"></i><span class="silk-id">MA-01</span><span class="silk-rev"></span>';
+  silk.querySelector(".silk-rev").textContent = `Rev ${$(".titleblock .rev")?.textContent.trim() || "C"}, College Park, MD`;
   hero.prepend(silk);
   const net = svgEl("svg", { class: "hero-nets", "aria-hidden": "true" });
   hero.appendChild(net);

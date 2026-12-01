@@ -28,6 +28,8 @@ for page in index.html buildfest.html otv.html brimcam.html pluto.html 404.html;
     sed -i "s#<template data-k=\"$k\">#<template data-k=\"$k\" data-photo=\"$f\">#" "dist/$page"
   done
 done
+# This month's revision letter and date in every title block.
+python stamp.py
 # Minify the shipped CSS and JS (sources stay readable in the repo).
 for f in layout.js main.js extras.js visuals.js otv3d.js styles.css; do npx -y esbuild@0.24.2 "$f" --minify --log-level=warning --outfile="dist/$f" --allow-overwrite; done
 npx wrangler pages deploy dist --project-name meandelman --branch main --commit-dirty=true
