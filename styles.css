@@ -1832,11 +1832,13 @@ picture { display: contents; }
 .card > a, .card-win > a { box-shadow: none; }
 /* the trace (drawn by visuals.js): 45-degree corners, a via at each, a pulse of current on hover.
    Until the script runs (or without it) a plain copper border stands in. */
-.card > a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; border: 2px solid var(--copper); pointer-events: none; }
+.card > a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; border: 2px solid color-mix(in srgb, var(--copper) 28%, var(--rule)); pointer-events: none; }
 .card > a:has(.card-trace)::after { display: none; }
 .card-trace { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.card-trace .ct-line { fill: none; stroke: var(--copper); stroke-width: 2.5; stroke-linejoin: round; }
-.card-trace .ct-via circle { fill: var(--copper); }
+/* at rest the trace sits under solder mask: a dim line, with only the vias' rings showing bare copper */
+.card-trace .ct-line { fill: none; stroke: color-mix(in srgb, var(--copper) 28%, var(--rule)); stroke-width: 2; stroke-linejoin: round; transition: stroke .35s; }
+.card > a:is(:hover, :focus-visible) .ct-line { stroke: color-mix(in srgb, var(--copper) 70%, var(--rule)); }
+.card-trace .ct-via circle { fill: color-mix(in srgb, var(--copper) 80%, var(--rule)); }
 .card-trace .ct-via .ct-hole { fill: var(--board); }
 .card-trace .ct-pulse { fill: none; stroke: color-mix(in srgb, var(--copper) 35%, #fff4e0); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 70 930; stroke-dashoffset: 1000; opacity: 0; transition: opacity .3s;
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--copper) 80%, transparent)); }
