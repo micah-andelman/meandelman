@@ -1239,7 +1239,29 @@ html.o3r-on #otv-route { display: none; }
    While it's live the 2D cap drawing and its parts key step aside on screen; print and the
    fallbacks keep the 2D drawing. */
 .o3c { display: none; }
-.o3c.o3-live { display: block; height: calc(var(--o3h) * 4); margin-top: 0; }
+.o3c.o3-live { display: block; height: calc(var(--o3h) * 7.5); margin-top: 0; }
+@media screen and (max-width: 760px) { .o3c.o3-live { height: calc(var(--o3h) * 6); } }
+.o3c-vid { position: absolute; inset: 0; background: #000; opacity: 0; visibility: hidden; transition: opacity .25s .2s, visibility 0s .45s; pointer-events: none; }
+.o3c-vid.on { opacity: 1; visibility: visible; transition: opacity .25s .2s, visibility 0s; }
+.o3c-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the brim camera's viewfinder: corner marks, a focus box that locks, a darkened edge */
+.o3c-hud { --in: clamp(18px, 4vw, 56px); position: absolute; inset: 0; opacity: 0; pointer-events: none; color: #fff; background: radial-gradient(ellipse at 50% 55%, transparent 52%, rgb(0 0 0 / .5) 100%); }
+.o3c-hud i { position: absolute; width: 30px; height: 30px; border: solid currentColor; border-width: 2px 0 0 2px; opacity: .9; filter: drop-shadow(0 0 2px rgb(0 0 0 / .5)); }
+.o3c-hud i:nth-child(1) { top: 88px; left: var(--in); }
+.o3c-hud i:nth-child(2) { top: 88px; right: var(--in); transform: scaleX(-1); }
+.o3c-hud i:nth-child(3) { bottom: var(--in); left: var(--in); transform: scaleY(-1); }
+.o3c-hud i:nth-child(4) { bottom: var(--in); right: var(--in); transform: scale(-1); }
+.o3c-hud b { position: absolute; left: 50%; top: 52%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .75; transform: scale(1.35); transition: transform .28s cubic-bezier(.2, .8, .2, 1), color .2s, opacity .2s; }
+.o3c-hud.lock b { transform: none; color: #f0a468; opacity: 1; }
+.o3c-hud span { position: absolute; top: 94px; left: calc(var(--in) + 44px); font: 600 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 4px rgb(0 0 0 / .6); }
+.o3c-hud span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ff4a3d; animation: caprec 1.2s steps(2, jump-none) infinite; }
+@keyframes caprec { to { opacity: .25; } }
+@keyframes capshut { 0%, 14% { opacity: 1; background: #000; } 15% { opacity: .9; background: #fff; } 100% { opacity: 0; background: #fff; } }
+.o3c .o3c-flash.go { animation: capshut .75s ease-out; }
+.o3c .o3-steps, .o3c .o3-bar { z-index: 1; }
+.o3c-flash { z-index: 2; }
+.o3c .o3-src { transition: opacity .3s; }
+.o3c.o3c-worn .o3-src { opacity: 0; }
 html.o3c-on .capscene, html.o3c-on .capkey { display: none; }
 .o3c-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 .o3c-flash.go { animation: capflash .5s ease-out; }
@@ -1797,17 +1819,25 @@ html.thermal .pb-heat { opacity: .9; }
 .otv-photos { margin-top: clamp(40px, 7vh, 72px); }
 .project .otv-photos h2 { margin: 0 0 8px; font-family: var(--text); font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--ink); }
 .otv-photos > p { margin: 0 0 20px; max-width: var(--measure); color: var(--ink-2); }
-.ph-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
-.ph-grid figure { margin: 0; }
+/* a sideways gallery at one height: each photo keeps its own shape, captions wrap to the photo's width */
+.ph-grid { --phg: clamp(14px, 2vw, 24px); --phh: min(56vh, 470px); display: flex; gap: var(--phg); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 6px; }
+.ph-grid::-webkit-scrollbar { display: none; }
+.ph-grid:focus-visible { outline: 2px solid var(--copper-ink); outline-offset: 4px; border-radius: 12px; }
+.ph-grid figure { margin: 0; flex: none; scroll-snap-align: start; }
+.ph-grid figure img { height: var(--phh); width: auto; max-width: none; aspect-ratio: auto; }
+.ph-grid figcaption { width: 0; min-width: 100%; }
+.ph-nav { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ph-nav[hidden] { display: none; }
+.ph-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 18px; cursor: pointer; transition: border-color .2s, color .2s, opacity .2s; }
+.ph-nav button:hover:not(:disabled) { border-color: var(--copper-ink); color: var(--copper-ink); }
+.ph-nav button:disabled { opacity: .35; cursor: default; }
 .ph-grid img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule), 0 18px 40px rgb(0 0 0 / .18); }
 .ph-grid figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
 @media screen and (max-width: 760px) {
   /* phones: the photos swipe sideways instead of stacking, with the next one peeking in */
-  .ph-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 6px; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
-  .ph-grid::-webkit-scrollbar { display: none; }
-  .ph-grid figure { scroll-snap-align: start; }
+  .ph-grid { --phh: min(64vw, 46vh); gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 6px; scroll-padding: 0 var(--gutter); }
 }
-@media print { .ph-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .ph-grid img { box-shadow: none; } }
+@media print { .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 8px; } .ph-grid figure img { height: auto; width: 100%; } .ph-grid img { box-shadow: none; } .ph-nav { display: none; } }
 
 /* <picture> wrappers (WebP with a JPEG fallback) lay out exactly as the bare <img> did */
 picture { display: contents; }
