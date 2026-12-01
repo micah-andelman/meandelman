@@ -16,6 +16,24 @@ const RUN_MODE = new URLSearchParams(location.search).get("run") === "lock" ? "l
 const ease = (t) => t * t * (3 - 2 * t);
 const sm = (a, b, v) => ease(clamp((v - a) / (b - a)));
 const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+// A smooth curve through keys [[x, value], ...]: eased at both ends, no overshoot between keys.
+const track = (keys) => {
+  const n = keys.length, xs = keys.map((k) => k[0]), ys = keys.map((k) => k[1]), d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], q = a * a + b * b;
+    if (q > 9) { const t = 3 / Math.sqrt(q); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+};
 const angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 // A camera that lives in spherical coordinates around a target and eases toward where it's asked to be,
 // so moves swing around the subject instead of cutting straight through it.
@@ -709,9 +727,10 @@ async function tour(sec, opts = {}) {
       tags: [[[-0.009, 0.004, 0.1], "Sample line", "l"], [[-0.014, -0.098, 0.146], "Intake hose", "r"], [[-0.045, -0.02, -0.041], "Pump, on D10", "r"]] },
   ];
   const N = shots.length;
-  shots.forEach((s) => {
+  const BACK = [1, 1.1, 1.14, 1.04, 1.1, 1.2]; // how far each stop stands off, relative to the framing above
+  shots.forEach((s, i) => {
     s.pos = new Vector3(...s.pos); s.tgt = new Vector3(...s.tgt);
-    const o = s.pos.clone().sub(s.tgt);
+    const o = s.pos.clone().sub(s.tgt).multiplyScalar(BACK[i]);
     s.r = o.length(); s.az = Math.atan2(o.x, o.z); s.el = Math.asin(o.y / s.r);
   });
   const ocam = orbitCam(Vector3);
@@ -737,7 +756,7 @@ async function tour(sec, opts = {}) {
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
     // Wide screens: nudge the robot right and up, clear of the chapter card in the bottom-left.
-    if (W >= 760) cam.setViewOffset(W, H, -W * 0.09, H * 0.05, W, H); else cam.clearViewOffset();
+    if (W >= 760) cam.setViewOffset(W, H, -W * 0.09, -20, W, H); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     lsvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   };
@@ -781,7 +800,7 @@ async function tour(sec, opts = {}) {
     wheels.forEach((w) => { w.rotation.x = s * 5.5; });
     R.setArm(REDUCED ? 0 : -0.95 * (1 - sm(2.35, 2.9, s)));
     R.setFlow(sm(4.6, 5.0, s)); // raised until the Arm stop, then swings down over the pool
-    R.setMarker(1 - 0.92 * clamp(1 - Math.abs(s - 2) * 1.4)); // see-through for the look down at the deck
+    R.setMarker(1 - 0.92 * Math.max(clamp(1 - Math.abs(s - 2) * 1.4), 0.85 * clamp(1 - Math.abs(s - 5) * 1.4))); // see-through for the look down at the deck, and for the pump under it
     const sec_ = time / 1000;
     const ping = REDUCED ? 0 : clamp(1 - Math.abs(s - 4) * 1.6);
     R.ping(ping > 0.05, time);
@@ -1218,6 +1237,7 @@ async function course(sec, routes) {
     new Vector3(0.06, 0.04, 0.34),   // low out past the front
     new Vector3(0.05, 0.34, 0.62),   // up the other side, looking back at it
   ], false, "centripetal");
+  let cardBox = null, barBox = null; // the chapter card and bar on wide screens, for the labels to steer round
   let W = 0, H = 0, wideW = 1, tagTop = 0, tagBot = 1e9, tagBandFor = -1, tagBandAt = 0;
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; tagBandFor = -1;
@@ -1463,6 +1483,9 @@ async function course(sec, routes) {
       const sr = canvas.getBoundingClientRect(), hb = hud.getBoundingClientRect(), card = steps[ph]?.getBoundingClientRect();
       tagTop = W < 600 ? Math.max(0, hb.bottom - sr.top) + 46 : 0;
       tagBot = W < 600 && card && card.height ? card.top - sr.top - 8 : H;
+      cardBox = W >= 600 && card && card.height ? { x: card.left - sr.left, y: card.top - sr.top, w: card.width, h: card.height } : null;
+      const br = W >= 600 && bar[0] ? bar[0].parentElement.getBoundingClientRect() : null;
+      barBox = br && br.height ? { x: br.left - sr.left, y: br.top - sr.top, w: br.width, h: br.height } : null;
     }
     const placed = [];
     tagEls.forEach((T_) => {
@@ -1477,15 +1500,30 @@ async function course(sec, routes) {
       let side = x > W * 0.5 ? "r" : "l";
       if (side === "r" && x + reach + 6 + tw > W - 8) side = "l";
       else if (side === "l" && x - reach - 6 - tw < 8) side = "r";
+      let ty = Math.min(Math.max(y - 26, tagTop + 10), Math.max(tagTop + 10, tagBot - th + 10));
+      const boxX = (sd) => (sd === "r" ? x + reach + 6 : x - reach - 6 - tw);
+      let up = false; // lifted clear of the card or bar: then step up past other labels, not back down
+      const over = (B, sd, ty_) => B && boxX(sd) < B.x + B.w + 10 && boxX(sd) + tw + 10 > B.x && ty_ - 10 + th > B.y - 8 && ty_ - 10 < B.y + B.h;
+      const onCard = (sd, ty_) => over(cardBox, sd, ty_);
+      if (onCard(side, ty)) { // try the other side; failing that, sit just above the card
+        const other = side === "r" ? "l" : "r";
+        if (!onCard(other, ty) && boxX(other) > 8 && boxX(other) + tw < W - 8) side = other;
+        else { ty = cardBox.y - 8 - th + 10; up = true; }
+      }
+      if (over(barBox, side, ty)) { ty = barBox.y - 8 - th + 10; up = true; } // and clear of the chapter bar in the corner
       T_.t.classList.toggle("l", side === "l"); T_.t.classList.toggle("r", side === "r");
       const dx = side === "r" ? reach : -reach;
-      let ty = Math.min(Math.max(y - 26, tagTop + 10), Math.max(tagTop + 10, tagBot - th + 10));
-      const lx = side === "r" ? x + dx + 6 : x + dx - 6 - tw;
-      for (let k = 0; k < 8; k++) {
-        const hit = placed.find((q) => lx < q.x + q.w + 6 && lx + tw + 6 > q.x && ty - 10 < q.y + q.h && ty - 10 + th > q.y);
-        if (!hit) break;
-        ty = hit.y + hit.h + 10 + 4;
-      }
+      const lx = boxX(side);
+      const settle = () => {
+        for (let k = 0; k < 8; k++) {
+          const hit = placed.find((q) => lx < q.x + q.w + 6 && lx + tw + 6 > q.x && ty - 10 < q.y + q.h && ty - 10 + th > q.y);
+          if (!hit) break;
+          ty = up ? hit.y - th - 4 + 10 : hit.y + hit.h + 10 + 4;
+        }
+      };
+      settle();
+      const pushed = [barBox, cardBox].find((B) => over(B, side, ty)); // stepping down past a label can land on the bar or card
+      if (pushed && !up) { ty = pushed.y - 8 - th + 10; up = true; settle(); }
       placed.push({ x: lx, y: ty - 10, w: tw, h: th });
       T_.dot.setAttribute("cx", x.toFixed(1)); T_.dot.setAttribute("cy", y.toFixed(1));
       T_.path.setAttribute("d", `M${x.toFixed(1)},${y.toFixed(1)} L${(x + dx * 0.5).toFixed(1)},${ty.toFixed(1)} H${(x + dx).toFixed(1)}`);
@@ -1546,13 +1584,18 @@ async function capScene(sec, opts = {}) {
   const bar = [...sec.querySelectorAll(".o3-bar span")];
   const flashEl = sec.querySelector(".o3c-flash");
   const { renderer, scene } = await makeRenderer(K, canvas, opts.card ? 1.25 : 1.5, !!opts.shared);
+  const SHADOWS = !opts.shared;
+  if (SHADOWS) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+  const v0 = new Vector3();
   const cam = new THREE.PerspectiveCamera(32, 1, 0.01, 10);
   const std = (color, o = {}) => new Std({ color, roughness: 0.6, metalness: 0, ...o });
 
-  // parts: each is a group with an assembled position, an exploded offset and a growth factor
+  // parts: each is a group with an assembled position, an exploded offset and a growth factor. They all
+  // ride in capRoot, which carries the finished cap down onto the wearer's head.
+  const capRoot = new Group(); scene.add(capRoot);
   const parts = [];
   const part = (name, p0, off, grow = 1) => {
-    const g = new Group(); g.position.set(...p0); scene.add(g);
+    const g = new Group(); g.position.set(...p0); capRoot.add(g);
     const P = { name, g, p0: new Vector3(...p0), off: new Vector3(...off), grow };
     parts.push(P);
     return P;
@@ -1715,7 +1758,87 @@ async function capScene(sec, opts = {}) {
 
   // the shot: the camera looks down at a dining-hall tray with one plate: rice, sliced grilled chicken
   // and broccoli
-  const tray = new Group(); tray.position.set(0.04, -0.3, 0.26); scene.add(tray);
+  // ---- the wearer: a clay mannequin seated at a table, facing +z like the cap (its left ear is at +x).
+  // It sits a metre below the floating cap, out of frame, until the cap drops onto its head. The head
+  // turns at the neck to look down at the tray.
+  const world = new Group(); scene.add(world);
+  const clay = std("#9a9fa3", { roughness: 0.78 });
+  const NECK_Y = -1.1, TABLE_Y = NECK_Y - 0.36, CAP_ON = 0.128, CAP_FWD = 0.012; // where the cap sits, from the neck pivot
+  const headPivot = new Group(); headPivot.position.set(0, NECK_Y, -0.01); world.add(headPivot);
+  { // head: an egg that narrows to the chin, normals worked out directly so there's no seam
+    const g = new THREE.SphereGeometry(1, 56, 40), pp = g.attributes.position, nn = g.attributes.normal;
+    for (let i = 0; i < pp.count; i++) {
+      const x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i), t = Math.max(0, -y), k = 1 - 0.3 * Math.pow(t, 1.6);
+      pp.setXYZ(i, x * 0.076 * k, y * 0.118, z * 0.096 * k + 0.012 * t);
+      tmpV.set(x / (0.076 * k), y / 0.118, z / (0.096 * k)).normalize(); nn.setXYZ(i, tmpV.x, tmpV.y, tmpV.z);
+    }
+    const head = new Mesh(g, clay); head.position.set(0, 0.105, 0.015); headPivot.add(head);
+    for (const s of [-1, 1]) { const ear = new Mesh(new THREE.SphereGeometry(1, 20, 14), clay); ear.scale.set(0.008, 0.026, 0.016); ear.position.set(s * 0.0745, 0.088, 0.004); ear.rotation.z = -s * 0.12; headPivot.add(ear); }
+  }
+  const limb = (a, b, r) => { // a capsule from a to b
+    const A = new Vector3(...a), B = new Vector3(...b), L = A.distanceTo(B);
+    const m = new Mesh(new THREE.CapsuleGeometry(r, L, 8, 20), clay);
+    m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), B.clone().sub(A).normalize());
+    world.add(m); return m;
+  };
+  { // neck and torso in one piece: rounded cross-sections lofted from under the jaw, over the shoulders, down past the table
+    const rings = [[0.04, 0.044, 0.046, -0.008], [-0.02, 0.046, 0.048, -0.012], [-0.05, 0.06, 0.054, -0.014], [-0.072, 0.1, 0.062, -0.016], [-0.1, 0.165, 0.074, -0.02], [-0.15, 0.2, 0.088, -0.02], [-0.25, 0.192, 0.096, -0.016], [-0.38, 0.172, 0.09, -0.015], [-0.6, 0.158, 0.086, -0.015]];
+    const fw = track(rings.map((q) => [-q[0], q[1]])), fd = track(rings.map((q) => [-q[0], q[2]])), fz = track(rings.map((q) => [-q[0], q[3]]));
+    const NR = 56, NA = 56, pos = [], idx = [], pw = (c) => Math.sign(c) * Math.pow(Math.abs(c), 0.8);
+    for (let j = 0; j <= NR; j++) {
+      const d = -0.04 + (0.64 * j) / NR;
+      for (let i = 0; i < NA; i++) { const a = (i / NA) * Math.PI * 2; pos.push(fw(d) * pw(Math.cos(a)), NECK_Y - d, fz(d) + fd(d) * pw(Math.sin(a))); }
+    }
+    for (let j = 0; j < NR; j++) for (let i = 0; i < NA; i++) { const a = j * NA + i, b = j * NA + (i + 1) % NA, c = a + NA, d = b + NA; idx.push(a, b, c, b, d, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    world.add(new Mesh(g, std("#9a9fa3", { roughness: 0.78, side: THREE.DoubleSide })));
+  }
+  for (const s of [-1, 1]) { // arms: elbows at the table's edge, hands resting at the near corners of the tray
+    const sh = [s * 0.178, NECK_Y - 0.135, -0.02], el = [s * 0.275, TABLE_Y + 0.04, 0.0], wr = [s * 0.225, TABLE_Y + 0.032, 0.22];
+    const j = new Mesh(new THREE.SphereGeometry(0.046, 24, 16), clay); j.position.set(...sh); world.add(j);
+    limb(sh, el, 0.04); limb(el, wr, 0.033);
+    const hand = new Mesh(new THREE.SphereGeometry(1, 24, 16), clay); hand.scale.set(0.036, 0.017, 0.055); hand.position.set(s * 0.218, TABLE_Y + 0.02, 0.28); hand.rotation.y = -s * 0.2; world.add(hand);
+  }
+  // the table: a real one. A 1.3 m oak-veneer top, 3 cm thick with an eased edge, on four steel legs.
+  let table;
+  {
+    const TW = 1.3, TD = 0.76, TH = 0.03, Z0 = 0.1; // width, depth, thickness, near edge
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 600; const g = c.getContext("2d");
+    let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const boards = 6, bh = c.height / boards;
+    for (let b = 0; b < boards; b++) { // boards run the length of the table, each its own tone and grain
+      const y0 = b * bh, tone = 0.9 + rnd() * 0.2;
+      g.fillStyle = `rgb(${Math.round(122 * tone)},${Math.round(84 * tone)},${Math.round(52 * tone)})`; g.fillRect(0, y0, c.width, bh + 1);
+      g.save(); g.beginPath(); g.rect(0, y0, c.width, bh); g.clip();
+      for (let i = 0; i < 70; i++) { // long grain lines that wander a little
+        const y = y0 + rnd() * bh, dark = rnd() > 0.35;
+        g.strokeStyle = dark ? `rgba(58,34,16,${0.08 + rnd() * 0.18})` : `rgba(206,160,108,${0.05 + rnd() * 0.1})`; g.lineWidth = 0.6 + rnd() * 1.6;
+        g.beginPath(); g.moveTo(-10, y);
+        for (let x = 0; x <= c.width + 100; x += 100) g.quadraticCurveTo(x - 50, y + (rnd() - 0.5) * 7, x, y + (rnd() - 0.5) * 5);
+        g.stroke();
+      }
+      if (rnd() > 0.45) { // a cathedral figure or two: nested arches in the grain
+        const cx = rnd() * c.width, cy = y0 + bh * (0.3 + rnd() * 0.4), len = 120 + rnd() * 160;
+        for (let k = 1; k < 7; k++) { g.strokeStyle = `rgba(96,60,30,${0.16 - k * 0.018})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx, cy, len * k / 5, bh * 0.07 * k, 0, 0, Math.PI * 2); g.stroke(); }
+      }
+      g.restore();
+      g.fillStyle = "rgba(48,28,12,.5)"; g.fillRect(0, y0, c.width, 1.2); // the joint between boards
+    }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? "255,236,200" : "60,36,16"},${rnd() * 0.05})`; g.fillRect(rnd() * c.width, rnd() * c.height, 2.5, 1); } // pores
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1 / TW, 1 / TD); tex.offset.set(0.5, 0.5); // extruded caps are mapped in metres
+    const sh = new THREE.Shape(), w = TW / 2, d = TD / 2, R = 0.03;
+    sh.moveTo(-w + R, -d); sh.lineTo(w - R, -d); sh.quadraticCurveTo(w, -d, w, -d + R); sh.lineTo(w, d - R); sh.quadraticCurveTo(w, d, w - R, d);
+    sh.lineTo(-w + R, d); sh.quadraticCurveTo(-w, d, -w, d - R); sh.lineTo(-w, -d + R); sh.quadraticCurveTo(-w, -d, -w + R, -d);
+    const BV = 0.004, tg = new THREE.ExtrudeGeometry(sh, { depth: TH - 2 * BV, bevelEnabled: true, bevelSize: BV, bevelThickness: BV, bevelSegments: 3, curveSegments: 8 });
+    tg.rotateX(-Math.PI / 2); tg.translate(0, -TH + BV, 0); // top face at y = 0
+    table = new Mesh(tg, [new Std({ map: tex, roughness: 0.48 }), std("#6b4a2c", { roughness: 0.55 })]);
+    table.position.set(0, TABLE_Y, Z0 + d); world.add(table);
+    const steel = std("#2b2f33", { roughness: 0.4, metalness: 0.7 });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.72, 16), steel); leg.position.set(sx * (w - 0.07), TABLE_Y - TH - 0.36, Z0 + d + sz * (d - 0.07)); world.add(leg); }
+    const apron = new Mesh(new THREE.BoxGeometry(TW - 0.14, 0.05, TD - 0.14), steel); apron.position.set(0, TABLE_Y - TH - 0.025, Z0 + d); world.add(apron);
+  }
+  const tray = new Group(); tray.position.set(0, TABLE_Y + 0.004, 0.46); world.add(tray);
   {
     const ts = new THREE.Shape(), TW = 0.18, TD = 0.135, TR = 0.025;
     ts.moveTo(-TW + TR, -TD); ts.lineTo(TW - TR, -TD); ts.quadraticCurveTo(TW, -TD, TW, -TD + TR); ts.lineTo(TW, TD - TR); ts.quadraticCurveTo(TW, TD, TW - TR, TD);
@@ -1775,10 +1898,6 @@ async function capScene(sec, opts = {}) {
       }
     });
   }
-  const coneMat = new THREE.MeshBasicMaterial({ color: "#e0965a", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
-  const cone = new Mesh(new THREE.ConeGeometry(1, 1, 4, 1, true), coneMat);
-  cone.geometry.translate(0, -0.5, 0); cone.geometry.rotateX(-Math.PI / 2); // apex at the lens, opening along +z
-  scene.add(cone);
 
   // labels, one per part, shown while the cap is apart
   const svgNS = "http://www.w3.org/2000/svg";
@@ -1810,53 +1929,146 @@ async function capScene(sec, opts = {}) {
     const travel = sec.offsetHeight - stage.offsetHeight;
     return travel > 0 ? clamp(-r.top / travel) : 0;
   };
+  // the camera's frame, drawn as thin lines from the lens to a 4:3 rectangle around the tray
+  const frameMat = new THREE.LineBasicMaterial({ color: "#e0965a", transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const frameGeo = new THREE.BufferGeometry(); frameGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(48), 3));
+  const frameLines = new THREE.LineSegments(frameGeo, frameMat); frameLines.frustumCulled = false; frameLines.visible = false; scene.add(frameLines);
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => new Vector3(tray.position.x + sx * 0.215, tray.position.y + 0.014, tray.position.z + sz * 0.161));
+
+  // light: outside the home cards the key light casts real shadows (the brim over the face, the food on the plate)
+  [capRoot, world].forEach((g) => g.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }));
+  if (SHADOWS) {
+    const key = scene.children.find((o) => o.isDirectionalLight);
+    const c = new Vector3(0, NECK_Y - 0.15, 0.25);
+    key.target.position.copy(c); scene.add(key.target);
+    key.position.copy(c).addScaledVector(v0.set(0.5, 1, 0.35).normalize(), 3);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.006;
+    Object.assign(key.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.8, near: 1, far: 5 }); key.shadow.camera.updateProjectionMatrix();
+  }
+
   const ocam = orbitCam(Vector3);
   const tgt = new Vector3(), v = new Vector3(), lensW = new Vector3(), trayW = new Vector3();
-  let lastT = 0, lastE = -1, cur = -1, shot = false;
+  const aimW = new Vector3(), dirW = new Vector3(), camP = new Vector3(), ctrlW = new Vector3(), endW = new Vector3(), headW = new Vector3();
+  const pL = new Vector3(), sL = new Vector3(), Y_AX = new Vector3(0, 1, 0), X_AX = new Vector3(1, 0, 0);
+  const qL = new THREE.Quaternion(), qY = new THREE.Quaternion(), qX = new THREE.Quaternion();
+  const capOn = new THREE.Matrix4().makeTranslation(0, CAP_ON, CAP_FWD), m4 = new THREE.Matrix4();
+  // The second half is one camera move, keyed on scroll progress (smooth through every key):
+  // 0.46 the cap is back together and drops; the camera sinks ahead of it and finds the wearer at their table
+  // 0.58 it lands (the head takes the weight); 0.63 the camera swings round behind the left ear, moving in
+  // 0.65 the head tips down to the tray; 0.78 the camera slips under the brim into the lens; 0.915 the shot
+  const azT = track([[0.46, 0], [0.57, -0.12], [0.63, -0.06], [0.75, 1.42]]);
+  const elT = track([[0.46, 0.38], [0.56, 0.17], [0.63, 0.13], [0.75, 0.48]]);
+  const pyT = track([[0.46, 0.03], [0.5, -0.12], [0.58, -1.0], [0.62, NECK_Y - 0.03]]);
+  // the brim camera's viewfinder and, after the shot, real footage from the cap (if the clip is there)
+  const hud = sec.querySelector(".o3c-hud");
+  const vidWrap = sec.querySelector(".o3c-vid"), vid = vidWrap?.querySelector("video");
+  let vidOn = false, vidOk = !!vid;
+  vid?.addEventListener("error", () => { vidOk = false; vidWrap.classList.remove("on"); }, true);
+  const showVid = (on) => {
+    if (!vid || on === vidOn) return;
+    vidOn = on;
+    if (on && vidOk) { vidWrap.classList.add("on"); vid.currentTime = 0; vid.play().catch(() => { vidOk = false; vidWrap.classList.remove("on"); }); }
+    else { vidWrap.classList.remove("on"); vid.pause(); }
+  };
+  let lastT = 0, lastE = -1, lastP = 0, cur = -1, shot = false, fov = 32, frames = 0, hudO = -1, blurWas = 0, locked = false;
 
   const frame = (time) => {
     if (!W) return;
     const dt = lastT ? Math.min(0.1, (time - lastT) / 1000) : 0;
     lastT = time;
     const p = progress();
-    // 0-0.3 apart, 0.3-0.6 hold, 0.6-0.8 back together, 0.82-0.92 the camera's view, then the shot
-    const e = p < 0.6 ? smoother(clamp(p / 0.3)) : 1 - smoother(clamp((p - 0.6) / 0.2));
-    if (Math.abs(e - lastE) > 1e-4) {
+    if (Math.abs(p - lastP) > 0.3) ocam.st.ready = false; // the home card looping back: cut, don't fly
+    lastP = p;
+    const e = p < 0.34 ? smoother(clamp(p / 0.2)) : 1 - smoother(clamp((p - 0.34) / 0.12));
+    const fall = clamp((p - 0.46) / 0.12);
+    const wide = smoother(clamp((p - 0.46) / 0.1));
+    const arc = smoother(clamp((p - 0.63) / 0.12));
+    const look = smoother(clamp((p - 0.65) / 0.11));
+    const pov = smoother(clamp((p - 0.78) / 0.09));
+    const u = clamp((p - 0.58) / 0.05), thud = Math.sin(Math.PI * u) * (1 - u); // the landing, soaked up by the neck
+    const moved = Math.abs(e - lastE) > 1e-4;
+    if (moved) {
       parts.forEach((q) => { q.g.position.copy(q.p0).addScaledVector(q.off, e); q.g.scale.setScalar(1 + (q.grow - 1) * e); });
-      drawWires(); lastE = e;
+      lastE = e;
     }
+    world.visible = p > 0.44 || frames < 3; // out of frame until then (the first frames warm its shaders up)
+    frames++;
+
+    // pose: the head, then the cap, which tumbles once as it falls and lands square
+    headPivot.rotation.x = 0.07 * thud + 0.42 * look;
+    headPivot.position.y = NECK_Y - 0.007 * thud;
+    world.updateMatrixWorld(true);
+    m4.multiplyMatrices(headPivot.matrixWorld, capOn).decompose(pL, qL, sL);
+    capRoot.position.set(pL.x * fall, pL.y * fall * fall, pL.z * fall);
+    qY.setFromAxisAngle(Y_AX, (1 - smoother(fall)) * Math.PI * 2 * (fall > 0 ? 1 : 0));
+    qX.setFromAxisAngle(X_AX, 0.3 * Math.sin(Math.PI * fall));
+    capRoot.quaternion.copy(qL).multiply(qY).multiply(qX);
+    capRoot.updateMatrixWorld(true);
+    if (moved) drawWires(); // after the cap is placed: the wires are drawn in world space
     wireDefs.forEach((w) => { w.mesh.visible = e > 0.02; });
-    const view = smoother(clamp((p - 0.82) / 0.1));
-    tray.visible = view > 0.01;
+
     xiao.g.updateMatrixWorld(); lensW.set(0, -0.01, 0.004).applyMatrix4(xiao.g.matrixWorld);
     trayW.copy(tray.position).setY(tray.position.y + 0.02);
-    cone.position.copy(lensW); cone.lookAt(trayW);
-    cone.scale.set(0.2 * view + 0.001, 0.15 * view + 0.001, lensW.distanceTo(trayW));
-    coneMat.opacity = 0.16 * view;
-    if (p > 0.93 && !shot) {
+    const lines = arc * (1 - pov);
+    frameLines.visible = lines > 0.01;
+    if (frameLines.visible) {
+      const a = frameGeo.attributes.position;
+      corners.forEach((c, i) => { const n = corners[(i + 1) % 4]; a.setXYZ(i * 4, lensW.x, lensW.y, lensW.z); a.setXYZ(i * 4 + 1, c.x, c.y, c.z); a.setXYZ(i * 4 + 2, c.x, c.y, c.z); a.setXYZ(i * 4 + 3, n.x, n.y, n.z); });
+      a.needsUpdate = true; frameMat.opacity = 0.9 * lines;
+    }
+    if (p > 0.915 && !shot) {
       shot = true;
-      flashEl.classList.remove("go"); void flashEl.offsetWidth; flashEl.classList.add("go");
+      if (flashEl) { flashEl.classList.remove("go"); void flashEl.offsetWidth; flashEl.classList.add("go"); }
       document.dispatchEvent(new Event("capshot"));
-    } else if (p < 0.8) shot = false;
+    } else if (p < 0.88) shot = false;
+    showVid(p > 0.915);
     ledMat.emissiveIntensity = 0.8 + 0.6 * Math.max(0, Math.sin(time / 300));
 
-    // camera: one full turn around the cap while it's open, then it settles beside it for the shot
-    const spin = smoother(clamp((p - 0.04) / 0.74));
-    const az = 0.7 + spin * Math.PI * 2 + 0.08 * Math.sin(time / 4200) + view * 0.9;
-    const el = 0.38 + 0.12 * Math.sin(spin * Math.PI) - view * 0.18;
+    // camera
+    const spin = smoother(clamp((p - 0.04) / 0.42));
     const narrow = cam.aspect < 1 ? Math.min(1.9, 1.05 / cam.aspect) : 1;
-    const r = (0.5 + 0.42 * e + 0.45 * view) * narrow * (cam.aspect < 1 ? 1 + 0.22 * view : 1) * (opts.zoom || 1); // phones: back off a little more for the shot, cap and tray both in frame
-    tgt.set(0.02 * view, 0.03 + 0.015 * e - 0.14 * view, 0.03 + 0.07 * e + 0.12 * view);
+    const az = 0.7 + spin * Math.PI * 2 + azT(p) + (0.08 - 0.05 * wide) * (1 - arc) * Math.sin(time / 4200);
+    const el = p < 0.46 ? 0.38 + 0.12 * Math.sin(spin * Math.PI) : elT(p);
+    const rOrbit = (0.5 + 0.42 * e) * narrow * (opts.zoom || 1), rWide = 1.5 * (1 + (narrow - 1) * 0.55);
+    const r = (rOrbit + (rWide - rOrbit) * wide) * (1 - arc) + 0.31 * arc;
+    headW.set(0, 0.105, 0.015).applyMatrix4(headPivot.matrixWorld);
+    if (p < 0.46) tgt.set(0, 0.03 + 0.015 * e, 0.03 + 0.07 * e);
+    else tgt.set(0, pyT(p), 0.03 + 0.09 * wide).lerp(headW, arc);
     const st = ocam.to(az, el, r, tgt, dt, 0.4);
-    ocam.place(cam, cam.position); cam.lookAt(st.tgt);
+    ocam.place(cam, camP);
+    aimW.copy(st.tgt);
+    if (arc > 0) aimW.lerp(v.copy(lensW).lerp(trayW, 0.42), arc); // over the shoulder: past the brim to the plate
+    if (pov > 0) { // out past the brim's edge, then in under it to the lens
+      dirW.copy(trayW).sub(lensW).normalize();
+      ctrlW.set(0.2, 0.06, 0.14).applyMatrix4(headPivot.matrixWorld);
+      endW.copy(lensW).addScaledVector(dirW, 0.012);
+      const a = (1 - pov) * (1 - pov), b = 2 * pov * (1 - pov), c = pov * pov;
+      camP.set(a * camP.x + b * ctrlW.x + c * endW.x, a * camP.y + b * ctrlW.y + c * endW.y, a * camP.z + b * ctrlW.z + c * endW.z);
+      aimW.lerp(trayW, pov);
+    }
+    cam.position.copy(camP); cam.lookAt(aimW);
+    const f = 32 + (cam.aspect < 1 ? 44 : 22) * pov; // the OV2640 sees wider than the tour camera (wider still on tall screens, to fit the tray)
+    if (Math.abs(f - fov) > 0.01) { // and the view, shifted aside for the step cards until now, comes back to centre
+      fov = f; cam.fov = f;
+      if (W >= 760) cam.setViewOffset(W, H, -W * 0.08 * (1 - pov), H * 0.02 * (1 - pov), W, H);
+      cam.updateProjectionMatrix();
+    }
     renderer.render(scene, cam);
 
-    const ch = p < 0.15 ? 0 : p < 0.6 ? 1 : p < 0.82 ? 2 : 3;
-    if (ch !== cur) { cur = ch; steps.forEach((li, j) => li.classList.toggle("on", j === ch)); bar.forEach((b, j) => b.classList.toggle("on", j === ch)); }
+    if (hud) { // viewfinder: fades in with the lens view, hunts for focus, locks just before the shot
+      const o = Math.round(pov * 40) / 40;
+      if (o !== hudO) { hudO = o; hud.style.opacity = o; }
+      const bl = Math.round(45 * Math.sin(Math.PI * clamp((p - 0.8) / 0.09))) / 10;
+      if (bl !== blurWas) { blurWas = bl; canvas.style.filter = bl ? `blur(${bl}px)` : ""; }
+      if (locked !== p > 0.892) { locked = p > 0.892; hud.classList.toggle("lock", locked); }
+    }
+
+    const ch = p < 0.1 ? 0 : p < 0.3 ? 1 : p < 0.47 ? 2 : p < 0.78 ? 3 : 4;
+    if (ch !== cur) { cur = ch; steps.forEach((li, j) => li.classList.toggle("on", j === ch)); bar.forEach((b, j) => b.classList.toggle("on", j === ch)); sec.classList.toggle("o3c-worn", ch >= 3); }
 
     if (opts.card) return; // the project cards have no labels
     // labels while it's apart: flip at the screen edges, never overlap
-    const show = smoother(clamp((e - 0.7) / 0.3)) * (1 - view);
+    const show = smoother(clamp((e - 0.7) / 0.3));
     const placed = [];
     tags.forEach((T) => {
       let o = show;
@@ -2369,7 +2581,7 @@ if (cardEls.length && GL && !REDUCED) {
     otv: (sec) => tour(sec, { card: true, shared: true, zoom: 1.45, loop: cardLoop, clock: (() => { // forward through the six stops, then back
       const f = clockOf(15, 1.5, 7, 0); return (now) => f(now);
     })() }),
-    brimcam: (sec) => capScene(sec, { card: true, shared: true, zoom: 1.12, loop: cardLoop, clock: clockOf(11, 1.6, 1.2, 0.8) }),
+    brimcam: (sec) => capScene(sec, { card: true, shared: true, zoom: 1.12, loop: cardLoop, clock: clockOf(15, 1.8) }), // ends on the shot, then cuts back to the cap
     buildfest: (sec) => buildfestScene(sec, { shared: true, loop: cardLoop }),
     pluto: (sec) => plutoScene(sec, { card: true, shared: true, zoom: 1.4, loop: cardLoop, clock: clockOf(14, 2.2, 0, 0) }),
   };
