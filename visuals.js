@@ -971,6 +971,33 @@
     });
   });
 
+  // ------------------------------------------------------------ Card traces
+  // Each home card is ringed by a copper trace that turns its corners at 45 degrees, as PCB traces
+  // do, with a via at each chamfer. Pointing at a card sends a pulse of current around it.
+  $$(".card > a").forEach((a) => {
+    const svg = svgEl("svg", { class: "card-trace", "aria-hidden": "true" });
+    const ring = svgEl("path", { class: "ct-line" }, svg);
+    const pulse = svgEl("path", { class: "ct-pulse", pathLength: "1000" }, svg);
+    const vias = [0, 1, 2, 3].map(() => {
+      const g = svgEl("g", { class: "ct-via" }, svg);
+      svgEl("circle", { r: "4.6" }, g);
+      svgEl("circle", { r: "1.9", class: "ct-hole" }, g);
+      return g;
+    });
+    a.appendChild(svg);
+    const draw = () => {
+      const w = a.offsetWidth, h = a.offsetHeight, i = 1.5, c = 16; // untransformed size; inset; chamfer
+      if (!w || !h) return;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const d = `M${i + c},${i}H${w - i - c}L${w - i},${i + c}V${h - i - c}L${w - i - c},${h - i}H${i + c}L${i},${h - i - c}V${i + c}Z`;
+      ring.setAttribute("d", d); pulse.setAttribute("d", d);
+      const m = i + c / 2;
+      [[m, m], [w - m, m], [w - m, h - m], [m, h - m]].forEach(([x, y], k) => vias[k].setAttribute("transform", `translate(${x},${y})`));
+    };
+    draw();
+    new ResizeObserver(draw).observe(a);
+  });
+
   // ------------------------------------------------------------ Project cards
   // Each home card tilts a few degrees toward the pointer, with a soft shine where the pointer is.
   if (FINE.matches && !REDUCED) {
