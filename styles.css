@@ -715,7 +715,7 @@ html.scope-pending .hero h1 { background: none; }
 .hero-nets .on .net-pad { fill: var(--copper); stroke: var(--copper); }
 .hero-nets .on .net-via { fill: var(--copper); }
 html.nets .hero-trace .drop { display: none; }
-@media screen and (max-width: 760px) { .hero-nets, .silk .fid, .silk .silk-rev { display: none; } .silk .mh { width: 16px; height: 16px; border-width: 4px; } }
+@media screen and (max-width: 760px) { .hero-nets, .silk { display: none; } } /* phones: no mounting holes or MA-01 label */
 
 /* ---------- 2. Component artwork on diagram blocks ---------- */
 .blk .deco .pin { fill: color-mix(in srgb, var(--ink-3) 75%, var(--paper)); }
