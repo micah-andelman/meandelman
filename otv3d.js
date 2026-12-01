@@ -2543,8 +2543,8 @@ async function buildfestScene(sec, opts = {}) {
 // ---------------------------------------------------------------- the home page cards
 // Each project card on the home page plays its project's 3D scene on its own, on a clock instead of
 // scroll: the OTV tour, the cap coming apart and taking its shot, and one message to Pluto. Nothing
-// here is tied to scrolling. three.js and the model load in idle time after the page settles; each card
-// renders only while it's on screen. Without WebGL, or with reduced motion, the cards keep their 2D drawings.
+// here is tied to scrolling. All four are built as soon as the page has loaded, so they're already
+// playing by the time you scroll down to them; each card renders only while it's on screen. Without WebGL, or with reduced motion, the cards keep their 2D drawings.
 const cardEls = [...document.querySelectorAll(".card3d")];
 if (cardEls.length && GL && !REDUCED) {
   // Two cards sit side by side, each its own WebGL context. Drawing both at full rate while the page
@@ -2586,14 +2586,10 @@ if (cardEls.length && GL && !REDUCED) {
     pluto: (sec) => plutoScene(sec, { card: true, shared: true, zoom: 1.4, loop: cardLoop, clock: clockOf(14, 2.2, 0, 0) }),
   };
   // Building a card (parsing the model, the environment map, compiling shaders) takes a frame or more,
-  // so wait for the page to stop moving: requestIdleCallback's timeout could otherwise fire mid-scroll.
-  const idle = (fn) => {
-    const go = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(fn, 100)); // cards already playing leave few idle slots, so don't wait long for one
-    const wait = () => (scrolling() ? setTimeout(wait, 200) : go());
-    wait();
-  };
-  // Each card is built when it comes within a screen of the viewport, one per idle slot, so the page
-  // doesn't build all four scenes (and three.js) up front.
+  // so each one waits for an idle slot, but never long: it must not depend on the page sitting still
+  // (scrolling straight away used to hold every card back, and they showed up empty).
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 250 }) : setTimeout(fn, 50));
+  // All the cards are queued at load, in page order, and built one per idle slot.
   const queue = [];
   let busy = false;
   const buildNext = () => {
@@ -2609,10 +2605,6 @@ if (cardEls.length && GL && !REDUCED) {
       busy = false; buildNext();
     });
   };
-  const near = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    near.unobserve(e.target); queue.push(e.target); buildNext();
-  }), { rootMargin: "100% 0px" });
-  const start = () => cardEls.forEach((sec) => near.observe(sec));
+  const start = () => { queue.push(...cardEls); buildNext(); };
   if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
 }
