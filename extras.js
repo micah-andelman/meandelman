@@ -309,7 +309,7 @@
       print_("PING micah: usually replies within a day.");
       if (mail) setTimeout(() => (location.href = mail.href), 400);
     },
-    resume: () => { print_("Opening resume.pdf"); open("resume.pdf", "_blank", "noopener"); },
+    resume: () => { print_("Opening micahandelman-resume.pdf"); open("micahandelman-resume.pdf", "_blank", "noopener"); },
     thermal: () => { setHeat(!document.documentElement.classList.contains("thermal")); print_(`Thermal view ${document.documentElement.classList.contains("thermal") ? "on" : "off"}.`); },
     theme: (a) => {
       const sw = $("button.power");
