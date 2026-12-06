@@ -1916,8 +1916,8 @@ html.docking .hero .ly-tag-cu { display: none; }
 .mark-tag { margin-left: calc(-1 * clamp(14px, 2.5vw, 28px) + 10px); padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; }
 html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
 @media (max-width: 520px) { .mark-tag { display: none; } }
-/* Pieces of the intro line that become the header tag (ECE, UMD, '29) */
-html.tag-dock.docked-start .hero .tag-src { opacity: 0 !important; }
-.dock-short { --land: 0; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)); }
-.dock-long { color: var(--ink); }
-html.tag-dock .hero .who p:first-child { opacity: clamp(0, 1 - var(--dock, 0) * 4, 1) !important; } /* the leftover words go too */
+/* The intro line that becomes the header tag (ECE UMD '29) */
+html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
+.dock > .dock-long { white-space: normal; color: var(--ink); }
+.dock > .dock-short { --land: 0; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
+  color: color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)); }
