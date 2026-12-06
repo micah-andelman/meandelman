@@ -1716,7 +1716,7 @@ async function capScene(sec, opts = {}) {
   sw.g.add(new Mesh(new THREE.BoxGeometry(0.012, 0.005, 0.005), std("#2a3035")));
   const knob = new Mesh(new THREE.BoxGeometry(0.003, 0.003, 0.003), std("#c9cdd0")); knob.position.set(-0.002, 0.004, 0); sw.g.add(knob);
 
-  // under the brim: the XIAO ESP32S3 Sense and its camera, the Wi-Fi antenna, the recording LED
+  // under the brim: the XIAO ESP32S3 Sense and its camera
   const xiao = part("xiao", [0, -0.024, RZ + 0.025], [0, -0.08, 0.08], 2.4);
   xiao.g.rotation.x = 0.5;
   xiao.g.add(new Mesh(new THREE.BoxGeometry(0.0175, 0.0012, 0.021), std("#0e6a4c", { roughness: 0.5 })));
@@ -1725,13 +1725,6 @@ async function capScene(sec, opts = {}) {
   const camMod = new Mesh(new THREE.BoxGeometry(0.008, 0.0035, 0.008), std("#20262b")); camMod.position.set(0, -0.0058, 0.004); xiao.g.add(camMod);
   const lens = new Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, 0.0026, 24), std("#11161a", { roughness: 0.2, metalness: 0.4 })); lens.position.set(0, -0.0085, 0.004); xiao.g.add(lens);
   const glass = new Mesh(new THREE.CircleGeometry(0.0018, 24), std("#3b5d8a", { roughness: 0.05, metalness: 0.6 })); glass.rotation.x = Math.PI / 2; glass.position.set(0, -0.0099, 0.004); xiao.g.add(glass);
-  const ant = part("ant", [0.03, -0.014, RZ + 0.045], [0.08, -0.02, 0.07], 1.7);
-  ant.g.rotation.y = 0.15;
-  ant.g.add(new Mesh(new THREE.BoxGeometry(0.035, 0.0008, 0.008), std("#d08a2e", { metalness: 0.6, roughness: 0.35 })));
-  const led = part("led", [0, -0.016, RZ + 0.05], [-0.04, -0.04, 0.1], 2.6);
-  const ledMat = new Std({ color: "#ff5a4f", emissive: "#ff3b2f", emissiveIntensity: 1.2, roughness: 0.3 });
-  led.g.add(new Mesh(new THREE.SphereGeometry(0.0028, 20, 12), ledMat));
-  const ledBody = new Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.003, 20), ledMat); ledBody.position.y = 0.0015; led.g.add(ledBody);
 
   // wires between pins on the parts, rebuilt as the parts move apart
   const P = Object.fromEntries(parts.map((q) => [q.name, q]));
@@ -1740,8 +1733,6 @@ async function capScene(sec, opts = {}) {
     ["sw", [-0.004, 0, 0], "xiao", [-0.008, 0, -0.01], "#d9483b"],
     ["bat", [-0.012, 0, 0.026], "xiao", [0.008, 0, -0.01], "#4b545a"],
     ["tp", [0, 0, 0], "xiao", [-0.006, 0, 0.0], "#c27434"],
-    ["led", [0, 0.003, 0], "xiao", [0.006, 0, 0.01], "#c27434"],
-    ["ant", [-0.017, 0, 0], "xiao", [0.008, 0.001, 0.008], "#9aa0a5"],
   ].map(([a, pa, b, pb, color]) => {
     const mesh = new Mesh(new THREE.BufferGeometry(), new Std({ color, roughness: 0.5, metalness: color === "#c27434" ? 0.8 : 0.1 }));
     scene.add(mesh);
@@ -1902,7 +1893,7 @@ async function capScene(sec, opts = {}) {
   // labels, one per part, shown while the cap is apart
   const svgNS = "http://www.w3.org/2000/svg";
   const lsvg = document.createElementNS(svgNS, "svg"); tagsEl.appendChild(lsvg);
-  const names = { crown: "Crown", bat: "500 mAh LiPo", tp: "Touch pad", sw: "Slide switch", brim: "Brim", xiao: "XIAO ESP32S3 Sense", ant: "Wi-Fi antenna", led: "Recording LED" };
+  const names = { crown: "Crown", bat: "500 mAh LiPo", tp: "Touch pad", sw: "Slide switch", brim: "Brim", xiao: "XIAO ESP32S3 Sense" };
   const anchors = { crown: [0.03, RY * 0.9, 0.04], brim: [0.045, -0.004, 0.145] };
   const tags = parts.map((q) => {
     const path = document.createElementNS(svgNS, "path"); path.setAttribute("class", "o3-lead"); lsvg.appendChild(path);
@@ -2022,7 +2013,6 @@ async function capScene(sec, opts = {}) {
       document.dispatchEvent(new Event("capshot"));
     } else if (p < 0.88) shot = false;
     showVid(p > 0.915);
-    ledMat.emissiveIntensity = 0.8 + 0.6 * Math.max(0, Math.sin(time / 300));
 
     // camera
     const spin = smoother(clamp((p - 0.04) / 0.42));
@@ -2047,7 +2037,7 @@ async function capScene(sec, opts = {}) {
       aimW.lerp(trayW, pov);
     }
     cam.position.copy(camP); cam.lookAt(aimW);
-    const f = 32 + (cam.aspect < 1 ? 44 : 22) * pov; // the OV2640 sees wider than the tour camera (wider still on tall screens, to fit the tray)
+    const f = 32 + (cam.aspect < 1 ? 44 : 22) * pov; // the camera sees wider than the tour camera (wider still on tall screens, to fit the tray)
     if (Math.abs(f - fov) > 0.01) { // and the view, shifted aside for the step cards until now, comes back to centre
       fov = f; cam.fov = f;
       if (W >= 760) cam.setViewOffset(W, H, -W * 0.08 * (1 - pov), H * 0.02 * (1 - pov), W, H);
@@ -2543,8 +2533,8 @@ async function buildfestScene(sec, opts = {}) {
 // ---------------------------------------------------------------- the home page cards
 // Each project card on the home page plays its project's 3D scene on its own, on a clock instead of
 // scroll: the OTV tour, the cap coming apart and taking its shot, and one message to Pluto. Nothing
-// here is tied to scrolling. All four are built as soon as the page has loaded, so they're already
-// playing by the time you scroll down to them; each card renders only while it's on screen. Without WebGL, or with reduced motion, the cards keep their 2D drawings.
+// here is tied to scrolling. All four are built once the visitor starts using the page (see start below),
+// so they're already playing by the time you scroll down to them; each card renders only while it's on screen. Without WebGL, or with reduced motion, the cards keep their 2D drawings.
 const cardEls = [...document.querySelectorAll(".card3d")];
 if (cardEls.length && GL && !REDUCED) {
   // Two cards sit side by side, each its own WebGL context. Drawing both at full rate while the page
@@ -2605,6 +2595,19 @@ if (cardEls.length && GL && !REDUCED) {
       busy = false; buildNext();
     });
   };
-  const start = () => { queue.push(...cardEls); buildNext(); };
-  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+  // Building starts on the first sign of a visitor (a scroll, tap, key or mouse move) or when the cards
+  // come within half a screen, whichever is first. Loading three.js straight after page load
+  // tied up a phone's main thread for about a second before anyone had touched the page.
+  let started = false;
+  const START_ON = ["scroll", "pointerdown", "pointermove", "keydown", "touchstart", "wheel"];
+  const start = () => {
+    if (started) return;
+    started = true;
+    START_ON.forEach((t) => removeEventListener(t, start));
+    near.disconnect();
+    queue.push(...cardEls); buildNext();
+  };
+  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) start(); }, { rootMargin: "50% 0px" });
+  cardEls.forEach((c) => near.observe(c));
+  START_ON.forEach((t) => addEventListener(t, start, { passive: true }));
 }

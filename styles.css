@@ -95,7 +95,8 @@ a:hover { color: var(--mask); }
   transition: border-color .2s;
 }
 .top.scrolled { border-bottom-color: var(--rule); }
-.mark { font-family: var(--display); font-weight: 600; font-size: 20px; text-decoration: none; letter-spacing: .01em; }
+.mark { font-family: var(--display); font-weight: 600; font-size: 20px; text-decoration: none; letter-spacing: .01em; transition: color .2s; }
+.mark:hover, .mark:focus-visible { color: var(--copper); }
 .top nav { display: flex; gap: clamp(14px, 2.5vw, 28px); margin-left: auto; }
 .top nav a { text-decoration: none; font-size: 16px; color: var(--ink-2); }
 .top nav a:hover { color: var(--ink); }
@@ -1814,6 +1815,16 @@ html.thermal .pb-heat { opacity: .9; }
   .glance-skip a { display: inline-block; padding: 8px 0; }
 }
 @media print { .glance-skip { display: none; } }
+
+/* ---------- BrimCam photos ---------- */
+.bc-photos { margin-top: clamp(40px, 7vh, 72px); }
+.project .bc-photos h2 { margin: 0 0 8px; font-family: var(--text); font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.bc-photos > p { margin: 0 0 20px; max-width: var(--measure); color: var(--ink-2); }
+.bc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 980px; }
+.bc-grid figure { margin: 0; }
+.bc-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; background: var(--board); }
+.bc-grid figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 600px) { .bc-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- OTV photos ---------- */
 .otv-photos { margin-top: clamp(40px, 7vh, 72px); }
