@@ -1288,12 +1288,15 @@
     const tagOn = !!tag && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
     root.classList.toggle("tag-dock", tagOn);
     if (tagOn) {
-      // Whole boxes this time: the line's paragraph box at the start, the header tag's box at the end.
+      // The sentence stays where it is; the chip starts left-aligned on it, as tall as the
+      // paragraph (capped to its width), and ends on the header tag's box.
       const a = who.getBoundingClientRect(), t = mtag.getBoundingClientRect();
-      paths.push({ kind: "tag", el: tag.long, lw: tag.long.offsetWidth, sw: tag.short.offsetWidth,
-        lh: tag.long.offsetHeight, sh: tag.short.offsetHeight,
-        from: { cx: a.left + a.width / 2, cy: a.top + dy + a.height / 2, w: a.width },
-        to: { cx: t.left + t.width / 2, cy: t.top + t.height / 2, w: t.width } });
+      const sw = tag.short.offsetWidth, sh = tag.short.offsetHeight;
+      const s0 = Math.min(a.height / sh, a.width / sw);
+      tag.long.style.transform = `translate3d(${a.left.toFixed(2)}px,${(a.top + dy).toFixed(2)}px,0)`;
+      paths.push({ kind: "tag", el: tag.short, sw, sh,
+        from: { x: a.left, y: a.top + dy + (a.height - sh * s0) / 2, s: s0 },
+        to: { x: t.left, y: t.top + (t.height - sh) / 2, s: t.width / sw } });
     }
     // Match the copies' copper gradient to the slice of the h1's gradient each word shows.
     const hr = h1.getBoundingClientRect(), bgW = hr.width * 2.6, bx = hs.backgroundPositionX;
@@ -1335,20 +1338,18 @@
   };
   // One object: both copies share a centre and a width; the sentence fades into the tag halfway.
   // It starts later and rises without easing out, so it trails the name and lands after it.
+  // Two steps. 1: standing still, the sentence fades out as the big chip fades in on the same
+  // spot. 2: the chip alone flies up and shrinks into the header tag, after the name has landed.
   const tagMove = (q, p) => {
-    const t = ss(0.14, 0.99, p);
-    const cx = lerp(q.from.cx, q.to.cx, t), cy = lerp(q.from.cy, q.to.cy, t * t * (3 - 2 * t));
-    const w = Math.exp(lerp(Math.log(q.from.w), Math.log(q.to.w), t));
-    const place = (el, ow, oh) => {
-      const s = w / ow;
-      el.style.transform = `translate3d(${(cx - (ow * s) / 2).toFixed(2)}px,${(cy - (oh * s) / 2).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
-    };
-    place(tag.long, q.lw, q.lh);
-    place(tag.short, q.sw, q.sh);
-    // Short handoff: the sentence is nearly gone before the tag shows, so they don't ghost.
-    tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0.32, 0.46, t)).toFixed(3);
-    tag.short.style.opacity = p <= 0 ? 0 : (ss(0.42, 0.56, t) * (1 - ss(0.9, 1, p))).toFixed(3);
-    tag.short.style.setProperty("--land", ss(0.85, 1, t).toFixed(3)); // dark in flight, grey on landing
+    const t1 = ss(0.1, 0.3, p), t2 = ss(0.3, 0.97, p);
+    // Sideways first, so it is already clear of the name when it comes up beside it.
+    const x = lerp(q.from.x, q.to.x, 1 - Math.pow(1 - t2, 2.4)), y = lerp(q.from.y, q.to.y, t2 * t2 * (3 - 2 * t2));
+    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t2));
+    tag.short.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    const swap = ss(0.1, 0.9, t1); // complementary, so the spot never goes empty
+    tag.long.style.opacity = p <= 0 ? 0 : (1 - swap).toFixed(3);
+    tag.short.style.opacity = p <= 0 ? 0 : (swap * (1 - ss(0.9, 1, p))).toFixed(3);
+    tag.short.style.setProperty("--land", ss(0.85, 1, t2).toFixed(3)); // dark in flight, grey on landing
   };
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
   // up under the header into the button; the button flashes as each one goes in.
