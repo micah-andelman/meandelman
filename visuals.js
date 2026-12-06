@@ -1342,6 +1342,7 @@
     const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
     q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
     const swap = ss(0.12, 0.5, t);
+    if (q.kind === "short") q.el.style.setProperty("--land", ss(0.85, 1, t).toFixed(3)); // dark in flight, grey on landing
     q.el.style.opacity = p <= 0 ? 0 : (q.kind === "long" ? 1 - swap : swap * (1 - ss(0.9, 1, p))).toFixed(3);
   };
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
