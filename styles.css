@@ -1896,3 +1896,19 @@ html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 .scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 7; height: 3px; background: var(--ink-3); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 @media print { .scroll-progress { display: none; } }
+
+/* ---------- Dock follow-ups ---------- */
+/* The empty board: the J1-J4 nets and the Copper tag go once the name and list have left */
+html.docking .hero .hero-nets { opacity: clamp(0, 1 - var(--dock, 0) * 3, 1) !important; }
+html.docking .hero .ly-tag-cu { display: none; }
+/* The header name is copper, so the flying copy lands in its own colour */
+.top .mark { color: var(--copper-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .mark { color: var(--copper); } }
+:root[data-theme="dark"] .top .mark { color: var(--copper); }
+.top .mark:hover, .top .mark:focus-visible { color: var(--ink); }
+.pmenu-btn.notched-last { animation: notch-last .9s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes notch-last {
+  0% { color: var(--copper); transform: translateY(-3px) scale(1.12); text-shadow: 0 0 12px color-mix(in srgb, var(--copper) 80%, transparent); }
+  45% { color: var(--copper); transform: translateY(1px) scale(1); text-shadow: 0 0 6px color-mix(in srgb, var(--copper) 50%, transparent); }
+  100% { transform: none; text-shadow: none; }
+}

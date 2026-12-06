@@ -1320,9 +1320,10 @@
     q.el.style.setProperty("--k", ss(0, 0.2, t).toFixed(3));
     const inside = t2 > 0.85;
     if (inside && q.in === false) {
-      pbtn.classList.remove("notched");
+      const cls = q.i === projs.length - 1 ? "notched-last" : "notched"; // the last one lands harder
+      pbtn.classList.remove("notched", "notched-last");
       void pbtn.offsetWidth;
-      pbtn.classList.add("notched");
+      pbtn.classList.add(cls);
     }
     q.in = inside;
   };
