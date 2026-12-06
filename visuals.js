@@ -1217,15 +1217,11 @@
   const names = words.map((n) => make("dock-name", n.textContent.trim()));
   const titles = [...index.querySelectorAll("a > span:first-child")];
   const projs = titles.map((t) => make("dock-proj", t.textContent, under));
-  // "Electrical engineering", "University of Maryland" and "December 2029" in the intro line
-  // each lift out and shrink into ECE, UMD and '29 in the tag beside the header name.
+  // The intro line lifts off as one piece, shrinks, and turns into the ECE UMD '29 tag beside
+  // the header name, landing just after the name does.
   const mtag = document.querySelector(".top .mark-tag");
   const who = hero.querySelector(".who p");
-  const srcs = who ? [...who.querySelectorAll(".tag-src")] : [];
-  const parts = ["ECE", "UMD", "’29"];
-  const tagBits = mtag && srcs.length === 3
-    ? srcs.map((sp, i) => ({ sp, part: parts[i], long: make("dock-long", sp.textContent), short: make("dock-short", parts[i]) }))
-    : [];
+  const tag = mtag && who ? { long: make("dock-long", who.textContent), short: make("dock-short", mtag.textContent) } : null;
   root.classList.add("docking");
 
   // Each copy is placed by matching its own text box (measured untransformed) to a target box.
@@ -1246,14 +1242,15 @@
     [...names, ...projs].forEach((el) => { el.style.transform = "none"; });
     const ps = getComputedStyle(titles[0]);
     const ws = who && getComputedStyle(who);
-    tagBits.forEach((b) => {
-      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) b.long.style[k] = ws[k];
-      b.long.style.transform = b.short.style.transform = "none";
-    });
+    if (tag) {
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight"]) tag.long.style[k] = ws[k];
+      tag.long.style.width = who.getBoundingClientRect().width + "px"; // wraps the same as the real line
+      tag.long.style.transform = tag.short.style.transform = "none";
+    }
     projs.forEach((el) => {
       for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) el.style[k] = ps[k];
     });
-    [...names, ...projs, ...tagBits.flatMap((b) => [b.long, b.short])].forEach((el) => {
+    [...names, ...projs].forEach((el) => {
       const r = textRect(el.firstChild), b = el.getBoundingClientRect();
       el._o = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
     });
@@ -1267,9 +1264,11 @@
     });
     const btnText = [...pbtn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
     const bb = textRect(btnText);
-    // Measured as if scrolled to the top: the header is sticky and the hero starts at the top
-    // of its scene, so shift by however far the hero sits from there right now.
-    const dy = hero.parentElement.getBoundingClientRect().top + scrollY - hero.getBoundingClientRect().top;
+    // Measured where the hero sits once it pins (its sticky top), which is where it is while the
+    // copies fly; at the very top of the page it can sit a few px lower before pinning.
+    const pinTop = parseFloat(getComputedStyle(hero).top);
+    const dy = Number.isFinite(pinTop) ? pinTop - hero.getBoundingClientRect().top
+      : hero.parentElement.getBoundingClientRect().top + scrollY - hero.getBoundingClientRect().top;
     paths = [
       ...names.map((el, i) => {
         const a = textRect(words[i]), b = markBoxes[i];
@@ -1286,18 +1285,15 @@
           mid: { x: cx - w / 2, y: hb + 10, s: s1 }, to: { x: cx - w / 2, y: bb.top + bb.height / 2 - h / 2, s: s1 } };
       }),
     ];
-    const tagOn = tagBits.length > 0 && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
+    const tagOn = !!tag && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
     root.classList.toggle("tag-dock", tagOn);
     if (tagOn) {
-      const mt = mtag.firstChild, txt = mt.textContent;
-      // A box of a given height, centred on cx, for a copy at the scale that makes its text that tall.
-      const centred = (el, cx, top, h) => { const s = h / el._o.h; return fit(el, { left: cx - (el._o.x + el._o.w / 2) * s + el._o.x * s, top, height: h }, s); };
-      tagBits.forEach((b, i) => {
-        const a = textRect(b.sp.firstChild), k = txt.indexOf(b.part), t = textRect(mt, k, k + b.part.length);
-        const acx = a.left + a.width / 2, tcx = t.left + t.width / 2;
-        paths.push({ el: b.long, kind: "long", i, from: fit(b.long, { left: a.left, top: a.top + dy, height: a.height }, a.width / b.long._o.w), to: centred(b.long, tcx, t.top, t.height) });
-        paths.push({ el: b.short, kind: "short", i, from: centred(b.short, acx, a.top + dy, a.height), to: fit(b.short, t, t.width / b.short._o.w) });
-      });
+      // Whole boxes this time: the line's paragraph box at the start, the header tag's box at the end.
+      const a = who.getBoundingClientRect(), t = mtag.getBoundingClientRect();
+      paths.push({ kind: "tag", el: tag.long, lw: tag.long.offsetWidth, sw: tag.short.offsetWidth,
+        lh: tag.long.offsetHeight, sh: tag.short.offsetHeight,
+        from: { cx: a.left + a.width / 2, cy: a.top + dy + a.height / 2, w: a.width },
+        to: { cx: t.left + t.width / 2, cy: t.top + t.height / 2, w: t.width } });
     }
     // Match the copies' copper gradient to the slice of the h1's gradient each word shows.
     const hr = h1.getBoundingClientRect(), bgW = hr.width * 2.6, bx = hs.backgroundPositionX;
@@ -1326,24 +1322,33 @@
     root.classList.toggle("docked-end", p > 0.9);
     for (const q of paths) {
       if (q.kind === "proj") { proj(q, p); continue; }
-      if (q.kind === "long" || q.kind === "short") { tagBit(q, p); continue; }
+      if (q.kind === "tag") { tagMove(q, p); continue; }
       // Line two starts a beat later, so it swings up beside line one.
-      const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p), ty = 1 - Math.pow(1 - t, 2.2);
-      const x = lerp(q.from.x, q.to.x, t), y = lerp(q.from.y, q.to.y, ty);
+      // Line two slides right before it rises, so it never passes over line one.
+      const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p);
+      const tx = q.i ? 1 - Math.pow(1 - t, 2.4) : t, ty = q.i ? t * t * (3 - 2 * t) : 1 - Math.pow(1 - t, 2.2);
+      const x = lerp(q.from.x, q.to.x, tx), y = lerp(q.from.y, q.to.y, ty);
       const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
       q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
       q.el.style.opacity = p <= 0 ? 0 : (1 - ss(0.9, 1, p)).toFixed(3);
     }
   };
-  // Each phrase travels with the name while it swaps from the long words to the short tag.
-  const tagBit = (q, p) => {
-    const a = 0.04 + q.i * 0.06, t = ss(a, 0.88, p), ty = 1 - Math.pow(1 - t, 1.8);
-    const x = lerp(q.from.x, q.to.x, t), y = lerp(q.from.y, q.to.y, ty);
-    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
-    q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
-    const swap = ss(0.12, 0.5, t);
-    if (q.kind === "short") q.el.style.setProperty("--land", ss(0.85, 1, t).toFixed(3)); // dark in flight, grey on landing
-    q.el.style.opacity = p <= 0 ? 0 : (q.kind === "long" ? 1 - swap : swap * (1 - ss(0.9, 1, p))).toFixed(3);
+  // One object: both copies share a centre and a width; the sentence fades into the tag halfway.
+  // It starts later and rises without easing out, so it trails the name and lands after it.
+  const tagMove = (q, p) => {
+    const t = ss(0.14, 0.99, p);
+    const cx = lerp(q.from.cx, q.to.cx, t), cy = lerp(q.from.cy, q.to.cy, t * t * (3 - 2 * t));
+    const w = Math.exp(lerp(Math.log(q.from.w), Math.log(q.to.w), t));
+    const place = (el, ow, oh) => {
+      const s = w / ow;
+      el.style.transform = `translate3d(${(cx - (ow * s) / 2).toFixed(2)}px,${(cy - (oh * s) / 2).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    };
+    place(tag.long, q.lw, q.lh);
+    place(tag.short, q.sw, q.sh);
+    // Short handoff: the sentence is nearly gone before the tag shows, so they don't ghost.
+    tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0.32, 0.46, t)).toFixed(3);
+    tag.short.style.opacity = p <= 0 ? 0 : (ss(0.42, 0.56, t) * (1 - ss(0.9, 1, p))).toFixed(3);
+    tag.short.style.setProperty("--land", ss(0.85, 1, t).toFixed(3)); // dark in flight, grey on landing
   };
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
   // up under the header into the button; the button flashes as each one goes in.
