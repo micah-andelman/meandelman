@@ -1881,9 +1881,10 @@ html.docking .top .mark { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
 html.docking:not(.docked-end) .top .mark { pointer-events: none; }
 html.docking .top .mark:focus-visible { opacity: 1; }
 /* opacity, not visibility: the h1 and the links stay in the accessibility tree */
-html.docking.docked-start .hero h1, html.docking.docked-start .hero .index { opacity: 0; }
-html.docking.docked-start .hero .index:focus-within { opacity: 1; }
-html.dock-measure .hero h1, html.dock-measure .hero .index { opacity: 1 !important; }
+/* !important: the exploded-board fade (html.explode .hero.exploding :is(h1, ...)) is more specific */
+html.docking.docked-start .hero h1, html.docking.docked-start .hero .index { opacity: 0 !important; }
+html.docking.docked-start .hero .index:focus-within { opacity: 1 !important; }
+html.docking.dock-measure .hero h1, html.docking.dock-measure .hero .index { opacity: 1 !important; }
 html.dock-measure .dock > span { opacity: 0 !important; }
 .pmenu-btn.notched { animation: notch .6s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes notch { 0% { color: var(--copper); transform: translateY(-2px); } 40% { color: var(--copper); transform: translateY(1px); } 100% { transform: none; } }
