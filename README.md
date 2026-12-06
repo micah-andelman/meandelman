@@ -49,7 +49,7 @@ Links between pages use the `.html` names so this works; on Cloudflare they redi
 ./deploy.sh
 ```
 
-This copies the site into `dist/`, adds content hashes to the CSS and JS links so browsers never run a stale copy, and deploys with Wrangler.
+`deploy.sh` copies an explicit list of files, so a new top-level CSS or JS file has to be added to its `cp`, hash and minify lines or it won't ship. This copies the site into `dist/`, adds content hashes to the CSS and JS links so browsers never run a stale copy, and deploys with Wrangler.
 
 ## How it was built
 
