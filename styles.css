@@ -1918,6 +1918,6 @@ html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); 
 @media (max-width: 520px) { .mark-tag { display: none; } }
 /* Pieces of the intro line that become the header tag (ECE, UMD, '29) */
 html.tag-dock.docked-start .hero .tag-src { opacity: 0 !important; }
-.dock-short { font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: var(--ink-3); }
+.dock-short { --land: 0; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)); }
 .dock-long { color: var(--ink); }
 html.tag-dock .hero .who p:first-child { opacity: clamp(0, 1 - var(--dock, 0) * 4, 1) !important; } /* the leftover words go too */
