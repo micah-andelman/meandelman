@@ -1173,3 +1173,169 @@
     }
   }
 })();
+
+// ===================================================================== Docking the hero
+// Scrolling off the home hero, the name lifts off the board and slides into the header's
+// name slot (the two lines close up into one), and the project titles fly up one after
+// another and notch into the Projects menu. Scroll-scrubbed: copies in a fixed layer
+// travel between the measured start and end text boxes; the real ones hide meanwhile.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = document.querySelector(".hero");
+  const h1 = hero && hero.querySelector("h1");
+  const mark = document.querySelector(".top .mark");
+  const pbtn = document.querySelector(".pmenu-btn");
+  const index = hero && hero.querySelector(".index");
+  if (!h1 || !mark || !pbtn || !index) return;
+  const root = document.documentElement;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const textRect = (node, from, to) => {
+    const r = document.createRange();
+    if (from == null) r.selectNodeContents(node); else { r.setStart(node, from); r.setEnd(node, to); }
+    return r.getBoundingClientRect();
+  };
+
+  const layer = document.createElement("div");
+  layer.className = "dock";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  // Project chips travel below the header, so they can slide up under it into the menu.
+  const under = document.createElement("div");
+  under.className = "dock dock-under";
+  under.setAttribute("aria-hidden", "true");
+  document.body.appendChild(under);
+  const make = (cls, text, into = layer) => {
+    const s = document.createElement("span");
+    s.className = cls;
+    s.textContent = text;
+    into.appendChild(s);
+    return s;
+  };
+  const words = [...h1.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const names = words.map((n) => make("dock-name", n.textContent.trim()));
+  const titles = [...index.querySelectorAll("a > span:first-child")];
+  const projs = titles.map((t) => make("dock-proj", t.textContent, under));
+  root.classList.add("docking");
+
+  // Each copy is placed by matching its own text box (measured untransformed) to a target box.
+  const fit = (el, box, s) => {
+    const o = el._o;
+    return { x: box.left - o.x * s, y: box.top + box.height / 2 - (o.y + o.h / 2) * s, s };
+  };
+  let paths = [];
+  const measure = () => {
+    root.classList.add("dock-measure"); // real text visible, hero flat, copies at rest
+    // Flatten the exploded board while measuring (reload or resize partway down the page).
+    const prevT = hero.style.transform, prevE = hero.style.getPropertyValue("--e"), wasX = hero.classList.contains("exploding");
+    hero.style.transform = "none";
+    hero.style.setProperty("--e", "0");
+    hero.classList.remove("exploding");
+    const hs = getComputedStyle(h1);
+    layer.style.setProperty("--fs", hs.fontSize);
+    [...names, ...projs].forEach((el) => { el.style.transform = "none"; });
+    const ps = getComputedStyle(titles[0]);
+    projs.forEach((el) => {
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) el.style[k] = ps[k];
+    });
+    [...names, ...projs].forEach((el) => {
+      const r = textRect(el.firstChild), b = el.getBoundingClientRect();
+      el._o = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+    });
+    // Where the name words sit inside the header's "Micah Andelman".
+    const mt = mark.firstChild, txt = mt.textContent;
+    let at = 0;
+    const markBoxes = names.map((el) => {
+      const i = txt.indexOf(el.textContent, at);
+      at = i + el.textContent.length;
+      return textRect(mt, i, at);
+    });
+    const btnText = [...pbtn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    const bb = textRect(btnText);
+    // Measured as if scrolled to the top: the header is sticky and the hero starts at the top
+    // of its scene, so shift by however far the hero sits from there right now.
+    const dy = hero.parentElement.getBoundingClientRect().top + scrollY - hero.getBoundingClientRect().top;
+    paths = [
+      ...names.map((el, i) => {
+        const a = textRect(words[i]), b = markBoxes[i];
+        return { el, kind: "name", i, from: fit(el, { left: a.left, top: a.top + dy, height: a.height }, a.width / el._o.w),
+          to: fit(el, b, b.width / el._o.w) };
+      }),
+      ...projs.map((el, i) => {
+        const a = textRect(titles[i].firstChild);
+        // Lines up just under the Projects button, then slides straight up under the header.
+        const s1 = (bb.height * 0.82) / el._o.h;
+        const w = el.offsetWidth * s1, h = el.offsetHeight * s1, cx = bb.left + bb.width / 2;
+        const hb = document.querySelector(".top").getBoundingClientRect().bottom;
+        return { el, kind: "proj", i, from: fit(el, { left: a.left, top: a.top + dy, height: a.height }, 1),
+          mid: { x: cx - w / 2, y: hb + 10, s: s1 }, to: { x: cx - w / 2, y: bb.top + bb.height / 2 - h / 2, s: s1 } };
+      }),
+    ];
+    // Match the copies' copper gradient to the slice of the h1's gradient each word shows.
+    const hr = h1.getBoundingClientRect(), bgW = hr.width * 2.6, bx = hs.backgroundPositionX;
+    const pos = bx.endsWith("%") ? ((hr.width - bgW) * parseFloat(bx)) / 100 : parseFloat(bx) || 0;
+    names.forEach((el, i) => {
+      el.style.backgroundSize = `${bgW.toFixed(1)}px 100%`;
+      el.style.backgroundPosition = `${(pos - (textRect(words[i]).left - hr.left) + el._o.x).toFixed(1)}px 0`;
+    });
+    hero.style.transform = prevT;
+    if (prevE) hero.style.setProperty("--e", prevE);
+    hero.classList.toggle("exploding", wasX);
+    root.classList.remove("dock-measure");
+    vh = innerHeight;
+    last = -1;
+    tick();
+  };
+
+  let last = -1, ticking = false, vh = innerHeight;
+  const tick = () => {
+    ticking = false;
+    const p = clamp(scrollY / (vh * 0.6));
+    if (Math.abs(p - last) < 0.0005 || !paths.length) return;
+    last = p;
+    root.style.setProperty("--dock", p.toFixed(4));
+    root.classList.toggle("docked-start", p > 0);
+    root.classList.toggle("docked-end", p > 0.9);
+    for (const q of paths) {
+      if (q.kind === "proj") { proj(q, p); continue; }
+      // Line two starts a beat later, so it swings up beside line one.
+      const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p), ty = 1 - Math.pow(1 - t, 2.2);
+      const x = lerp(q.from.x, q.to.x, t), y = lerp(q.from.y, q.to.y, ty);
+      const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
+      q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+      q.el.style.opacity = p <= 0 ? 0 : (1 - ss(0.9, 1, p)).toFixed(3);
+    }
+  };
+  // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
+  // up under the header into the button; the button flashes as each one goes in.
+  const proj = (q, p) => {
+    const a = 0.1 + q.i * 0.12, t = clamp((p - a) / 0.5); // each slides in before the next arrives
+    const t1 = ss(0, 0.75, t), t2 = ss(0.75, 1, t);
+    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.mid.s), t1));
+    const x = lerp(q.from.x, q.mid.x, t1);
+    const y = lerp(lerp(q.from.y, q.mid.y, 1 - Math.pow(1 - t1, 1.6)), q.to.y, t2);
+    q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    q.el.style.opacity = p <= 0 || t >= 1 ? 0 : 1;
+    q.el.style.setProperty("--k", ss(0, 0.2, t).toFixed(3));
+    const inside = t2 > 0.85;
+    if (inside && q.in === false) {
+      pbtn.classList.remove("notched");
+      void pbtn.offsetWidth;
+      pbtn.classList.add("notched");
+    }
+    q.in = inside;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  // Phones fire resize as the URL bar slides; only a width change moves anything.
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => {
+    if (innerWidth === rw) return;
+    rw = innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(measure, 150);
+  });
+  h1.addEventListener("animationend", () => requestAnimationFrame(measure)); // sheen moves the gradient
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+})();
