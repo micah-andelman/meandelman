@@ -1217,6 +1217,15 @@
   const names = words.map((n) => make("dock-name", n.textContent.trim()));
   const titles = [...index.querySelectorAll("a > span:first-child")];
   const projs = titles.map((t) => make("dock-proj", t.textContent, under));
+  // "Electrical engineering", "University of Maryland" and "December 2029" in the intro line
+  // each lift out and shrink into ECE, UMD and '29 in the tag beside the header name.
+  const mtag = document.querySelector(".top .mark-tag");
+  const who = hero.querySelector(".who p");
+  const srcs = who ? [...who.querySelectorAll(".tag-src")] : [];
+  const parts = ["ECE", "UMD", "’29"];
+  const tagBits = mtag && srcs.length === 3
+    ? srcs.map((sp, i) => ({ sp, part: parts[i], long: make("dock-long", sp.textContent), short: make("dock-short", parts[i]) }))
+    : [];
   root.classList.add("docking");
 
   // Each copy is placed by matching its own text box (measured untransformed) to a target box.
@@ -1236,10 +1245,15 @@
     layer.style.setProperty("--fs", hs.fontSize);
     [...names, ...projs].forEach((el) => { el.style.transform = "none"; });
     const ps = getComputedStyle(titles[0]);
+    const ws = who && getComputedStyle(who);
+    tagBits.forEach((b) => {
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) b.long.style[k] = ws[k];
+      b.long.style.transform = b.short.style.transform = "none";
+    });
     projs.forEach((el) => {
       for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) el.style[k] = ps[k];
     });
-    [...names, ...projs].forEach((el) => {
+    [...names, ...projs, ...tagBits.flatMap((b) => [b.long, b.short])].forEach((el) => {
       const r = textRect(el.firstChild), b = el.getBoundingClientRect();
       el._o = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
     });
@@ -1272,6 +1286,19 @@
           mid: { x: cx - w / 2, y: hb + 10, s: s1 }, to: { x: cx - w / 2, y: bb.top + bb.height / 2 - h / 2, s: s1 } };
       }),
     ];
+    const tagOn = tagBits.length > 0 && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
+    root.classList.toggle("tag-dock", tagOn);
+    if (tagOn) {
+      const mt = mtag.firstChild, txt = mt.textContent;
+      // A box of a given height, centred on cx, for a copy at the scale that makes its text that tall.
+      const centred = (el, cx, top, h) => { const s = h / el._o.h; return fit(el, { left: cx - (el._o.x + el._o.w / 2) * s + el._o.x * s, top, height: h }, s); };
+      tagBits.forEach((b, i) => {
+        const a = textRect(b.sp.firstChild), k = txt.indexOf(b.part), t = textRect(mt, k, k + b.part.length);
+        const acx = a.left + a.width / 2, tcx = t.left + t.width / 2;
+        paths.push({ el: b.long, kind: "long", i, from: fit(b.long, { left: a.left, top: a.top + dy, height: a.height }, a.width / b.long._o.w), to: centred(b.long, tcx, t.top, t.height) });
+        paths.push({ el: b.short, kind: "short", i, from: centred(b.short, acx, a.top + dy, a.height), to: fit(b.short, t, t.width / b.short._o.w) });
+      });
+    }
     // Match the copies' copper gradient to the slice of the h1's gradient each word shows.
     const hr = h1.getBoundingClientRect(), bgW = hr.width * 2.6, bx = hs.backgroundPositionX;
     const pos = bx.endsWith("%") ? ((hr.width - bgW) * parseFloat(bx)) / 100 : parseFloat(bx) || 0;
@@ -1299,6 +1326,7 @@
     root.classList.toggle("docked-end", p > 0.9);
     for (const q of paths) {
       if (q.kind === "proj") { proj(q, p); continue; }
+      if (q.kind === "long" || q.kind === "short") { tagBit(q, p); continue; }
       // Line two starts a beat later, so it swings up beside line one.
       const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p), ty = 1 - Math.pow(1 - t, 2.2);
       const x = lerp(q.from.x, q.to.x, t), y = lerp(q.from.y, q.to.y, ty);
@@ -1306,6 +1334,15 @@
       q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
       q.el.style.opacity = p <= 0 ? 0 : (1 - ss(0.9, 1, p)).toFixed(3);
     }
+  };
+  // Each phrase travels with the name while it swaps from the long words to the short tag.
+  const tagBit = (q, p) => {
+    const a = 0.04 + q.i * 0.06, t = ss(a, 0.88, p), ty = 1 - Math.pow(1 - t, 1.8);
+    const x = lerp(q.from.x, q.to.x, t), y = lerp(q.from.y, q.to.y, ty);
+    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
+    q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    const swap = ss(0.12, 0.5, t);
+    q.el.style.opacity = p <= 0 ? 0 : (q.kind === "long" ? 1 - swap : swap * (1 - ss(0.9, 1, p))).toFixed(3);
   };
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
   // up under the header into the button; the button flashes as each one goes in.
