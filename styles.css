@@ -1860,3 +1860,38 @@ picture { display: contents; }
 :root[data-theme="light"] .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; } }
 @media print { .card > a { transform: none !important; } .card-shine { display: none; } }
+
+/* ---------- Hero docks into the header ---------- */
+.dock { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.dock > span { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; will-change: transform, opacity; opacity: 0; line-height: 1; }
+.dock-name {
+  font-family: var(--display); font-weight: 700; font-size: var(--fs, 200px); letter-spacing: -.02em;
+  color: transparent;
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--copper) 78%, #000) 0%, var(--copper) 30%,
+    color-mix(in srgb, var(--copper) 55%, #fff) 46%, var(--copper) 54%,
+    color-mix(in srgb, var(--copper) 82%, #000) 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text;
+}
+.dock-proj { --k: 0; color: var(--ink); padding: .25em .6em; border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) calc(var(--k) * 100%), transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--copper) calc(var(--k) * 100%), transparent), 0 6px 16px rgb(0 0 0 / calc(var(--k) * .3)); }
+html.docking .top .mark { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
+html.docking:not(.docked-end) .top .mark { pointer-events: none; }
+html.docking .top .mark:focus-visible { opacity: 1; }
+/* opacity, not visibility: the h1 and the links stay in the accessibility tree */
+html.docking.docked-start .hero h1, html.docking.docked-start .hero .index { opacity: 0; }
+html.docking.docked-start .hero .index:focus-within { opacity: 1; }
+html.dock-measure .hero h1, html.dock-measure .hero .index { opacity: 1 !important; }
+html.dock-measure .dock > span { opacity: 0 !important; }
+.pmenu-btn.notched { animation: notch .6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes notch { 0% { color: var(--copper); transform: translateY(-2px); } 40% { color: var(--copper); transform: translateY(1px); } 100% { transform: none; } }
+@media print { .dock { display: none; } }
+.dock-under { z-index: 4; } /* below the sticky header (z 5), so chips slide in under it */
+
+/* ---------- Scroll progress in place of the scroll bar ---------- */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 7; height: 3px; background: var(--ink-3); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media print { .scroll-progress { display: none; } }
