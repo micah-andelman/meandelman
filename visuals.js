@@ -1288,13 +1288,17 @@
     const tagOn = !!tag && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
     root.classList.toggle("tag-dock", tagOn);
     if (tagOn) {
-      // The sentence stays where it is; the chip starts left-aligned on it, as tall as the
-      // paragraph (capped to its width), and ends on the header tag's box.
+      // The pill first outlines the whole sentence (box), collapses to a big pill on the
+      // sentence's left (from), then flies and shrinks onto the header tag (to).
       const a = who.getBoundingClientRect(), t = mtag.getBoundingClientRect();
+      tag.short.style.width = tag.short.style.height = "";
       const sw = tag.short.offsetWidth, sh = tag.short.offsetHeight;
       const s0 = Math.min(a.height / sh, a.width / sw);
       tag.long.style.transform = `translate3d(${a.left.toFixed(2)}px,${(a.top + dy).toFixed(2)}px,0)`;
+      const padX = 10, padY = 6;
       paths.push({ kind: "tag", el: tag.short, sw, sh,
+        box: { x: a.left - padX, y: a.top + dy - padY, w: a.width + 2 * padX, h: a.height + 2 * padY },
+        text: { x: a.left, y: a.top + dy, w: a.width, h: a.height },
         from: { x: a.left, y: a.top + dy + (a.height - sh * s0) / 2, s: s0 },
         to: { x: t.left, y: t.top + (t.height - sh) / 2, s: t.width / sw } });
     }
@@ -1341,15 +1345,39 @@
   // Two steps. 1: standing still, the sentence fades out as the big chip fades in on the same
   // spot. 2: the chip alone flies up and shrinks into the header tag, after the name has landed.
   const tagMove = (q, p) => {
-    const t1 = ss(0.1, 0.3, p), t2 = ss(0.3, 0.97, p);
-    // Sideways first, so it is already clear of the name when it comes up beside it.
-    const x = lerp(q.from.x, q.to.x, 1 - Math.pow(1 - t2, 2.4)), y = lerp(q.from.y, q.to.y, t2 * t2 * (3 - 2 * t2));
-    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t2));
-    tag.short.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
-    const swap = ss(0.1, 0.9, t1); // complementary, so the spot never goes empty
-    tag.long.style.opacity = p <= 0 ? 0 : (1 - swap).toFixed(3);
-    tag.short.style.opacity = p <= 0 ? 0 : (swap * (1 - ss(0.9, 1, p))).toFixed(3);
-    tag.short.style.setProperty("--land", ss(0.85, 1, t2).toFixed(3)); // dark in flight, grey on landing
+    const t1 = ss(0.06, 0.32, p), t2 = ss(0.32, 0.97, p);
+    const el = tag.short, s0 = q.from.s;
+    if (t2 <= 0) {
+      // Collapse: the outline closes in from around the sentence to the pill's own size, at the
+      // big pill's scale (so the border and corners stay in proportion). The sentence fades out
+      // as it closes, the tag's text fades in at the end, and the fill comes up behind it.
+      const k = ss(0.1, 1, t1);
+      const x = lerp(q.box.x, q.from.x, k), y = lerp(q.box.y, q.from.y, k);
+      const w = lerp(q.box.w / s0, q.sw, k), h = lerp(q.box.h / s0, q.sh, k);
+      el.style.width = w.toFixed(2) + "px";
+      el.style.height = h.toFixed(2) + "px";
+      // The sentence is clipped to the closing outline, so the words are swallowed, not cut across.
+      const T = q.text, r = 4 * s0;
+      const cl = Math.max(0, x - T.x), ct = Math.max(0, y - T.y);
+      const cr = Math.max(0, T.x + T.w - (x + w * s0)), cb = Math.max(0, T.y + T.h - (y + h * s0));
+      tag.long.style.clipPath = `inset(${ct.toFixed(1)}px ${cr.toFixed(1)}px ${cb.toFixed(1)}px ${cl.toFixed(1)}px round ${r.toFixed(1)}px)`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s0.toFixed(4)})`;
+      el.style.setProperty("--txt", ss(0.5, 0.95, t1).toFixed(3));
+      el.style.setProperty("--fill", ss(0.45, 1, t1).toFixed(3));
+      tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0.15, 0.6, t1)).toFixed(3);
+      el.style.opacity = p <= 0 ? 0 : ss(0, 0.12, t1).toFixed(3);
+    } else {
+      // Fly: one solid pill. Sideways first, so it is clear of the name when it comes up beside it.
+      el.style.width = el.style.height = "";
+      el.style.setProperty("--txt", "1");
+      el.style.setProperty("--fill", "1");
+      const x = lerp(q.from.x, q.to.x, 1 - Math.pow(1 - t2, 2.4)), y = lerp(q.from.y, q.to.y, t2 * t2 * (3 - 2 * t2));
+      const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t2));
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+      tag.long.style.opacity = 0;
+      el.style.opacity = (1 - ss(0.9, 1, p)).toFixed(3);
+    }
+    el.style.setProperty("--land", ss(0.85, 1, t2).toFixed(3)); // dark in flight, grey on landing
   };
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
   // up under the header into the button; the button flashes as each one goes in.

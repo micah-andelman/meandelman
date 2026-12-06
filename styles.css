@@ -1919,5 +1919,7 @@ html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); 
 /* The intro line that becomes the header tag (ECE UMD '29) */
 html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 .dock > .dock-long { white-space: normal; color: var(--ink); }
-.dock > .dock-short { --land: 0; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); font: 600 12px/1.4 var(--text); letter-spacing: .04em;
-  color: color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)); }
+.dock > .dock-short { --land: 0; --txt: 1; --fill: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
+  background: color-mix(in srgb, var(--paper) calc(var(--fill) * 100%), transparent);
+  color: color-mix(in srgb, color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)) calc(var(--txt) * 100%), transparent); }
