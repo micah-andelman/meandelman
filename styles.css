@@ -1912,3 +1912,7 @@ html.docking .hero .ly-tag-cu { display: none; }
   45% { color: var(--copper); transform: translateY(1px) scale(1); text-shadow: 0 0 6px color-mix(in srgb, var(--copper) 50%, transparent); }
   100% { transform: none; text-shadow: none; }
 }
+/* Class tag beside the header name */
+.mark-tag { margin-left: calc(-1 * clamp(14px, 2.5vw, 28px) + 10px); padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; }
+html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
+@media (max-width: 520px) { .mark-tag { display: none; } }
