@@ -1217,7 +1217,7 @@
   const names = words.map((n) => make("dock-name", n.textContent.trim()));
   const titles = [...index.querySelectorAll("a > span:first-child")];
   const projs = titles.map((t) => make("dock-proj", t.textContent, under));
-  // The intro line lifts off as one piece, shrinks, and turns into the ECE UMD '29 tag beside
+  // The intro line lifts off as one piece, shrinks, and turns into the B.S. EE 2029 tag beside
   // the header name, landing just after the name does.
   const mtag = document.querySelector(".top .mark-tag");
   const who = hero.querySelector(".who p");
