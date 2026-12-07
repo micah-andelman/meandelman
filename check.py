@@ -2,8 +2,10 @@
 
 Run after build.sh. Exits 1 and lists every problem if anything an HTML page,
 the stylesheet, the sitemap or _redirects points at is missing from dist/.
-Asset paths that only appear inside JS are reported as warnings, since some
-(like img/brimcam/pov.mp4) are optional on purpose.
+Some missing files are warnings, not errors, because they're optional on
+purpose: asset paths that only appear inside JS, anything in OPTIONAL below,
+and anything inside a [data-media] section (main.js hides those sections
+until every file in them loads).
 
     python3 check.py
 """
@@ -28,8 +30,27 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids = [], set()
+        self.optional = set()  # refs inside a [data-media] section
+        self.media = None  # [tag, depth] of the open [data-media] element
+
+    def handle_endtag(self, tag):
+        if self.media and tag == self.media[0]:
+            self.media[1] -= 1
+            if self.media[1] == 0:
+                self.media = None
 
     def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if self.media and tag == self.media[0]:
+            self.media[1] += 1
+        elif self.media is None and "data-media" in a:
+            self.media = [tag, 1]
+        before = len(self.refs)
+        self._collect(tag, attrs)
+        if self.media:
+            self.optional.update(self.refs[before:])
+
+    def _collect(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
             self.ids.add(a["id"])
@@ -79,7 +100,7 @@ def target(path, base):
     return None
 
 
-def check(ref, base, where, ids_by_page, redirect_sources=frozenset()):
+def check(ref, base, where, ids_by_page, redirect_sources=frozenset(), optional=frozenset()):
     ref = ref.strip()
     if not ref or ref.startswith(("mailto:", "tel:", "data:", "javascript:", "blob:", "%23")):
         return
@@ -96,6 +117,9 @@ def check(ref, base, where, ids_by_page, redirect_sources=frozenset()):
         page = target(path, base)
         if page is None and path.lstrip("/") in OPTIONAL:
             warnings.append(f"{where}: {ref} is not in dist/ yet (listed as optional in check.py)")
+            return
+        if page is None and ref in optional:
+            warnings.append(f"{where}: {ref} is not in dist/ yet (inside a [data-media] section, hidden until its files load)")
             return
         if page is None:
             errors.append(f"{where}: {ref} -> nothing in dist/ at that path")
@@ -119,7 +143,7 @@ def main():
         for ref in p.refs:
             if name == "404.html" and not urlsplit(ref).scheme and not ref.startswith(("/", "#", "mailto:", "tel:", "data:")):
                 errors.append(f"404.html: {ref} is relative; it breaks when the 404 page is served at /a/b")
-            check(ref, "/" + name, name, ids, sources)
+            check(ref, "/" + name, name, ids, sources, p.optional)
     for css in sorted(DIST.glob("**/*.css")):
         rel = "/" + css.relative_to(DIST).as_posix()
         for ref in re.findall(r"url\(\s*['\"]?([^'\")]+)", css.read_text(encoding="utf-8")):
