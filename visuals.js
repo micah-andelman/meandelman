@@ -1173,3 +1173,242 @@
     }
   }
 })();
+
+// ===================================================================== Docking the hero
+// Scrolling off the home hero, the name lifts off the board and slides into the header's
+// name slot (the two lines close up into one), and the project titles fly up one after
+// another and notch into the Projects menu. Scroll-scrubbed: copies in a fixed layer
+// travel between the measured start and end text boxes; the real ones hide meanwhile.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = document.querySelector(".hero");
+  const h1 = hero && hero.querySelector("h1");
+  const mark = document.querySelector(".top .mark");
+  const pbtn = document.querySelector(".pmenu-btn");
+  const index = hero && hero.querySelector(".index");
+  if (!h1 || !mark || !pbtn || !index) return;
+  const root = document.documentElement;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const textRect = (node, from, to) => {
+    const r = document.createRange();
+    if (from == null) r.selectNodeContents(node); else { r.setStart(node, from); r.setEnd(node, to); }
+    return r.getBoundingClientRect();
+  };
+
+  const layer = document.createElement("div");
+  layer.className = "dock";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  // Project chips travel below the header, so they can slide up under it into the menu.
+  const under = document.createElement("div");
+  under.className = "dock dock-under";
+  under.setAttribute("aria-hidden", "true");
+  document.body.appendChild(under);
+  const make = (cls, text, into = layer) => {
+    const s = document.createElement("span");
+    s.className = cls;
+    s.textContent = text;
+    into.appendChild(s);
+    return s;
+  };
+  const words = [...h1.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const names = words.map((n) => make("dock-name", n.textContent.trim()));
+  const titles = [...index.querySelectorAll("a > span:first-child")];
+  const projs = titles.map((t) => make("dock-proj", t.textContent, under));
+  // The intro line lifts off as one piece, shrinks, and turns into the B.S. EE 2029 tag beside
+  // the header name, landing just after the name does.
+  const mtag = document.querySelector(".top .mark-tag");
+  const who = hero.querySelector(".who p");
+  const tag = mtag && who ? { long: make("dock-long", who.textContent), short: make("dock-short", mtag.textContent) } : null;
+  root.classList.add("docking");
+
+  // Each copy is placed by matching its own text box (measured untransformed) to a target box.
+  const fit = (el, box, s) => {
+    const o = el._o;
+    return { x: box.left - o.x * s, y: box.top + box.height / 2 - (o.y + o.h / 2) * s, s };
+  };
+  let paths = [];
+  const measure = () => {
+    root.classList.add("dock-measure"); // real text visible, hero flat, copies at rest
+    // Flatten the exploded board while measuring (reload or resize partway down the page).
+    const prevT = hero.style.transform, prevE = hero.style.getPropertyValue("--e"), wasX = hero.classList.contains("exploding");
+    hero.style.transform = "none";
+    hero.style.setProperty("--e", "0");
+    hero.classList.remove("exploding");
+    const hs = getComputedStyle(h1);
+    layer.style.setProperty("--fs", hs.fontSize);
+    [...names, ...projs].forEach((el) => { el.style.transform = "none"; });
+    const ps = getComputedStyle(titles[0]);
+    const ws = who && getComputedStyle(who);
+    if (tag) {
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight"]) tag.long.style[k] = ws[k];
+      tag.long.style.width = who.getBoundingClientRect().width + "px"; // wraps the same as the real line
+      tag.long.style.transform = tag.short.style.transform = "none";
+    }
+    projs.forEach((el) => {
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing"]) el.style[k] = ps[k];
+    });
+    [...names, ...projs].forEach((el) => {
+      const r = textRect(el.firstChild), b = el.getBoundingClientRect();
+      el._o = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+    });
+    // Where the name words sit inside the header's "Micah Andelman".
+    const mt = mark.firstChild, txt = mt.textContent;
+    let at = 0;
+    const markBoxes = names.map((el) => {
+      const i = txt.indexOf(el.textContent, at);
+      at = i + el.textContent.length;
+      return textRect(mt, i, at);
+    });
+    const btnText = [...pbtn.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    const bb = textRect(btnText);
+    // Measured where the hero sits once it pins (its sticky top), which is where it is while the
+    // copies fly; at the very top of the page it can sit a few px lower before pinning.
+    const pinTop = parseFloat(getComputedStyle(hero).top);
+    const dy = Number.isFinite(pinTop) ? pinTop - hero.getBoundingClientRect().top
+      : hero.parentElement.getBoundingClientRect().top + scrollY - hero.getBoundingClientRect().top;
+    paths = [
+      ...names.map((el, i) => {
+        const a = textRect(words[i]), b = markBoxes[i];
+        return { el, kind: "name", i, from: fit(el, { left: a.left, top: a.top + dy, height: a.height }, a.width / el._o.w),
+          to: fit(el, b, b.width / el._o.w) };
+      }),
+      ...projs.map((el, i) => {
+        const a = textRect(titles[i].firstChild);
+        // Lines up just under the Projects button, then slides straight up under the header.
+        const s1 = (bb.height * 0.82) / el._o.h;
+        const w = el.offsetWidth * s1, h = el.offsetHeight * s1, cx = bb.left + bb.width / 2;
+        const hb = document.querySelector(".top").getBoundingClientRect().bottom;
+        return { el, kind: "proj", i, from: fit(el, { left: a.left, top: a.top + dy, height: a.height }, 1),
+          mid: { x: cx - w / 2, y: hb + 10, s: s1 }, to: { x: cx - w / 2, y: bb.top + bb.height / 2 - h / 2, s: s1 } };
+      }),
+    ];
+    const tagOn = !!tag && mtag.getClientRects().length > 0; // header tag is hidden on narrow phones
+    root.classList.toggle("tag-dock", tagOn);
+    if (tagOn) {
+      // The pill first outlines the whole sentence (box), collapses to a big pill on the
+      // sentence's left (from), then flies and shrinks onto the header tag (to).
+      const a = who.getBoundingClientRect(), t = mtag.getBoundingClientRect();
+      tag.short.style.width = tag.short.style.height = "";
+      const sw = tag.short.offsetWidth, sh = tag.short.offsetHeight;
+      const s0 = Math.min(a.height / sh, a.width / sw);
+      tag.long.style.transform = `translate3d(${a.left.toFixed(2)}px,${(a.top + dy).toFixed(2)}px,0)`;
+      const padX = 10, padY = 6;
+      paths.push({ kind: "tag", el: tag.short, sw, sh,
+        box: { x: a.left - padX, y: a.top + dy - padY, w: a.width + 2 * padX, h: a.height + 2 * padY },
+        text: { x: a.left, y: a.top + dy, w: a.width, h: a.height },
+        from: { x: a.left, y: a.top + dy + (a.height - sh * s0) / 2, s: s0 },
+        to: { x: t.left, y: t.top + (t.height - sh) / 2, s: t.width / sw } });
+    }
+    // Match the copies' copper gradient to the slice of the h1's gradient each word shows.
+    const hr = h1.getBoundingClientRect(), bgW = hr.width * 2.6, bx = hs.backgroundPositionX;
+    const pos = bx.endsWith("%") ? ((hr.width - bgW) * parseFloat(bx)) / 100 : parseFloat(bx) || 0;
+    names.forEach((el, i) => {
+      el.style.backgroundSize = `${bgW.toFixed(1)}px 100%`;
+      el.style.backgroundPosition = `${(pos - (textRect(words[i]).left - hr.left) + el._o.x).toFixed(1)}px 0`;
+    });
+    hero.style.transform = prevT;
+    if (prevE) hero.style.setProperty("--e", prevE);
+    hero.classList.toggle("exploding", wasX);
+    root.classList.remove("dock-measure");
+    vh = innerHeight;
+    last = -1;
+    tick();
+  };
+
+  let last = -1, ticking = false, vh = innerHeight;
+  const tick = () => {
+    ticking = false;
+    const p = clamp(scrollY / (vh * 0.6));
+    if (Math.abs(p - last) < 0.0005 || !paths.length) return;
+    last = p;
+    root.style.setProperty("--dock", p.toFixed(4));
+    root.classList.toggle("docked-start", p > 0);
+    root.classList.toggle("docked-end", p > 0.9);
+    for (const q of paths) {
+      if (q.kind === "proj") { proj(q, p); continue; }
+      if (q.kind === "tag") { tagMove(q, p); continue; }
+      // Line two starts a beat later, so it swings up beside line one.
+      // Line two slides right before it rises, so it never passes over line one.
+      const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p);
+      const tx = q.i ? 1 - Math.pow(1 - t, 2.4) : t, ty = q.i ? t * t * (3 - 2 * t) : 1 - Math.pow(1 - t, 2.2);
+      const x = lerp(q.from.x, q.to.x, tx), y = lerp(q.from.y, q.to.y, ty);
+      const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
+      q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+      q.el.style.opacity = p <= 0 ? 0 : (1 - ss(0.9, 1, p)).toFixed(3);
+    }
+  };
+  // One object: both copies share a centre and a width; the sentence fades into the tag halfway.
+  // It starts later and rises without easing out, so it trails the name and lands after it.
+  // Two steps. 1: standing still, the sentence fades out as the big chip fades in on the same
+  // spot. 2: the chip alone flies up and shrinks into the header tag, after the name has landed.
+  const tagMove = (q, p) => {
+    const t1 = ss(0.06, 0.32, p), t2 = ss(0.32, 0.97, p);
+    const el = tag.short, s0 = q.from.s;
+    if (t2 <= 0) {
+      // Collapse: the outline closes in from around the sentence to the pill's own size, at the
+      // big pill's scale (so the border and corners stay in proportion). The sentence fades out
+      // as it closes, the tag's text fades in at the end, and the fill comes up behind it.
+      const k = ss(0.1, 1, t1);
+      const x = lerp(q.box.x, q.from.x, k), y = lerp(q.box.y, q.from.y, k);
+      const w = lerp(q.box.w / s0, q.sw, k), h = lerp(q.box.h / s0, q.sh, k);
+      el.style.width = w.toFixed(2) + "px";
+      el.style.height = h.toFixed(2) + "px";
+      // The sentence is clipped to the closing outline, so the words are swallowed, not cut across.
+      const T = q.text, r = 4 * s0;
+      const cl = Math.max(0, x - T.x), ct = Math.max(0, y - T.y);
+      const cr = Math.max(0, T.x + T.w - (x + w * s0)), cb = Math.max(0, T.y + T.h - (y + h * s0));
+      tag.long.style.clipPath = `inset(${ct.toFixed(1)}px ${cr.toFixed(1)}px ${cb.toFixed(1)}px ${cl.toFixed(1)}px round ${r.toFixed(1)}px)`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s0.toFixed(4)})`;
+      el.style.setProperty("--txt", ss(0.5, 0.95, t1).toFixed(3));
+      el.style.setProperty("--fill", ss(0.45, 1, t1).toFixed(3));
+      tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0.15, 0.6, t1)).toFixed(3);
+      el.style.opacity = p <= 0 ? 0 : ss(0, 0.12, t1).toFixed(3);
+    } else {
+      // Fly: one solid pill. Sideways first, so it is clear of the name when it comes up beside it.
+      el.style.width = el.style.height = "";
+      el.style.setProperty("--txt", "1");
+      el.style.setProperty("--fill", "1");
+      const x = lerp(q.from.x, q.to.x, 1 - Math.pow(1 - t2, 2.4)), y = lerp(q.from.y, q.to.y, t2 * t2 * (3 - 2 * t2));
+      const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t2));
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+      tag.long.style.opacity = 0;
+      el.style.opacity = (1 - ss(0.9, 1, p)).toFixed(3);
+    }
+    el.style.setProperty("--land", ss(0.85, 1, t2).toFixed(3)); // dark in flight, grey on landing
+  };
+  // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
+  // up under the header into the button; the button flashes as each one goes in.
+  const proj = (q, p) => {
+    const a = 0.1 + q.i * 0.12, t = clamp((p - a) / 0.5); // each slides in before the next arrives
+    const t1 = ss(0, 0.75, t), t2 = ss(0.75, 1, t);
+    const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.mid.s), t1));
+    const x = lerp(q.from.x, q.mid.x, t1);
+    const y = lerp(lerp(q.from.y, q.mid.y, 1 - Math.pow(1 - t1, 1.6)), q.to.y, t2);
+    q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+    q.el.style.opacity = p <= 0 || t >= 1 ? 0 : 1;
+    q.el.style.setProperty("--k", ss(0, 0.2, t).toFixed(3));
+    const inside = t2 > 0.85;
+    if (inside && q.in === false) {
+      const cls = q.i === projs.length - 1 ? "notched-last" : "notched"; // the last one lands harder
+      pbtn.classList.remove("notched", "notched-last");
+      void pbtn.offsetWidth;
+      pbtn.classList.add(cls);
+    }
+    q.in = inside;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  // Phones fire resize as the URL bar slides; only a width change moves anything.
+  let rw = innerWidth, rt = 0;
+  addEventListener("resize", () => {
+    if (innerWidth === rw) return;
+    rw = innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(measure, 150);
+  });
+  h1.addEventListener("animationend", () => requestAnimationFrame(measure)); // sheen moves the gradient
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+})();

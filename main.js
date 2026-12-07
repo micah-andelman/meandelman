@@ -359,6 +359,25 @@ const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// A thin neutral line across the top fills as the page is read; it stands in for the hidden scroll bar.
+(() => {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.body); // the page keeps growing after load
+  update();
+})();
+
 
 // Power switch: flips light/dark, remembers the choice, and flashes the traces once.
 (() => {
@@ -563,7 +582,7 @@ onScroll();
 // Smooth scrolling (Lenis) for the wheel and trackpad: continuous, but calmer than the browser's
 // default. Each swipe moves the page about half as far as it normally would, and the page never runs
 // more than about half a screen ahead of itself, so a hard flick can't race past the scroll-driven
-// animations. Touch screens, keys and the scrollbar scroll natively.
+// animations. Touch screens and keys scroll natively.
 const lenis = (() => {
   if (REDUCED || !window.Lenis) return null;
   const head = document.querySelector(".top");
@@ -807,7 +826,7 @@ const lenis = (() => {
   row.scrollLeft = Math.max(0, c.left - r.left - (r.width - c.width) / 2);
 })();
 
-// Photo sections waiting on files (data-media on BrimCam and Pluto). Each <img> already points at
+// Photo sections waiting on files (data-media, on Pluto). Each <img> already points at
 // the file it needs. On the live site a section stays hidden until every one of its files loads, so
 // a half-shot gallery never goes out. Locally and on *.pages.dev previews it shows, with a marked
 // placeholder (path and shot list from data-shoot) in place of each missing file.
@@ -835,7 +854,7 @@ const lenis = (() => {
         code.textContent = img.getAttribute("src");
         s.textContent = img.dataset.shoot || "";
         ph.append(b, code, s);
-        if (img.classList.contains("fit")) ph.classList.add("fit");
+        
         img.replaceWith(ph);
       });
       sec.classList.add("has-todo");

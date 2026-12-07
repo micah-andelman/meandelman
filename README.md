@@ -11,7 +11,7 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 - **Block diagrams** for each project. Hover a part to see what it does and open the real firmware behind each part of the robot.
 - **Scroll-driven signal flow.** Each diagram pins in place while copper fills its traces from inputs to outputs.
 - **OTV photo gallery.** Swipe or arrow through the bench photos, newest build first.
-- **BrimCam and Pluto galleries.** The same ring, waiting on files in `img/brimcam/` and `img/pluto/`. Each `<img>` already points at its file; on the live site a gallery stays hidden until all of its files exist, and locally (or on a `*.pages.dev` preview) each missing file shows as a marked placeholder with its shot list.
+- **Pluto screenshots.** The same ring, waiting on files in `img/pluto/`. Each `<img>` already points at its file; on the live site the gallery stays hidden until all of its files exist, and locally (or on a `*.pages.dev` preview) each missing file shows as a marked placeholder with its shot list.
 - **OTV route replay** on a to-scale ENES100 arena, with a live status readout.
 - **Calm scrolling.** Wheel and trackpad scrolling is smooth (Lenis) at about half the usual sensitivity, paced so a hard flick can't race past the scroll animations. In the OTV course, a chapter that has finished playing glides on to the next with one scroll. Touch screens scroll natively.
 - **Small extras:** a light/dark power switch, a thermal view, a serial monitor (press the backtick key), an oscilloscope intro and a few hidden things.
@@ -32,7 +32,8 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 | `photos.py` | Resizes photos in `photos-in/` and strips their metadata |
 | `deploy.sh` | Builds `dist/` and deploys to Cloudflare Pages |
 | `vendor/` | [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling (MIT) and [three.js](https://threejs.org) 0.170.0 for the 3D OTV (MIT) |
-| `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, in idle time after load) |
+| `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, once the visitor first scrolls, taps or moves the mouse, or the cards come near) |
+| `brimcam-elec.js`, `brimcam-elec.css` | The BrimCam electronics walkthrough: the XIAO ESP32S3 Sense, battery, switch and touch pad in 3D, wired as built. Scrolling moves the camera from part to part, with callouts, current pulses along the wires, the shield lifting off the chip and the Sense board dropping away |
 | `models/otv.glb` | The OTV, converted from the team's Onshape STEP export (meshopt-compressed). The Arduino, breadboard and wiring are drawn in `otv3d.js` from photos |
 
 ## Run it locally
@@ -49,7 +50,7 @@ Links between pages use the `.html` names so this works; on Cloudflare they redi
 ./deploy.sh
 ```
 
-This copies the site into `dist/`, adds content hashes to the CSS and JS links so browsers never run a stale copy, and deploys with Wrangler.
+`deploy.sh` copies an explicit list of files, so a new top-level CSS or JS file has to be added to its `cp`, hash and minify lines or it won't ship. This copies the site into `dist/`, adds content hashes to the CSS and JS links so browsers never run a stale copy, and deploys with Wrangler.
 
 ## How it was built
 

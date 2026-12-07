@@ -95,7 +95,8 @@ a:hover { color: var(--mask); }
   transition: border-color .2s;
 }
 .top.scrolled { border-bottom-color: var(--rule); }
-.mark { font-family: var(--display); font-weight: 600; font-size: 20px; text-decoration: none; letter-spacing: .01em; }
+.mark { font-family: var(--display); font-weight: 600; font-size: 20px; text-decoration: none; letter-spacing: .01em; transition: color .2s; }
+.mark:hover, .mark:focus-visible { color: var(--copper); }
 .top nav { display: flex; gap: clamp(14px, 2.5vw, 28px); margin-left: auto; }
 .top nav a { text-decoration: none; font-size: 16px; color: var(--ink-2); }
 .top nav a:hover { color: var(--ink); }
@@ -1815,6 +1816,11 @@ html.thermal .pb-heat { opacity: .9; }
 }
 @media print { .glance-skip { display: none; } }
 
+/* ---------- BrimCam photos ---------- */
+.bc-photos { margin-top: clamp(40px, 7vh, 72px); }
+.project .bc-photos h2 { margin: 0 0 8px; font-family: var(--text); font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.bc-photos > p { margin: 0 0 20px; max-width: var(--measure); color: var(--ink-2); }
+
 /* ---------- OTV photos ---------- */
 .otv-photos { margin-top: clamp(40px, 7vh, 72px); }
 .project .otv-photos h2 { margin: 0 0 8px; font-family: var(--text); font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--ink); }
@@ -1855,10 +1861,8 @@ picture { display: contents; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; } }
 @media print { .card > a { transform: none !important; } .card-shine { display: none; } }
 
-/* ---------- BrimCam and Pluto photos ----------
-   Same ring as OTV's bench photos. Pluto's are phone screenshots, so its frames are phone-shaped,
-   and BrimCam's Telegram screenshot (.fit) sits whole on the board color instead of being cropped. */
-.otv-ring .bf-frame img.fit { object-fit: contain; }
+/* ---------- Pluto screenshots ----------
+   Same ring as OTV's bench photos, with phone-shaped frames. */
 .pluto-ring .bf-stage { --w: min(300px, 58vw); height: calc(var(--w) * 2.45); }
 .pluto-ring .bf-frame img { aspect-ratio: 1179 / 2556; object-position: top; }
 .pluto-ring .bf-frame, .pluto-ring .ph-slot { border-radius: 22px; }
@@ -1869,3 +1873,66 @@ picture { display: contents; }
 .ph-slot code { font-size: 13px; word-break: break-all; }
 .ph-slot span { color: var(--ink-2); }
 [data-media].has-todo::before { content: attr(data-todo); display: block; margin-bottom: 12px; padding: 8px 12px; border: 1px dashed var(--copper); border-radius: 6px; font-size: 13px; color: var(--copper-ink); }
+
+/* ---------- Hero docks into the header ---------- */
+.dock { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.dock > span { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; will-change: transform, opacity; opacity: 0; line-height: 1; }
+.dock-name {
+  font-family: var(--display); font-weight: 700; font-size: var(--fs, 200px); letter-spacing: -.02em;
+  color: transparent;
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--copper) 78%, #000) 0%, var(--copper) 30%,
+    color-mix(in srgb, var(--copper) 55%, #fff) 46%, var(--copper) 54%,
+    color-mix(in srgb, var(--copper) 82%, #000) 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text;
+}
+.dock-proj { --k: 0; color: var(--ink); padding: .25em .6em; border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) calc(var(--k) * 100%), transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--copper) calc(var(--k) * 100%), transparent), 0 6px 16px rgb(0 0 0 / calc(var(--k) * .3)); }
+html.docking .top .mark { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
+html.docking:not(.docked-end) .top .mark { pointer-events: none; }
+html.docking .top .mark:focus-visible { opacity: 1; }
+/* opacity, not visibility: the h1 and the links stay in the accessibility tree */
+/* !important: the exploded-board fade (html.explode .hero.exploding :is(h1, ...)) is more specific */
+html.docking.docked-start .hero h1, html.docking.docked-start .hero .index { opacity: 0 !important; }
+html.docking.docked-start .hero .index:focus-within { opacity: 1 !important; }
+html.docking.dock-measure .hero h1, html.docking.dock-measure .hero .index { opacity: 1 !important; }
+html.dock-measure .dock > span { opacity: 0 !important; }
+.pmenu-btn.notched { animation: notch .6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes notch { 0% { color: var(--copper); transform: translateY(-2px); } 40% { color: var(--copper); transform: translateY(1px); } 100% { transform: none; } }
+@media print { .dock { display: none; } }
+.dock-under { z-index: 4; } /* below the sticky header (z 5), so chips slide in under it */
+
+/* ---------- Scroll progress in place of the scroll bar ---------- */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 7; height: 3px; background: var(--ink-3); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media print { .scroll-progress { display: none; } }
+
+/* ---------- Dock follow-ups ---------- */
+/* The empty board: the J1-J4 nets and the Copper tag go once the name and list have left */
+html.docking .hero .hero-nets { opacity: clamp(0, 1 - var(--dock, 0) * 3, 1) !important; }
+html.docking .hero .ly-tag-cu { display: none; }
+/* The header name is copper, so the flying copy lands in its own colour */
+.top .mark { color: var(--copper-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .mark { color: var(--copper); } }
+:root[data-theme="dark"] .top .mark { color: var(--copper); }
+.top .mark:hover, .top .mark:focus-visible { color: var(--ink); }
+.pmenu-btn.notched-last { animation: notch-last .9s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes notch-last {
+  0% { color: var(--copper); transform: translateY(-3px) scale(1.12); text-shadow: 0 0 12px color-mix(in srgb, var(--copper) 80%, transparent); }
+  45% { color: var(--copper); transform: translateY(1px) scale(1); text-shadow: 0 0 6px color-mix(in srgb, var(--copper) 50%, transparent); }
+  100% { transform: none; text-shadow: none; }
+}
+/* Class tag beside the header name */
+.mark-tag { margin-left: calc(-1 * clamp(14px, 2.5vw, 28px) + 10px); padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; }
+html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
+@media (max-width: 520px) { .mark-tag { display: none; } }
+/* The intro line that becomes the header tag (B.S. EE 2029) */
+html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
+.dock > .dock-long { white-space: normal; color: var(--ink); }
+.dock > .dock-short { --land: 0; --txt: 1; --fill: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
+  background: color-mix(in srgb, var(--paper) calc(var(--fill) * 100%), transparent);
+  color: color-mix(in srgb, color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)) calc(var(--txt) * 100%), transparent); }
