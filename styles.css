@@ -1854,3 +1854,18 @@ picture { display: contents; }
 :root[data-theme="light"] .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; } }
 @media print { .card > a { transform: none !important; } .card-shine { display: none; } }
+
+/* ---------- BrimCam and Pluto photos ----------
+   Same ring as OTV's bench photos. Pluto's are phone screenshots, so its frames are phone-shaped,
+   and BrimCam's Telegram screenshot (.fit) sits whole on the board color instead of being cropped. */
+.otv-ring .bf-frame img.fit { object-fit: contain; }
+.pluto-ring .bf-stage { --w: min(300px, 58vw); height: calc(var(--w) * 2.45); }
+.pluto-ring .bf-frame img { aspect-ratio: 1179 / 2556; object-position: top; }
+.pluto-ring .bf-frame, .pluto-ring .ph-slot { border-radius: 22px; }
+/* Placeholders, shown only locally and on *.pages.dev previews (main.js) */
+.ph-slot { display: flex; flex-direction: column; justify-content: center; gap: 8px; aspect-ratio: 5 / 4; padding: 7% 8%; box-sizing: border-box; border: 2px dashed var(--copper); border-radius: 10px; background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(184 115 51 / .08) 14px 28px), var(--board); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.pluto-ring .ph-slot { aspect-ratio: 1179 / 2556; }
+.ph-slot b { font-family: var(--display); font-size: 22px; letter-spacing: .02em; text-transform: uppercase; color: var(--copper-ink); }
+.ph-slot code { font-size: 13px; word-break: break-all; }
+.ph-slot span { color: var(--ink-2); }
+[data-media].has-todo::before { content: attr(data-todo); display: block; margin-bottom: 12px; padding: 8px 12px; border: 1px dashed var(--copper); border-radius: 6px; font-size: 13px; color: var(--copper-ink); }

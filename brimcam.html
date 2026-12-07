@@ -85,6 +85,43 @@
       <p class="lede">A camera in the brim of a baseball cap that estimates the calories and macros in my dining-hall meals. It photographs the tray, a Telegram bot names each item and estimates the portion, and the numbers come from UMD Dining's published nutrition facts.</p>
       <p>It started as camera glasses, but the battery was too big to hide in a frame, so I moved it to a cap and took on the software too. The hardware only has to take a good photo of the tray, and everything else, from naming the food to adding up the macros, happens on the Telegram side.</p>
     </div>
+    <!-- Photos: each <img> points at the file it needs. Until every file exists, main.js hides this
+         section on meandelman.com and shows a marked placeholder per missing file on localhost and
+         *.pages.dev previews, using data-shoot as the shot list. -->
+    <section class="otv-photos brim-photos" data-media aria-labelledby="brim-ph-t">
+      <h2 id="brim-ph-t">On the bench</h2>
+      <p>The build so far, from the bare board to the cap on my head, and what it sends back.</p>
+      <div class="bf-show otv-ring brim-ring">
+        <div class="bf-stage">
+        <div class="bf-ring" style="--n:6">
+          <figure class="bf-panel" style="--i:0" data-title="The board" data-cap="The XIAO ESP32S3 Sense with its camera on the ribbon cable, before anything else is wired to it.">
+            <div class="bf-frame"><img src="img/brimcam/board-v1.jpg" width="1400" height="1120" loading="lazy" decoding="async" draggable="false" data-shoot="Close-up of the bare XIAO ESP32S3 Sense with the camera module attached, on a plain surface, lit from the side." alt="The Seeed XIAO ESP32S3 Sense on the bench with its OV2640 camera attached by a ribbon cable"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:1" data-title="Wired up" data-cap="The LiPo, slide switch, touch pad and recording LED wired to the board, laid out flat before they go into the cap.">
+            <div class="bf-frame"><img src="img/brimcam/wired-v1.jpg" width="1400" height="1120" loading="lazy" decoding="async" draggable="false" data-shoot="Every part wired together and laid out flat (board, LiPo, switch, touch pad, LED, antenna), shot from above." alt="The BrimCam electronics laid out flat: the XIAO board, the 500 mAh LiPo, the slide switch, the touch pad and the recording LED, joined by their wires"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:2" data-title="Under the brim" data-cap="The camera board and Wi-Fi antenna mounted under the front of the brim, with the LED at the tip.">
+            <div class="bf-frame"><img src="img/brimcam/brim-v1.jpg" width="1400" height="1120" loading="lazy" decoding="async" draggable="false" data-shoot="Looking up at the underside of the brim with the board, antenna and LED mounted." alt="Looking up at the underside of the cap's brim: the camera board angled down, the Wi-Fi antenna along the brim and the recording LED at the tip"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:3" data-title="Worn" data-cap="On my head. The camera rides just above eye level and looks down when I do.">
+            <div class="bf-frame"><img src="img/brimcam/worn-v1.jpg" width="1400" height="1120" loading="lazy" decoding="async" draggable="false" data-shoot="Side profile of you wearing the cap, looking down at a tray, so the brim angle reads." alt="Micah Andelman wearing the BrimCam cap, seen from the side, looking down at a dining-hall tray"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:4" data-title="The shot" data-cap="A photo straight off the cap's camera, unedited: a dining-hall tray from above.">
+            <div class="bf-frame"><img src="img/brimcam/shot-v1.jpg" width="1400" height="1120" loading="lazy" decoding="async" draggable="false" data-shoot="A real, unedited frame from the cap's OV2640 of a dining-hall tray. No other people's faces in frame." alt="An unedited photo taken by the BrimCam's camera: a dining-hall tray seen from above"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:5" data-title="The answer" data-cap="Herald's reply in Telegram: each item, its portion, and the calories and macros from UMD Dining's facts.">
+            <div class="bf-frame"><img class="fit" src="img/brimcam/reply-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="iPhone screenshot of Herald's Telegram reply to that same tray photo (items, portions, macros)." alt="A Telegram chat where the bot lists each item on the tray with its portion, calories and macros"></div>
+          </figure>
+        </div>
+        </div>
+        <div class="bf-controls">
+          <button type="button" class="bf-prev" aria-label="Previous photo">&larr;</button>
+          <p class="bf-cap" aria-live="polite"><b></b><span></span></p>
+          <button type="button" class="bf-next" aria-label="Next photo">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
     <div class="brimviz">
       <section class="o3 o3c" id="cap-3d" aria-labelledby="o3c-t">
         <h2 class="sr" id="o3c-t">The cap, exploded in 3D</h2>

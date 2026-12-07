@@ -806,3 +806,40 @@ const lenis = (() => {
   const r = row.getBoundingClientRect(), c = cur.getBoundingClientRect();
   row.scrollLeft = Math.max(0, c.left - r.left - (r.width - c.width) / 2);
 })();
+
+// Photo sections waiting on files (data-media on BrimCam and Pluto). Each <img> already points at
+// the file it needs. On the live site a section stays hidden until every one of its files loads, so
+// a half-shot gallery never goes out. Locally and on *.pages.dev previews it shows, with a marked
+// placeholder (path and shot list from data-shoot) in place of each missing file.
+(() => {
+  const preview = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])|\.pages\.dev$/.test(location.hostname);
+  document.querySelectorAll("[data-media]").forEach((sec) => {
+    const imgs = [...sec.querySelectorAll("img")];
+    if (!preview) sec.hidden = true;
+    const probe = (img) => new Promise((ok) => {
+      const t = new Image();
+      t.onload = () => ok(true);
+      t.onerror = () => ok(false);
+      t.src = img.getAttribute("src");
+    });
+    Promise.all(imgs.map(probe)).then((found) => {
+      const missing = found.filter((f) => !f).length;
+      if (!missing) { sec.hidden = false; return; }
+      if (!preview) return;
+      imgs.forEach((img, i) => {
+        if (found[i]) return;
+        const ph = document.createElement("div");
+        ph.className = "ph-slot";
+        const b = document.createElement("b"), code = document.createElement("code"), s = document.createElement("span");
+        b.textContent = "Photo needed";
+        code.textContent = img.getAttribute("src");
+        s.textContent = img.dataset.shoot || "";
+        ph.append(b, code, s);
+        if (img.classList.contains("fit")) ph.classList.add("fit");
+        img.replaceWith(ph);
+      });
+      sec.classList.add("has-todo");
+      sec.dataset.todo = `${missing} of ${imgs.length} files missing. This section stays hidden on meandelman.com until all are in place.`;
+    });
+  });
+})();

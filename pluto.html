@@ -106,6 +106,43 @@
       </dl>
     </div>
 
+    <!-- Photos: each <img> points at the file it needs. Until every file exists, main.js hides this
+         section on meandelman.com and shows a marked placeholder per missing file on localhost and
+         *.pages.dev previews, using data-shoot as the shot list. -->
+    <section class="otv-photos pluto-photos" data-media aria-labelledby="pluto-ph-t">
+      <h2 id="pluto-ph-t">In Telegram</h2>
+      <p>Real messages from Pluto, screenshotted on my phone.</p>
+      <div class="bf-show otv-ring pluto-ring">
+        <div class="bf-stage">
+        <div class="bf-ring" style="--n:6">
+          <figure class="bf-panel" style="--i:0" data-title="Morning brief" data-cap="The message it sends on its own each morning: today's classes, what is due, and whether to take the bus.">
+            <div class="bf-frame"><img src="img/pluto/morning-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="A real morning brief, full message visible." alt="A Pluto morning brief in Telegram listing today's classes, an assignment due and a bus suggestion"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:1" data-title="Asking a question" data-cap="A question about an exam, with the answer saying which parts it could not confirm.">
+            <div class="bf-frame"><img src="img/pluto/ask-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="You asking a question (ideally the exam one) and Pluto's full answer, including any 'not sure' note." alt="Asking Pluto about an upcoming exam in Telegram, and its answer flagging what it could not confirm"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:2" data-title="Finding study time" data-cap="Asking for time for a problem set, and Pluto blocking it on my calendar.">
+            <div class="bf-frame"><img src="img/pluto/study-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="Asking it to find study time and its reply that it blocked the time." alt="Asking Pluto to find time for a problem set, and its reply saying it blocked a study session"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:3" data-title="On the calendar" data-cap="The study block it added, sitting between my classes.">
+            <div class="bf-frame"><img src="img/pluto/calendar-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="Calendar day view showing the block Pluto created between classes." alt="A phone calendar day view with classes and the study block Pluto added"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:4" data-title="Campus buses" data-cap="Comparing walking with the next Shuttle-UM bus, using live bus positions.">
+            <div class="bf-frame"><img src="img/pluto/bus-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="A bus-vs-walk answer. Crop or blur anything that pins down where you live." alt="Pluto comparing walking with the next Shuttle-UM bus in Telegram"></div>
+          </figure>
+          <figure class="bf-panel" style="--i:5" data-title="Sunday review" data-cap="The longer weekly review it sends on Sundays.">
+            <div class="bf-frame"><img src="img/pluto/sunday-v1.png" width="1179" height="2556" loading="lazy" decoding="async" draggable="false" data-shoot="The top of a Sunday review." alt="The top of Pluto's Sunday weekly review in Telegram"></div>
+          </figure>
+        </div>
+        </div>
+        <div class="bf-controls">
+          <button type="button" class="bf-prev" aria-label="Previous screenshot">&larr;</button>
+          <p class="bf-cap" aria-live="polite"><b></b><span></span></p>
+          <button type="button" class="bf-next" aria-label="Next screenshot">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
     <section class="o3 o3p" id="pluto-3d" aria-labelledby="o3p-t">
       <h2 class="sr" id="o3p-t">One message to Pluto, start to finish, in 3D</h2>
       <div class="o3-stage">
