@@ -1916,7 +1916,7 @@ html.docking .hero .ly-tag-cu { display: none; }
 .mark-tag { margin-left: calc(-1 * clamp(14px, 2.5vw, 28px) + 10px); padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; }
 html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
 @media (max-width: 520px) { .mark-tag { display: none; } }
-/* The intro line that becomes the header tag (ECE UMD '29) */
+/* The intro line that becomes the header tag (B.S. EE 2029) */
 html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 .dock > .dock-long { white-space: normal; color: var(--ink); }
 .dock > .dock-short { --land: 0; --txt: 1; --fill: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
