@@ -1,0 +1,102 @@
+/* BrimCam electronics walkthrough (brimcam.html, brimcam-elec.js). Without WebGL the steps show as a plain list. */
+
+.et { position: relative; margin: clamp(40px, 8vh, 96px) calc(-1 * var(--gutter)) 0; }
+.et-stage { position: relative; }
+.et canvas, .et-label, .et-rail, .et-load, .et-hint, .et-prog { display: none; }
+
+.et-steps { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 32px; }
+.et-n { font-size: 13px; font-weight: 600; color: var(--copper-ink); letter-spacing: .04em; }
+.et-steps h3 { margin: 2px 0 6px; font-family: var(--display); font-size: 28px; line-height: 1; font-weight: 700; }
+.et-steps p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.et-steps code { font-size: .92em; }
+.et-after { margin-top: clamp(32px, 6vh, 72px); }
+
+/* Live: the stage pins while the section scrolls past, one screen per step. */
+.et-live { height: calc(var(--n, 12) * 100svh); }
+.et-live .et-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.et-live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; }
+.et-live.et-ready canvas { opacity: 1; }
+
+.et-live .et-steps { position: absolute; left: var(--gutter); bottom: clamp(28px, 8vh, 80px); width: min(400px, calc(100% - 2 * var(--gutter))); padding: 0; display: block; }
+.et-live .et-steps li {
+  position: absolute; left: 0; bottom: 0; width: 100%;
+  padding: 18px 20px 20px; border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent), 0 18px 40px -24px rgb(0 0 0 / .35);
+  opacity: 0; transform: translateY(14px); pointer-events: none;
+  transition: opacity .35s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.et-live .et-steps li.on { opacity: 1; transform: none; pointer-events: auto; transition-delay: .1s; }
+.et-live .et-steps h3 { font-size: clamp(30px, 3.2vw, 42px); }
+
+/* Callout pinned to the part in focus: a dot, a leader and a tag. */
+.et-live .et-label { display: block; position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.et-label::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 0 4px color-mix(in srgb, var(--copper) 28%, transparent); }
+.et-label i { position: absolute; left: -.5px; bottom: 0; width: 1px; height: 46px; background: var(--ink-3); }
+.et-label span { position: absolute; left: 0; bottom: 46px; transform: translateX(-50%); white-space: nowrap; padding: 5px 10px 6px; border-radius: 7px; font: 600 14px/1.2 var(--text); color: var(--ink); background: color-mix(in srgb, var(--paper) 90%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); text-align: center; }
+.et-label small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+
+/* Step rail on the right: click to jump. */
+.et-live .et-rail { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); }
+.et-rail button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 3px 0; font: 500 13px var(--text); color: var(--ink-3); }
+.et-rail button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.et-rail i { display: block; width: 12px; height: 2px; border-radius: 1px; background: currentColor; transition: width .35s cubic-bezier(.2, .7, .2, 1), background .3s; }
+.et-rail span { opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; }
+.et-rail:hover span, .et-rail button.on span { opacity: 1; transform: none; }
+.et-rail button.on { color: var(--copper-ink); font-weight: 600; }
+.et-rail button.on i { width: 28px; background: var(--copper); }
+.et-rail button:hover { color: var(--ink); }
+
+.et-live .et-hint { display: block; position: absolute; left: 50%; bottom: clamp(20px, 4vh, 40px); transform: translateX(-50%); margin: 0; font-size: 13px; color: var(--ink-3); transition: opacity .5s; }
+.et-hint span { display: inline-block; animation: et-bob 1.8s ease-in-out infinite; }
+@keyframes et-bob { 50% { transform: translateY(4px); } }
+.et-live .et-hint.off { opacity: 0; }
+
+.et-live .et-prog { display: none; }
+.et-live:not(.et-ready) .et-load { display: block; position: absolute; inset: 0; margin: auto; height: 1.5em; text-align: center; font-size: 14px; color: var(--ink-3); }
+
+@media screen and (max-width: 760px) {
+  .et-live .et-rail { display: none; }
+  .et-live .et-hint { display: none; }
+  .et-live .et-steps { bottom: 18px; }
+  .et-live .et-steps li { padding: 14px 16px 16px; }
+  .et-live .et-steps h3 { font-size: 28px; }
+  .et-live .et-steps p { font-size: 14.5px; }
+  .et-live .et-prog { display: block; position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--hh, 52px) + 10px); height: 2px; border-radius: 1px; background: var(--rule); }
+  .et-prog b { display: block; height: 100%; background: var(--copper); transform-origin: left; transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et-hint span { animation: none; }
+  .et-live .et-steps li { transition: opacity .2s; transform: none; }
+}
+
+@media print {
+  .et-live { height: auto; }
+  .et-live .et-stage { position: static; height: auto; }
+  .et-live canvas, .et-live .et-label, .et-live .et-rail, .et-live .et-hint { display: none; }
+  .et-live .et-steps { position: static; width: auto; display: grid; padding: 0 var(--gutter); }
+  .et-live .et-steps li { position: static; opacity: 1; transform: none; box-shadow: none; background: none; }
+}
+
+.et-note { margin: 0 0 18px; padding: 0 var(--gutter); font-size: 13px; color: var(--ink-3); max-width: 60ch; }
+.et-live .et-note { position: absolute; left: var(--gutter); top: calc(var(--hh, 56px) + 14px); padding: 0; max-width: 34ch; z-index: 1; }
+@media screen and (max-width: 760px) { .et-live .et-note { display: none; } }
+
+/* "On the bench": one centered hero photo until more of the build is photographed. */
+.bc-photos { text-align: center; }
+.bc-photos > p { margin-left: auto; margin-right: auto; }
+.bc-hero { margin: clamp(20px, 4vh, 36px) auto 0; max-width: min(640px, 100%); perspective: 1400px; }
+.bc-hero .bf-photo { margin: 0; }
+.bc-hero img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--rule), 0 0 0 8px color-mix(in srgb, var(--board) 80%, transparent), 0 0 0 9px var(--rule), 0 40px 80px -30px rgb(0 0 0 / .5);
+  transform: rotateX(4deg) scale(.985); transform-origin: 50% 100%;
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .7s;
+}
+.bc-hero .bf-photo:hover img { transform: none; box-shadow: 0 0 0 1px var(--rule), 0 0 0 8px color-mix(in srgb, var(--board) 80%, transparent), 0 0 0 9px var(--copper), 0 48px 90px -30px rgb(0 0 0 / .55); }
+.bc-hero figcaption { margin: 22px auto 0; max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.bc-hero figcaption b { color: var(--ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .bc-hero img { transition: none; transform: none; } }
+@media print { .bc-hero img { transform: none; box-shadow: none; } }

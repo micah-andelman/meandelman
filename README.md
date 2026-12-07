@@ -34,7 +34,8 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 | `deploy.sh` | Manual deploy: `build.sh`, `check.py`, then Wrangler to Cloudflare Pages |
 | `.github/workflows/site.yml` | Builds and checks every pull request; deploys `master` to Cloudflare Pages |
 | `vendor/` | [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling (MIT) and [three.js](https://threejs.org) 0.170.0 for the 3D OTV (MIT) |
-| `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, in idle time after load) |
+| `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, once the visitor first scrolls, taps or moves the mouse, or the cards come near) |
+| `brimcam-elec.js`, `brimcam-elec.css` | The BrimCam electronics walkthrough: the XIAO ESP32S3 Sense, battery, switch and touch pad in 3D, wired as built. Scrolling moves the camera from part to part, with callouts, current pulses along the wires, the shield lifting off the chip and the Sense board dropping away |
 | `models/otv.glb` | The OTV, converted from the team's Onshape STEP export (meshopt-compressed). The Arduino, breadboard and wiring are drawn in `otv3d.js` from photos |
 
 ## Run it locally
@@ -60,6 +61,10 @@ To deploy by hand from this machine:
 ### Part photos
 
 Put originals in `photos-in/` (git-ignored, since they can carry location data), run `python photos.py`, and commit what it writes to `photos/`. Those are resized JPEGs with the metadata stripped. The deploy only ships photos that are committed.
+
+### Adding a file
+
+`build.sh` copies an explicit list of files, so a new top-level CSS or JS file has to be added to its `cp`, hash and minify lines or it won't ship. `check.py` catches a page that links a file the build left out.
 
 ## How it was built
 
