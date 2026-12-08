@@ -10,11 +10,11 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="ENES100 OTV, Micah Andelman">
 <meta property="og:description" content="An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.">
-<meta property="og:image" content="https://meandelman.com/og-otv.jpg">
+<meta property="og:image" content="https://meandelman.com/og-otv-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ENES100 OTV, Micah Andelman's autonomous water-sampling robot, with a photo of the working prototype. meandelman.com/otv">
+<meta property="og:image:alt" content="ENES100 OTV, Micah Andelman's autonomous water-sampling robot, with a photo of the final build. meandelman.com/otv">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101614">
 <meta name="color-scheme" content="dark">
@@ -71,23 +71,23 @@
         <div><dt>When</dt><dd>Fall 2026</dd></div>
         <div><dt>Role</dt><dd>Electrical subsystem and navigation code on an eight-person team</dd></div>
         <div><dt>Built with</dt><dd>Arduino UNO R4 WiFi, C++, arduino-cli, GitHub Actions, Claude Code</dd></div>
-        <div><dt>Status</dt><dd>Rewiring the robot before the final arena run</dd></div>
+        <div><dt>Status</dt><dd>Complete: 200 of 200 points across both Milestone 7 full runs</dd></div>
       </dl>
     </div>
     <p class="glance-skip"><a href="#otv-parts">Skip the 3D tour</a></p>
     <div class="p-body">
       <p class="lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
-      <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I test everything in ENES100's browser simulator first, and a single build flag switches the same code between the simulator and the real robot. On both of our Milestone 7 full runs, the robot scored 200 out of 200 points.</p>
+      <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I tested everything in ENES100's browser simulator first, and a single build flag switched the same code between the simulator and the real robot. Across our two Milestone 7 full runs in the real arena, the robot scored 200 out of 200 points.</p>
       <dl class="specs">
-        <div><dt>200/200</dt><dd>points on both Milestone 7 full runs</dd></div>
+        <div><dt>200/200</dt><dd>points across both Milestone 7 full runs</dd></div>
         <div><dt>3/3</dt><dd>randomized simulator runs passed</dd></div>
-        <div><dt>1,620</dt><dd>lines of firmware</dd></div>
+        <div><dt>3,062</dt><dd>lines of firmware</dd></div>
       </dl>
     </div>
 
     <section class="otv-photos" aria-labelledby="otv-ph-t">
       <h2 id="otv-ph-t">On the bench</h2>
-      <p>The current build, photographed November 30, and the arena it runs in. The prototype&rsquo;s wiring kept slipping or falling out, so I rewired it to make it reliable and presentable, and before the final run I am rewiring it again so it looks cleaner and runs more smoothly.</p>
+      <p>The build as photographed November 30, and the arena it ran in. The prototype&rsquo;s wiring kept slipping or falling out, so I rewired it to make it reliable and presentable, and before the final runs I rewired it again so it looked cleaner and ran more smoothly.</p>
       <div class="bf-show otv-ring">
         <div class="bf-stage">
         <div class="bf-ring" style="--n:6">
@@ -189,7 +189,7 @@
           <rect x="40" y="310" width="200" height="56" /><text x="56" y="334">Color sensor</text><text class="sub" x="56" y="354">Pollution check</text><text class="ref" x="230" y="327" text-anchor="end" aria-hidden="true">U4</text></g>
 
         <g class="blk mcu" data-k="mcu" tabindex="0" role="button" aria-label="Arduino UNO R4 WiFi">
-          <rect x="380" y="120" width="200" height="200" /><text x="396" y="148">Arduino</text><text x="396" y="170">UNO R4 WiFi</text><text class="sub" x="396" y="300">1,620 lines of C++</text><text class="ref" x="570" y="137" text-anchor="end" aria-hidden="true">U1</text></g>
+          <rect x="380" y="120" width="200" height="200" /><text x="396" y="148">Arduino</text><text x="396" y="170">UNO R4 WiFi</text><text class="sub" x="396" y="300">3,062 lines of C++</text><text class="ref" x="570" y="137" text-anchor="end" aria-hidden="true">U1</text></g>
 
         <g class="blk" data-k="drive" tabindex="0" role="button" data-pins="D3 D5" aria-label="Motor drivers">
           <rect x="720" y="40" width="200" height="56" /><text x="736" y="64">DRV8871, left</text><text class="sub" x="736" y="84">Drive motor</text><text class="ref" x="910" y="57" text-anchor="end" aria-hidden="true">U5</text></g>
@@ -217,24 +217,25 @@
         <template data-k="pump">A 5 V peristaltic pump on the converter's rail. An IRLZ44N MOSFET on D10, with a flyback diode across the pump, switches it on and off to pull the water sample.</template>
         <template data-k="power">A Tenergy 9.6 V NiMH pack runs through a 7.5 A fuse and the kill switch. It powers the two motor drivers directly and an LM2596 step-down converter, and it feeds the Arduino's VIN pin, where the board's own regulator brings it down to 5 V.</template>
         <template data-k="buck">An LM2596 step-down converter, set to 5.03 V, makes the 5 V rail for the two servos and the pump. Its readout shows the voltage.</template>
-        <template data-code="vision"><code data-file="otv/nav.ino" data-start="144">// Turn in place to an absolute heading. PWM is proportional to the
-// heading error, clamped to MIN_TURN_PWM..MAX_PWM.
+        <template data-code="vision"><code data-file="otv/nav.ino" data-start="282">// Turn in place to an absolute heading. Robot: bursts (above). SIM:
+// PWM proportional to the heading error, clamped to MIN_TURN_PWM..MAX_PWM.
 // Positive error = counter-clockwise = left wheel back, right forward.
 bool turnTo(float heading) {
+  if (TURN_IN_BURSTS) return turnToBursts(heading);
   unsigned long start = millis();
   while (true) {
     if (!waitForVision(VISION_LOST_MS)) {
       stopDrive();
-      logMsg(&quot;turnTo: vision lost&quot;);
+      logMsg("turnTo: vision lost");
       return false;
     }
     if (millis() - start &gt;= MOVE_TIMEOUT_MS) {
       stopDrive();
-      logMsg(&quot;turnTo: timeout&quot;);
+      logMsg("turnTo: timeout");
       return false;
     }
 
-    float err = wrapAngle(heading - Enes100.getTheta());
+    float err = wrapAngle(heading - poseTheta());
     if (fabs(err) &lt;= TURN_TOL_RAD) {
       stopDrive();
       return true;
@@ -246,17 +247,17 @@ bool turnTo(float heading) {
     delay(LOOP_MS);
   }
 }</code></template>
-        <template data-code="front"><code data-file="otv/nav.ino" data-start="128">  // Front HC-SR04: ping at most every US_PING_GAP_MS (old echoes), and
+        <template data-code="front"><code data-file="otv/nav.ino" data-start="227">  // Front HC-SR04: ping at most every US_PING_GAP_MS (old echoes), and
   // only report an obstacle after FRONT_HITS_NEEDED close pings in a row.
   // No echo (-1) = nothing in range = clear.
   if (millis() - gFrontPingMs &lt; US_PING_GAP_MS) return false;
   gFrontPingMs = millis();
   float mm = pingMM(PIN_FRONT_US_TRIG, PIN_FRONT_US_ECHO);
-  if (mm &gt;= 0 &amp;&amp; mm &lt; FRONT_OBSTACLE_MM) gFrontHits++;
+  if (mm &gt;= 0 &amp;&amp; mm &lt; FRONT_OBSTACLE_MM &amp;&amp; !frontIsHose(mm)) gFrontHits++;
   else gFrontHits = 0;
   if (gFrontHits &lt; FRONT_HITS_NEEDED) return false;
   gFrontHits = 0;  // consumed: the next stop needs fresh close pings
-  return true;</code><code data-file="otv/mission.ino" data-start="93">float pingMM(int trigPin, int echoPin) {
+  return true;</code><code data-file="otv/mission.ino" data-start="141">float pingMM(int trigPin, int echoPin) {
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
@@ -266,17 +267,21 @@ bool turnTo(float heading) {
   if (duration == 0) return -1;
   return US_MM_PER_US * duration / 2.0;
 }</code></template>
-        <template data-code="depth"><code data-file="otv/mission.ino" data-start="104">float readDistanceMM() {
+        <template data-code="depth"><code data-file="otv/mission.ino" data-start="152">// Median of n arm pings (n &lt;= US_SAMPLES). -1 if none echoed.
+float readDistanceSamplesMM(int n) {
   float readings[US_SAMPLES];
   int valid = 0;
-  for (int i = 0; i &lt; US_SAMPLES; i++) {
+  if (n &gt; US_SAMPLES) n = US_SAMPLES;
+  for (int i = 0; i &lt; n; i++) {
     float mm = pingMM(PIN_US_TRIG, PIN_US_ECHO);
     if (mm &gt;= 0) readings[valid++] = mm;
     delay(US_PING_GAP_MS);
   }
   if (valid == 0) return -1;
   return medianOf(readings, valid);
-}</code><code data-file="otv/mission.ino" data-start="70">// Median of the first n values (sorts v in place). Ignores outliers that
+}
+
+float readDistanceMM() { return readDistanceSamplesMM(US_SAMPLES); }</code><code data-file="otv/mission.ino" data-start="118">// Median of the first n values (sorts v in place). Ignores outliers that
 // would drag an average off.
 static float medianOf(float *v, int n) {
   for (int i = 1; i &lt; n; i++) {
@@ -291,7 +296,7 @@ static float medianOf(float *v, int n) {
   if (n % 2 == 1) return v[n / 2];
   return (v[n / 2 - 1] + v[n / 2]) / 2.0;
 }</code></template>
-        <template data-code="color"><code data-file="otv/mission.ino" data-start="131">static int readColorPW(int s2, int s3) {
+        <template data-code="color"><code data-file="otv/mission.ino" data-start="183">static int readColorPW(int s2, int s3) {
   digitalWrite(PIN_COLOR_S2, s2);
   digitalWrite(PIN_COLOR_S3, s3);
   float pws[COLOR_SAMPLES];
@@ -303,10 +308,19 @@ static float medianOf(float *v, int n) {
   delay(COLOR_SETTLE_MS);
   if (valid == 0) return 0;
   return (int)medianOf(pws, valid);
-}</code><code data-file="otv/mission.ino" data-start="151">// Adiel&#x27;s rule: polluted if ANY channel&#x27;s pulse width is below the
-// threshold (a strong non-black color). Threshold is uncalibrated.
-// 0 = no reading on that channel, so it never counts as a color.
-static bool pwSeesColor(int pw) { return pw &gt; 0 &amp;&amp; pw &lt; COLOR_POLLUTED_THRESH; }</code></template>
+}</code><code data-file="otv/mission.ino" data-start="212">// 2026-12-02 evening (replaces the ratios): with the sensor&#x27;s own LEDs OFF
+// (LED pin jumpered to ground; Micah&#x27;s idea) there is no glare off the water
+// and the black pool reads dark: clean R ~3500, G ~5800, B ~6300 us. Debris
+// under the sensor reflects the room light and reads brighter (shorter):
+// R 1350 / B 4450 in one position, R 2000 / G 3750 / B 4400 in another.
+// Polluted = any channel shorter than its COLOR_*_MAX_US (about 75-80% of clean).
+// One reading (bench test 5 prints this next to the numbers).
+bool colorIsPolluted(int r, int g, int b) {
+  if ((r &gt; 0 &amp;&amp; r &lt; COLOR_R_MAX_US) || (g &gt; 0 &amp;&amp; g &lt; COLOR_G_MAX_US) || (b &gt; 0 &amp;&amp; b &lt; COLOR_B_MAX_US)) return true;
+  // Red against green does not depend on how bright the room is: clean water
+  // 0.57-0.66; debris 0.26, 0.36 (and 0.53 in a position the levels caught).
+  return r &gt; 0 &amp;&amp; g &gt; 0 &amp;&amp; (float)r / g &lt; COLOR_RG_MIN;
+}</code></template>
         <template data-code="mcu"><code data-file="otv/drive.ino" data-start="1">// Drive layer: the ONLY code that touches motor pins or Tank.
 // Navigation calls setDrive()/stopDrive() and nothing else, so this
 // file is the single switch point between simulator and robot.
@@ -337,10 +351,13 @@ static void writeMotor(int in1, int in2, int pwm, bool invert) {
     analogWrite(in2, 0);
   }
 }</code></template>
-        <template data-code="arm"><code data-file="otv/mission.ino" data-start="40">static void writeArm(int angle) {
-  armServo1.write(angle);
-  armServo2.write(SERVO2_MIRRORED ? 180 - angle : angle);
-}</code><code data-file="otv/mission.ino" data-start="45">// Sweep 1 degree at a time to limit current spikes on the shared 5 V rail.
+        <template data-code="arm"><code data-file="otv/mission.ino" data-start="44">static void writeArm(int angle) {
+  if (gArmLimp) return;
+  armServo1.write(constrain(angle + SERVO1_TRIM_DEG, 0, 180));
+#if ARM_USE_SERVO2
+  armServo2.write(constrain((SERVO2_MIRRORED ? 180 - angle : angle) + gServo2Trim, 0, 180));
+#endif
+}</code><code data-file="otv/mission.ino" data-start="88">// Sweep 1 degree at a time to limit current spikes on the shared 5 V rail.
 static void moveArmTo(int target) {
   while (armAngle != target) {
     armAngle += (target &gt; armAngle) ? 1 : -1;
@@ -348,17 +365,17 @@ static void moveArmTo(int target) {
     delay(SERVO_STEP_MS);
   }
 }</code></template>
-        <template data-code="pump"><code data-file="otv/mission.ino" data-start="57">// ---- Pump (from Walter&#x27;s Arduino_Pump.ino) ----
+        <template data-code="pump"><code data-file="otv/mission.ino" data-start="105">// ---- Pump (from Walter&#x27;s Arduino_Pump.ino) ----
 // Fixes: D10 MOSFET gate (D6 is the right motor); no fake trigger on D2
 // (D2 is the front ultrasonic TRIG). PUMP_ML_PER_S is still unmeasured.
 void pumpRunMs(unsigned long ms) {
   digitalWrite(PIN_PUMP_GATE, HIGH);
   delay(ms);
   digitalWrite(PIN_PUMP_GATE, LOW);
-}</code><code data-file="otv/mission.ino" data-start="66">void pumpDispenseML(float ml) {
+}</code><code data-file="otv/mission.ino" data-start="114">void pumpDispenseML(float ml) {
   pumpRunMs((unsigned long)(ml / PUMP_ML_PER_S * 1000.0));
 }</code></template>
-        <template data-code="power"><code data-file="otv/config.h" data-start="121">// ---- Drive (DO NOT RAISE MAX_PWM without asking Micah) ----
+        <template data-code="power"><code data-file="otv/config.h" data-start="240">// ---- Drive (DO NOT RAISE MAX_PWM without asking Micah) ----
 // 6 V motors on a 9.6 V pack: cap at 60% (0.60 * 255 = 153).
 const int  MAX_PWM      = 153;</code></template>
       </figcaption>
@@ -372,8 +389,8 @@ const int  MAX_PWM      = 153;</code></template>
         <p class="o3r-hud" aria-hidden="true"></p>
         <ol class="o3-steps">
           <li><span class="o3-n">01 / 08</span><h3>Start</h3><p>It starts in a random square, A or B, facing a random way. An overhead camera finds the ArUco marker on top and sends position and heading over Wi-Fi. If that signal drops out, the robot stops and waits for it.</p></li>
-          <li><span class="o3-n">02 / 08</span><h3>To the pool</h3><p>Vision gets it to 25 cm from the square's center, but the pool can sit 5 cm off center and the arm has to land within about 3 cm. So it sweeps the front HC-SR04 across the square and takes the closest echoes as the pool. It turns to face them and creeps forward until the sensor reads the rim 35 mm away.</p></li>
-          <li><span class="o3-n">03 / 08</span><h3>Sample</h3><p>The arm comes down one degree at a time. The HC-SR04 pings the water several times and keeps the median for the depth. The color sensor calls the water polluted if any channel sees a strong non-black color. The pump pulls at least 20 mL up the hose.</p></li>
+          <li><span class="o3-n">02 / 08</span><h3>To the pool</h3><p>Vision gets it to 25 cm from the square's center, but the pool can sit 5 cm off center and the arm has to land within about 3 cm. So it sweeps the front HC-SR04 across the square and takes the closest echoes as the pool. It turns to face them and creeps forward until the sensor reads the rim 45 mm away.</p></li>
+          <li><span class="o3-n">03 / 08</span><h3>Sample</h3><p>The arm comes down one degree at a time. The HC-SR04 pings the water several times and keeps the median for the depth. The color sensor runs with its own LEDs off, so the black pool reads dark and floating debris, lit by the room, reads brighter. Any channel well above clean water means polluted. The pump pulls at least 20 mL up the hose.</p></li>
           <li><span class="o3-n">04 / 08</span><h3>Back off</h3><p>Arm up. It backs away from the pool and heads for the first column of obstacles.</p></li>
           <li><span class="o3-n">05 / 08</span><h3>Look</h3><p>Vision parks it in a lane 35 cm short of the column, facing straight down it. The front HC-SR04 takes the median of several pings. Anything closer than 55 cm means the lane is blocked, so it moves to the next lane and looks again.</p></li>
           <li><span class="o3-n">06 / 08</span><h3>Obstacles</h3><p>Through the open lane. There are three obstacles in three rows, at most one per row, so a lane blocked at the first column is open at the second, and it goes straight there. Underneath: a worm-gear motor for each wheel in a printed mount, the rear caster and the front HC-SR04, which stops it if anything turns up while it passes.</p></li>

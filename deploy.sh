@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 rm -rf dist
 mkdir -p dist
 python photos.py
-cp styles.css layout.js main.js extras.js visuals.js otv3d.js brimcam-elec.js brimcam-elec.css favicon.svg og-v3.png favicon.ico favicon-48.png favicon-96.png favicon-192.png favicon-512.png apple-touch-icon.png micahandelman-resume.pdf _redirects og.png og-buildfest.jpg og-otv.jpg og-brimcam-v2.jpg og-pluto.jpg sitemap.xml robots.txt _headers dist/
+cp styles.css layout.js main.js extras.js visuals.js otv3d.js brimcam-elec.js brimcam-elec.css favicon.svg og-v3.png favicon.ico favicon-48.png favicon-96.png favicon-192.png favicon-512.png apple-touch-icon.png micahandelman-resume.pdf _redirects og.png og-buildfest.jpg og-otv-v2.jpg og-brimcam-v2.jpg og-pluto.jpg sitemap.xml robots.txt _headers dist/
 cp -r fonts dist/
 cp -r img dist/
 [ -d photos ] && cp -r photos dist/
