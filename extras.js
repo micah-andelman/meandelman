@@ -21,7 +21,7 @@
   // ---------------------------------------------------------------- Easter eggs
   const EGGS = [
     { id: "intro", name: "Replay the intro", hint: "Double-click my name." },
-    { id: "heat", name: "Feel the heat", hint: "There's a thermometer up here somewhere." },
+    { id: "heat", name: "Feel the heat", hint: "Type thermal in the serial monitor." },
     { id: "serial", name: "Open the serial monitor", hint: "Press the backtick key ( ` )." },
     { id: "print", name: "Print the datasheet", hint: "Print this page." },
     { id: "open", name: "Break the circuit", hint: "Visit a page that doesn't exist." },
@@ -142,13 +142,10 @@
     const key = el("div", "heatkey", '<span>Cool</span><i aria-hidden="true"></i><span>Hot</span><small>Estimated from how much current each part draws, not measured.</small>');
     (fig.querySelector(".steps") || fig.querySelector(".scroll")).after(key);
   });
-  const heatBtn = $("button.heat");
   const setHeat = (on) => {
     document.documentElement.classList.toggle("thermal", on);
-    heatBtn?.setAttribute("aria-pressed", on);
     if (on) find("heat");
   };
-  heatBtn?.addEventListener("click", () => setHeat(heatBtn.getAttribute("aria-pressed") !== "true"));
 
   // ---------------------------------------------------------------- Code viewer
   const KW = /\b(if|else|while|for|return|const|constexpr|static|void|int|float|bool|unsigned|long|true|false|HIGH|LOW|#if|#else|#endif)\b/;
@@ -289,7 +286,6 @@
       "ping micah        start an email to me",
       "resume            open my résumé",
       "thermal           toggle the thermal view",
-      "theme dark|light  switch the theme",
       "replay intro      replay the oscilloscope intro",
       "replay route      replay the OTV route",
       "eggs              things to find on this site",
@@ -311,14 +307,6 @@
     },
     resume: () => { print_("Opening micahandelman-resume.pdf"); open("micahandelman-resume.pdf", "_blank", "noopener"); },
     thermal: () => { setHeat(!document.documentElement.classList.contains("thermal")); print_(`Thermal view ${document.documentElement.classList.contains("thermal") ? "on" : "off"}.`); },
-    theme: (a) => {
-      const sw = $("button.power");
-      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-      const isDark = (document.documentElement.dataset.theme || (dark ? "dark" : "light")) === "dark";
-      if (a !== "dark" && a !== "light") return print_("theme: dark or light", "err");
-      if ((a === "dark") !== isDark) sw?.click();
-      print_(`Theme: ${a}.`);
-    },
     replay: (a) => {
       if (a === "intro") { print_("Replaying the intro."); openMonitor(false); replayIntro(); }
       else if (a === "route") { print_("Replaying the route."); if (!$("#otv-route")) return go("/otv.html#otv-route"); go("#otv-route"); setTimeout(() => $("#otv-route .replay")?.click(), 600); }

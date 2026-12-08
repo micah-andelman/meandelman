@@ -490,7 +490,7 @@
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       } finally { URL.revokeObjectURL(url); }
     };
-    // Thermal view (the thermometer in the header): the board as a heat camera would see it.
+    // Thermal view (the serial monitor's thermal command): the board as a heat camera would see it.
     const RAMP = [[0, [22, 11, 54]], [0.3, [96, 18, 110]], [0.55, [190, 55, 82]], [0.78, [240, 120, 32]], [1, [250, 222, 92]]];
     const ramp = (t) => {
       for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) {

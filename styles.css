@@ -11,16 +11,16 @@
    Paper and ink, solder-mask green for structure, copper for live signal. */
 
 :root {
-  --paper: #f2f4f1;
-  --board: #e6ebe5;
-  --ink: #15191c;
-  --ink-2: #4b545a;
-  --ink-3: #606a70; /* 4.6:1 on --board, 5:1 on --paper (was #7c868b, 3.1:1) */
-  --rule: #c7cfcb;
-  --mask: #0e6a4c;
-  --copper: #b8692a;
-  --copper-ink: #9a5622; /* copper for small text: 4.7:1 on --board (--copper is 3.4:1) */
-  --focus: #0e6a4c;
+  --paper: #101614;
+  --board: #16201c;
+  --ink: #e8ece8;
+  --ink-2: #b9c3be;
+  --ink-3: #7d8a85;
+  --rule: #2c3833;
+  --mask: #4fbf92;
+  --copper: #e0965a;
+  --copper-ink: var(--copper);
+  --focus: #4fbf92;
 
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --text: "Barlow", system-ui, sans-serif;
@@ -29,30 +29,6 @@
   --measure: 62ch;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #101614;
-    --board: #16201c;
-    --ink: #e8ece8;
-    --ink-2: #aab5b0;
-    --ink-3: #7d8a85;
-    --rule: #2c3833;
-    --mask: #4fbf92;
-    --copper: #e0965a;
-    --focus: #4fbf92;
-  }
-}
-:root[data-theme="dark"] {
-    --paper: #101614;
-    --board: #16201c;
-    --ink: #e8ece8;
-    --ink-2: #aab5b0;
-    --ink-3: #7d8a85;
-    --rule: #2c3833;
-    --mask: #4fbf92;
-    --copper: #e0965a;
-    --focus: #4fbf92;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -372,22 +348,6 @@ a:hover { color: var(--mask); }
 }
 
 
-/* ---------- power switch (theme) ---------- */
-button.power { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: 4px 0; -webkit-tap-highlight-color: transparent; }
-button.power:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 12px; }
-button.power .track { position: relative; width: 40px; height: 22px; box-sizing: border-box; border: 1.5px solid var(--ink-3); border-radius: 10px; transition: border-color .2s; }
-button.power .knob { position: absolute; top: 1.5px; left: 1.5px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ink-3); color: var(--paper); transition: transform .22s cubic-bezier(.3, 1.4, .5, 1), background .2s; }
-button.power[aria-checked="true"] .track { border-color: var(--copper); }
-button.power[aria-checked="true"] .knob { transform: translateX(18px); background: var(--copper); box-shadow: 0 0 6px var(--copper); }
-button.power:hover .track { border-color: var(--ink-2); }
-
-/* flipping the switch "powers up" the board: one copper flash along every trace */
-@keyframes power-trace { 0%, 30% { stroke: var(--copper); } 100% { stroke: var(--rule); } }
-@keyframes power-line { 0%, 30% { filter: brightness(1.6) drop-shadow(0 0 6px var(--copper)); } 100% { filter: none; } }
-@keyframes power-flicker { 0% { opacity: .82; } 18% { opacity: 1; } 30% { opacity: .9; } 44%, 100% { opacity: 1; } }
-html.powerup .tr:not(.on), html.powerup .mtrace .base { animation: power-trace .9s ease-out; }
-html.powerup .hero-trace .line, html.powerup .hero-trace .via, html.powerup .mtrace .drawn { animation: power-line .9s ease-out; }
-html.powerup main { animation: power-flicker .45s steps(1); }
 
 /* ---------- margin trace drawn by scrolling ---------- */
 .mtrace { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; }
@@ -409,15 +369,14 @@ html.scope-pending .hero h1 { color: transparent; }
 .hero.scoping .hero-trace .line, .hero.scoping .hero-trace .via { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  html.powerup .tr, html.powerup .mtrace .base, html.powerup .hero-trace .line, html.powerup .hero-trace .via, html.powerup .mtrace .drawn, html.powerup main { animation: none; }
-  button.power .knob, .mtrace .stub, .mtrace .via { transition: none; }
+  .mtrace .stub, .mtrace .via { transition: none; }
 }
 
 /* ---------- print: the page becomes a datasheet ---------- */
 .print-head { display: none; }
 @media print {
   @page { size: letter; margin: 12mm 14mm 14mm; }
-  :root:not(.p1):not(.p2), :root[data-theme]:not(.p1):not(.p2) {
+  :root:not(.p1):not(.p2) {
     --paper: #fff; --board: #f3f5f2; --ink: #111; --ink-2: #3c444a; --ink-3: #6b757a;
     --rule: #c9d0cc; --mask: #0e6a4c; --copper: #b8692a; --focus: #0e6a4c;
   }
@@ -513,21 +472,17 @@ html.lenis { scroll-behavior: auto; }
   .sig, .dots, .steps { display: none; }
 }
 
-/* ---------- header tools: thermal toggle, theme switch, egg ---------- */
+/* ---------- header tools: egg ---------- */
 .tools { display: flex; align-items: center; gap: 12px; }
-.tools button.heat, .tools button.egg { all: unset; cursor: pointer; position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--ink-3); -webkit-tap-highlight-color: transparent; transition: color .2s, opacity .2s; }
+.tools button.egg { all: unset; cursor: pointer; position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--ink-3); -webkit-tap-highlight-color: transparent; transition: color .2s, opacity .2s; }
 .tools svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tools .heat circle { fill: currentColor; stroke: none; }
-.tools .heat .lvl { stroke-width: 2.2; }
-.tools .heat:hover { color: var(--ink); }
-.tools .heat[aria-pressed="true"] { color: #f07a2a; }
 .tools button.egg { width: 16px; opacity: .4; }
 .tools .egg svg { width: 14px; height: 14px; }
 .tools .egg:hover, .tools .egg[aria-expanded="true"] { opacity: 1; color: var(--copper-ink); }
 .tools .egg.new { opacity: .8; }
 .tools .egg.new::after { content: ""; position: absolute; top: 3px; right: -1px; width: 5px; height: 5px; border-radius: 50%; background: var(--copper); }
-.tools button.heat:focus-visible, .tools button.egg:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; opacity: 1; }
-@media screen and (max-width: 760px) { .tools .heat { display: none !important; } .tools { gap: 10px; } }
+.tools button.egg:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; opacity: 1; }
+@media screen and (max-width: 760px) { .tools { gap: 10px; } }
 
 /* egg list */
 .eggs { position: fixed; z-index: 20; width: min(300px, calc(100vw - 24px)); padding: 14px 10px 8px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .2); }
@@ -612,12 +567,6 @@ html.thermal .heatkey { display: flex; }
 @media screen and (max-width: 760px) { .cvb pre { font-size: 12.5px; } .cvh { padding: 12px 14px; } .cvb pre, .cvb .file { padding-left: 14px; margin-left: 0; } }
 @media print { .parts { margin-top: 14px; } }
 
-/* Theme switch icon: a sun in light mode, a moon in dark mode, riding on the knob. */
-button.power .knob svg { grid-area: 1 / 1; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: opacity .2s, transform .3s; }
-button.power .knob .moon { fill: currentColor; stroke: none; opacity: 0; transform: rotate(-60deg) scale(.6); }
-button.power[aria-checked="true"] .knob .sun { opacity: 0; transform: rotate(60deg) scale(.6); }
-button.power[aria-checked="true"] .knob .moon { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { button.power .knob svg { transition: none; } }
 
 /* ---------- OTV test bench: map, live status and analyzer on one screen ---------- */
 .runstat { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--board); }
@@ -654,9 +603,6 @@ button.power[aria-checked="true"] .knob .moon { opacity: 1; transform: none; }
 }
 @media print { .runstat { display: none; } .arena { display: block; } }
 
-/* Theme switch sits left of the nav, apart from the thermal and egg buttons on the far right. */
-.top > button.power { margin-left: auto; }
-.top > button.power + nav { margin-left: 0; }
 
 /* =====================================================================
    Visual layer (visuals.js): hero board, component art, 7-segment stats,
@@ -664,8 +610,7 @@ button.power[aria-checked="true"] .knob .moon { opacity: 1; transform: none; }
    parts list, connector and title block.
    ===================================================================== */
 :root { --cut: rgb(0 0 0 / .14); --mask-tex: .05; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cut: rgb(0 0 0 / .55); --mask-tex: .09; } }
-:root[data-theme="dark"] { --cut: rgb(0 0 0 / .55); --mask-tex: .09; }
+:root { --cut: rgb(0 0 0 / .55); --mask-tex: .09; }
 
 /* ---------- 1. Hero as a board ---------- */
 .hero { position: relative; isolation: isolate; }
@@ -783,12 +728,6 @@ html.thermal .diagram .blk .deco rect, html.thermal .diagram .blk .deco circle {
 .seg7 { height: clamp(34px, 3.4vw, 46px); width: auto; aspect-ratio: var(--w) / 58; overflow: visible; }
 .seg7 .on { fill: #6ff0b4; }
 .seg7 .off { fill: rgb(111 240 180 / .07); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .specs dt.lcd { background: #c4cfbd; box-shadow: inset 0 2px 4px rgb(0 0 0 / .18), inset 0 0 0 1px rgb(0 0 0 / .08); }
-  :root:not([data-theme="dark"]) .seg7 .on { fill: #18231c; filter: none; }
-  :root:not([data-theme="dark"]) .seg7 .off { fill: rgb(0 0 0 / .06); } }
-:root[data-theme="light"] .specs dt.lcd { background: #c4cfbd; box-shadow: inset 0 2px 4px rgb(0 0 0 / .18), inset 0 0 0 1px rgb(0 0 0 / .08); }
-:root[data-theme="light"] .seg7 .on { fill: #18231c; filter: none; }
-:root[data-theme="light"] .seg7 .off { fill: rgb(0 0 0 / .06); }
 .specs dd { margin-top: 8px; }
 
 .project, .experience, .contact { position: relative; }
@@ -821,8 +760,6 @@ html.thermal .diagram .blk .deco rect, html.thermal .diagram .blk .deco circle {
 .titleblock .tb-title dd { color: var(--ink); font-weight: 600; }
 
 /* ---------- 7. Readability and margin-trace shimmer ---------- */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink-2: #b9c3be; } }
-:root[data-theme="dark"] { --ink-2: #b9c3be; }
 .p-body > p:not(.lede) { font-size: 17.5px; line-height: 1.6; }
 .mtrace .lit .via { animation: via-shimmer .9s ease-out; }
 @keyframes via-shimmer { 0% { filter: drop-shadow(0 0 0 var(--copper)); } 35% { filter: drop-shadow(0 0 7px var(--copper)) drop-shadow(0 0 14px var(--copper)); } 100% { filter: drop-shadow(0 0 0 transparent); } }
@@ -855,8 +792,7 @@ html.thermal .diagram .blk .deco rect, html.thermal .diagram .blk .deco circle {
    linked highlights, cursor lighting, current in the name, panel rails.
    ===================================================================== */
 :root { --fr4: #cdbd84; --fr4-weave: rgb(120 100 40 / .18); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fr4: #5c5434; --fr4-weave: rgb(0 0 0 / .25); } }
-:root[data-theme="dark"] { --fr4: #5c5434; --fr4-weave: rgb(0 0 0 / .25); }
+:root { --fr4: #5c5434; --fr4-weave: rgb(0 0 0 / .25); }
 
 /* ---------- Exploded hero ---------- */
 html.explode .hero-scene { height: calc(100svh - 56px + 80vh); perspective: 1900px; perspective-origin: 50% 30%; }
@@ -933,8 +869,6 @@ html.thermal .diagram.schem .pad { fill: #ffe9a8; stroke: #ffe9a8; }
 .lit-host.lamp { transition: transform .12s linear; }
 .lit-host > .glint { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 236 200 / .14), transparent 60%); mix-blend-mode: screen; }
 .lit-host.lamp > .glint { opacity: 1; }
-:root[data-theme="light"] .lit-host > .glint { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .45), transparent 60%); mix-blend-mode: soft-light; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .lit-host > .glint { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .45), transparent 60%); mix-blend-mode: soft-light; } }
 @media print { .lit-host { transform: none !important; } .glint { display: none; } }
 
 html.explode .hero { isolation: auto; }
@@ -949,14 +883,12 @@ html.explode .hero .silk, html.explode .hero .hero-foot { transform: translateZ(
 .ly-tag-cu { left: auto; right: 26px; top: 38%; bottom: auto; }
 .ly-tag-silk { left: auto; right: 26px; top: 14%; bottom: auto; }
 :root { --fr4: #d2c086; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fr4: #8c7b45; } }
-:root[data-theme="dark"] { --fr4: #8c7b45; }
+:root { --fr4: #8c7b45; }
 html .hero > .ly.ly, html .hero > .ly-tag.ly-tag { position: absolute; z-index: auto; }
 .hero.exploding h1 { filter: drop-shadow(0 calc(var(--e) * 16px) calc(var(--e) * 14px) rgb(0 0 0 / .55)); }
 .hero.exploding .hero-trace { filter: drop-shadow(0 calc(var(--e) * 10px) calc(var(--e) * 8px) rgb(0 0 0 / .45)); }
 :root { --fr4-weave: rgb(120 100 40 / .12); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fr4-weave: rgb(0 0 0 / .16); } }
-:root[data-theme="dark"] { --fr4-weave: rgb(0 0 0 / .16); }
+:root { --fr4-weave: rgb(0 0 0 / .16); }
 .ly-mask { background: linear-gradient(160deg, color-mix(in srgb, var(--mask) 50%, transparent), color-mix(in srgb, var(--mask) 30%, transparent)); }
 .diagram .blk .sym .sym-ref { fill: var(--copper-ink); }
 .diagram .blk .sym .sym-v { fill: var(--ink-2); }
@@ -1150,14 +1082,13 @@ html.scope-pending .hero h1::after { display: none; }
 
 /* Section wires: on desktop the margin trace (main.js) draws each section's top edge as a branch
    off the bus, filled with copper as you scroll, so the plain border steps aside. */
-html.mtrace-on .project, html.mtrace-on .experience, html.mtrace-on .contact { border-top-color: transparent; }
+html.mtrace-on .project, html.mtrace-on .work, html.mtrace-on .experience, html.mtrace-on .skills, html.mtrace-on .contact { border-top-color: transparent; }
 .mtrace .branch { stroke: var(--rule); stroke-width: 2; }
 .mtrace .bfill { stroke: var(--copper); stroke-width: 2.5; }
 .mtrace .bend { fill: var(--paper); stroke: var(--rule); stroke-width: 2; transition: fill .3s, stroke .3s; }
 .mtrace .bend.lit { fill: var(--copper); stroke: var(--copper); }
 .mtrace .tee { fill: var(--copper); opacity: 0; transition: opacity .2s; }
 .mtrace .tee.lit { opacity: 1; }
-html.powerup .mtrace .bfill { animation: power-line .9s ease-out; }
 
 /* Protoboard accent: the diagram boards are perfboard, a 0.1 in grid of copper pads. */
 #pf circle { fill: none; stroke: color-mix(in srgb, var(--copper) 28%, transparent); stroke-width: 1.3; }
@@ -1366,8 +1297,7 @@ html.thermal .diagram .blk .court { fill: none; stroke: none; }
    inside slides back by the same amount, so the LEDs stay put.
    ===================================================================== */
 :root { --pb-board: #17603f; --pb-board-2: #0f4a30; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pb-board: #145536; --pb-board-2: #0b3a25; } }
-:root[data-theme="dark"] { --pb-board: #145536; --pb-board-2: #0b3a25; }
+:root { --pb-board: #145536; --pb-board-2: #0b3a25; }
 .ly-core { background: linear-gradient(160deg, var(--pb-board), var(--pb-board-2)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pb-board) 70%, #fff 30%), 0 40px 80px rgb(0 0 0 / calc(var(--e) * .45)); }
 .ly-core > .pb, .ly-core > .pb-litwrap { transform-style: flat; }
 .ly-core .ly-tag { z-index: 1; }
@@ -1565,8 +1495,6 @@ html.explode .hero.exploding::before, html.explode .hero.exploding::after { opac
 @media (prefers-reduced-motion: reduce) { .oc-brk .spark { animation: none; opacity: .8; } }
 
 /* Dark mode: copper already reads at small sizes (6.9:1 or better), so text uses it as is. */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --copper-ink: var(--copper); } }
-:root[data-theme="dark"] { --copper-ink: var(--copper); }
 @media print { :root { --copper-ink: #9a5622; } }
 
 /* ---------- Projects dropdown in the top bar (main.js opens and closes it) ---------- */
@@ -1751,8 +1679,6 @@ html.thermal .pb-heat { opacity: .9; }
 .chip:hover { border-color: var(--copper); }
 .chip:hover::before { border-color: var(--copper); }
 @media (prefers-reduced-motion: no-preference) { .chip:hover { transform: translateY(-2px); } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip-refs a { color: var(--copper); } }
-:root[data-theme="dark"] .chip-refs a { color: var(--copper); }
 @media screen and (max-width: 760px) {
   .skills { padding-top: 72px; padding-bottom: 72px; }
   .bin { grid-template-columns: 1fr; }
@@ -1773,7 +1699,6 @@ html.thermal .pb-heat { opacity: .9; }
   .top nav > a, .pmenu-btn { padding: 10px 0; margin: -10px 0; }
   .top > .mark { padding: 6px 0; margin: -6px 0; }
   .tools button.egg { width: 40px; height: 40px; margin: -8px -12px; }
-  button.power { padding: 9px 0; margin: -5px 0; }
 }
 @media screen and (max-width: 400px) {
   /* narrow phones: the bar was about 385px wide, which zoomed the whole page out below that */
@@ -1857,8 +1782,6 @@ picture { display: contents; }
 .card-shine { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 236 200 / .13), transparent 55%); mix-blend-mode: screen; }
 .card > a.tilt-on .card-shine { opacity: 1; }
-:root[data-theme="light"] .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .card-shine { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .5), transparent 55%); mix-blend-mode: soft-light; } }
 @media print { .card > a { transform: none !important; } .card-shine { display: none; } }
 
 /* ---------- Hero docks into the header ---------- */
@@ -1903,8 +1826,6 @@ html.docking .hero .hero-nets { opacity: clamp(0, 1 - var(--dock, 0) * 3, 1) !im
 html.docking .hero .ly-tag-cu { display: none; }
 /* The header name is copper, so the flying copy lands in its own colour */
 .top .mark { color: var(--copper-ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .mark { color: var(--copper); } }
-:root[data-theme="dark"] .top .mark { color: var(--copper); }
 .top .mark:hover, .top .mark:focus-visible { color: var(--ink); }
 .pmenu-btn.notched-last { animation: notch-last .9s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes notch-last {

@@ -983,8 +983,6 @@ async function course(sec, routes) {
     floorTex.needsUpdate = true;
   };
   drawFloor();
-  new MutationObserver(drawFloor).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawFloor);
 
   const arena = new Group(); scene.add(arena);
   const floor = new Mesh(new THREE.PlaneGeometry(4, 2), new Std({ map: floorTex, roughness: 0.95 }));

@@ -13,7 +13,7 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 - **OTV photo gallery.** Swipe or arrow through the bench photos, newest build first.
 - **OTV route replay** on a to-scale ENES100 arena, with a live status readout.
 - **Calm scrolling.** Wheel and trackpad scrolling is smooth (Lenis) at about half the usual sensitivity, paced so a hard flick can't race past the scroll animations. In the OTV course, a chapter that has finished playing glides on to the next with one scroll. Touch screens scroll natively.
-- **Small extras:** a light/dark power switch, a thermal view, a serial monitor (press the backtick key), an oscilloscope intro and a few hidden things.
+- **Small extras:** a serial monitor (press the backtick key) with a hidden thermal view, an oscilloscope intro and a few other hidden things. The site is dark only.
 - **Print stylesheet** that turns a page into a datasheet.
 
 ## Files
@@ -22,8 +22,8 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 |---|---|
 | `index.html` | Home: the hero, project cards, experience and contact |
 | `buildfest.html`, `otv.html`, `brimcam.html`, `pluto.html` | One page per project, with tabs across the top to move between them |
-| `styles.css` | All styles, including dark mode and print |
-| `main.js` | Diagrams, phone parts lists, route replay, theme switch, scroll scenes |
+| `styles.css` | All styles (dark only) and print |
+| `main.js` | Diagrams, phone parts lists, route replay, scroll scenes |
 | `visuals.js` | The hero (exploded layers, protoboard sign), component artwork, schematic view, linked animations, card art |
 | `extras.js` | Code viewer, replay status, serial monitor, thermal view, easter eggs |
 | `404.html` | The "Open circuit" page. Links are absolute, since it's served at whatever address was broken |
