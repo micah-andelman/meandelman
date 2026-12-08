@@ -52,7 +52,7 @@ body {
 }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--mask); }
+a:hover { color: var(--copper-ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
@@ -108,7 +108,7 @@ a:hover { color: var(--mask); }
 .index a { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--rule); text-decoration: none; }
 .index li:last-child a { border-bottom: 1px solid var(--rule); }
 .index .yr { color: var(--ink-3); }
-.index a:hover span:first-child { color: var(--mask); }
+.index a:hover span:first-child { color: var(--copper-ink); }
 
 /* ---------- projects ---------- */
 .project {
@@ -195,7 +195,8 @@ a:hover { color: var(--mask); }
 /* ---------- contact ---------- */
 .contact p { margin: 0 0 20px; max-width: var(--measure); font-size: clamp(19px, 1.6vw, 22px); }
 .contact ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: clamp(19px, 1.6vw, 22px); }
-.contact a { color: var(--mask); }
+.contact a { color: var(--copper-ink); }
+.contact a:hover { color: var(--ink); }
 
 .foot { padding: 28px var(--gutter) 40px; color: var(--ink-3); font-size: 15px; border-top: 1px solid var(--rule); }
 .foot p { margin: 0; }
@@ -1349,7 +1350,8 @@ html.explode .hero.exploding::before, html.explode .hero.exploding::after { opac
 .pnext span { display: block; font-size: 14px; color: var(--ink-3); }
 .pnext b { display: block; margin-top: 4px; font-family: var(--display); font-size: clamp(28px, 3vw, 40px); line-height: 1; }
 .pcontact { padding: 28px var(--gutter) clamp(40px, 8vh, 80px); color: var(--ink-2); }
-.pcontact a { color: var(--mask); }
+.pcontact a { color: var(--copper-ink); }
+.pcontact a:hover { color: var(--ink); }
 @media screen and (max-width: 760px) { .pnext { grid-template-columns: 1fr; } .pnext .next { grid-column: 1; } }
 @media print { .crumbs, .pnext, .pcontact { display: none; } .card > a { box-shadow: none; padding: 8px 0; } .card-go, .card-more { display: none; } .cards { gap: 8px; } }
 
