@@ -33,11 +33,11 @@
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // The one-time oscilloscope intro, set before first paint.
+  // The oscilloscope intro, once per visit (tab session), set before first paint.
   (function () {
     var d = document.documentElement;
     var seen = false;
-    try { seen = localStorage.getItem("scopeSeen") === "1"; } catch (e) {}
+    try { seen = sessionStorage.getItem("scopeSeen") === "1"; } catch (e) {}
     if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       d.classList.add("scope-pending");
       setTimeout(function () { d.classList.remove("scope-pending"); }, 5000);

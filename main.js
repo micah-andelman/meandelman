@@ -482,7 +482,7 @@ onScroll();
   addEventListener("load", build);
 })();
 
-// Oscilloscope intro: on the first visit a phosphor beam traces the name, then it fills in.
+// Oscilloscope intro: once per visit (tab session) a phosphor beam traces the name, then it fills in.
 // Double-click the name to see it again.
 (() => {
   const root = document.documentElement;
@@ -549,7 +549,7 @@ onScroll();
     if (!REDUCED) { scrollTo(0, 0); setTimeout(() => trace().catch(() => root.classList.remove("scope-pending")), 400); }
   }
   if (root.classList.contains("scope-pending") && scrollY < 80) {
-    try { localStorage.setItem("scopeSeen", "1"); } catch (e) {}
+    try { sessionStorage.setItem("scopeSeen", "1"); } catch (e) {}
     trace().catch(() => root.classList.remove("scope-pending"));
   } else {
     root.classList.remove("scope-pending");
