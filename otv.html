@@ -74,7 +74,6 @@
         <div><dt>Status</dt><dd>Complete: 200 of 200 points across both Milestone 7 full runs</dd></div>
       </dl>
     </div>
-    <p class="glance-skip"><a href="#otv-parts">Skip the 3D tour</a></p>
     <div class="p-body">
       <p class="lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
       <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I tested everything in ENES100's browser simulator first, and a single build flag switched the same code between the simulator and the real robot. Across our two Milestone 7 full runs in the real arena, the robot scored 200 out of 200 points.</p>
@@ -122,6 +121,7 @@
     <section class="o3" id="otv-3d" aria-labelledby="o3-t">
       <h2 class="sr" id="o3-t">The OTV in 3D</h2>
       <div class="o3-stage">
+        <a class="o3-skip" href="#otv-parts">Skip the 3D tour</a>
         <canvas aria-hidden="true"></canvas>
         <div class="o3-tags" aria-hidden="true"></div>
         <p class="o3-src">From the team's Onshape CAD. Arduino, breadboard and wiring added from photos.</p>

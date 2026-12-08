@@ -1731,15 +1731,15 @@ html.thermal .pb-heat { opacity: .9; }
 /* the exploding hero's layers fly toward the camera and could widen the page on small phones */
 .hero-scene { overflow-x: clip; }
 
-/* ---------- "Skip the 3D tour" under each project title ---------- */
-.glance-skip { margin: 10px 0 0; font-size: 14px; }
-.glance-skip a { color: var(--ink-3); }
-.glance-skip a:hover { color: var(--copper-ink); }
+/* ---------- "Skip the 3D tour": pinned in the tour's own stage, so it is on screen only while the tour is ---------- */
+.o3-skip { display: none; }
+.o3-live .o3-skip { display: block; position: absolute; right: var(--gutter); top: calc(var(--hh, 56px) + 12px); z-index: 2; font: 600 13px var(--text); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--rule); color: var(--ink-2); background: color-mix(in srgb, var(--paper) 85%, transparent); text-decoration: none; }
+.o3-live .o3-skip:hover, .o3-live .o3-skip:focus-visible { border-color: var(--copper); color: var(--copper-ink); }
 #otv-parts, #cap-flow, #pluto-parts { scroll-margin-top: 76px; }
 @media screen and (max-width: 760px) {
-  .glance-skip a { display: inline-block; padding: 8px 0; }
+  .o3-live .o3-skip { font-size: 12px; padding: 7px 11px; }
+  .o3-live .o3-src { max-width: calc(100% - 2 * var(--gutter) - 140px); }
 }
-@media print { .glance-skip { display: none; } }
 
 /* ---------- BrimCam photos ---------- */
 .bc-photos { margin-top: clamp(40px, 7vh, 72px); }
