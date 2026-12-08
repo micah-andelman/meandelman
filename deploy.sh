@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build dist/ and deploy to Cloudflare Pages (meandelman.com) from this machine.
-# Pushing to master does the same thing through .github/workflows/deploy.yml,
+# Pushing to master does the same thing through .github/workflows/site.yml,
 # so this is only needed for a manual deploy.
 set -euo pipefail
 cd "$(dirname "$0")"

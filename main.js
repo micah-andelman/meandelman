@@ -379,37 +379,15 @@ onScroll();
 })();
 
 
-// Power switch: flips light/dark, remembers the choice, and flashes the traces once.
-(() => {
-  const btn = document.querySelector("button.power");
-  if (!btn) return;
-  const root = document.documentElement;
-  const sys = matchMedia("(prefers-color-scheme: dark)");
-  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : sys.matches);
-  const sync = () => btn.setAttribute("aria-checked", String(isDark()));
-  sync();
-  sys.addEventListener("change", sync);
-  btn.addEventListener("click", () => {
-    const next = isDark() ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    sync();
-    root.classList.remove("powerup");
-    void root.offsetWidth;
-    root.classList.add("powerup");
-    setTimeout(() => root.classList.remove("powerup"), 1000);
-  });
-})();
-
 // Margin trace: one copper trace down the left gutter, drawn as you scroll,
 // with a via and a stub into each section it passes. Each section's top edge is a wire
 // branching off it, and copper runs across that wire once the trace reaches it.
 (() => {
   const hero = document.querySelector(".hero");
   const line = document.querySelector(".hero-trace .line");
-  const stops = [...document.querySelectorAll(".project :is(h1, h2), .work h2, .experience h2, .contact h2")];
+  const stops = [...document.querySelectorAll(".project :is(h1, h2), .work h2, .experience h2, .skills h2, .contact h2")];
   if (!hero || !line || !stops.length) return;
-  const sections = [...document.querySelectorAll(".project, .work, .experience, .contact")];
+  const sections = [...document.querySelectorAll(".project, .work, .experience, .skills, .contact")];
   let svg, base, drawn, len = 0, vias = [], pts = [], branches = [], need = 0;
 
   const build = () => {
@@ -504,7 +482,7 @@ onScroll();
   addEventListener("load", build);
 })();
 
-// Oscilloscope intro: on the first visit a phosphor beam traces the name, then it fills in.
+// Oscilloscope intro: once per visit (tab session) a phosphor beam traces the name, then it fills in.
 // Double-click the name to see it again.
 (() => {
   const root = document.documentElement;
@@ -571,7 +549,7 @@ onScroll();
     if (!REDUCED) { scrollTo(0, 0); setTimeout(() => trace().catch(() => root.classList.remove("scope-pending")), 400); }
   }
   if (root.classList.contains("scope-pending") && scrollY < 80) {
-    try { localStorage.setItem("scopeSeen", "1"); } catch (e) {}
+    try { sessionStorage.setItem("scopeSeen", "1"); } catch (e) {}
     trace().catch(() => root.classList.remove("scope-pending"));
   } else {
     root.classList.remove("scope-pending");

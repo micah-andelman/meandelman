@@ -25,6 +25,7 @@
 <meta property="og:image:alt" content="Micah Andelman, electrical engineering, University of Maryland: BuildFest 2026 first place, with 3D previews of four projects. meandelman.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101614">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -32,12 +33,11 @@
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  // Theme choice and the one-time oscilloscope intro, set before first paint.
+  // The oscilloscope intro, once per visit (tab session), set before first paint.
   (function () {
     var d = document.documentElement;
-    try { var t = localStorage.getItem("theme"); if (t) d.dataset.theme = t; } catch (e) {}
     var seen = false;
-    try { seen = localStorage.getItem("scopeSeen") === "1"; } catch (e) {}
+    try { seen = sessionStorage.getItem("scopeSeen") === "1"; } catch (e) {}
     if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       d.classList.add("scope-pending");
       setTimeout(function () { d.classList.remove("scope-pending"); }, 5000);
@@ -56,7 +56,6 @@
 
 <header class="top">
   <a class="mark" href="#">Micah Andelman</a><span class="mark-tag">B.S. EE 2029</span>
-  <button class="power" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span class="track"><span class="knob"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3" /></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z" /></svg></span></span></button>
   <nav aria-label="Sections">
     <div class="pmenu">
       <button class="pmenu-btn" type="button" aria-expanded="false" aria-controls="pmenu-list">Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
@@ -74,7 +73,6 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="tools">
-    <button class="heat" type="button" aria-pressed="false" aria-label="Thermal view" title="Thermal view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0Z" /><circle cx="12" cy="17" r="1.7" /><path class="lvl" d="M12 15.3V9" /></svg></button>
     <button class="egg" type="button" aria-expanded="false" aria-controls="eggs" aria-label="Things to find" title=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.3 0 6 5.2 6 9.5a6 6 0 0 1-12 0c0-4.3 2.7-9.5 6-9.5Z" /></svg></button>
   </div>
 </header>
@@ -160,7 +158,7 @@
           <h3>ENES100 OTV</h3>
           <p class="card-meta">Fall 2026 · Electrical and navigation lead, eight-person team</p>
           <p class="card-lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
-          <dl class="card-specs"><div><dt>3/3</dt><dd>simulator runs passed</dd></div><div><dt>1,620</dt><dd>lines of firmware</dd></div></dl>
+          <dl class="card-specs"><div><dt>200/200</dt><dd>points across both Milestone 7 runs</dd></div><div><dt>3,062</dt><dd>lines of firmware</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
       </li>
@@ -241,9 +239,9 @@
         <tr><th scope="row">Terps Racing EV</th><td>Autonomous subteam</td><td class="when">Oct 2026 to now</td></tr>
         <tr><th scope="row">BuildFest</th><td>1st place of 44 teams and the EveryMind's Choice award, with a 988-training insights tool for EveryMind, a Maryland mental health nonprofit. <a href="buildfest.html">See the project</a></td><td class="when">Fall 2026</td></tr>
         <tr><th scope="row">CISteks Technology Group</th><td>SDR/BDR Automation Intern. I replaced manual cold calling with automated email outreach and briefed leadership on TCPA and FCC rules for AI voice calling.</td><td class="when">Summer 2026</td></tr>
-        <tr><th scope="row">Independent math tutor</th><td>I tutor 7th-grade math up through calculus and SAT Math, with my own clients and lesson plans.</td><td class="when">2025 to now</td></tr>
-        <tr><th scope="row">B2Q Associates</th><td>Engineering support intern. I helped with energy-efficiency assessments of commercial HVAC systems.</td><td class="when">Summer 2024</td></tr>
-        <tr><th scope="row">Bedford High School</th><td>Captain of the varsity soccer team and president of the Jewish Student Union.</td><td class="when">2025 to 2026</td></tr>
+        <tr><th scope="row">Independent math tutor</th><td>I tutor 6 students for up to 8 hours a week, from 7th-grade math through calculus and SAT Math, with a custom plan for each student.</td><td class="when">2025 to now</td></tr>
+        <tr><th scope="row">B2Q Associates</th><td>Engineering support intern. I joined senior engineers on walkthroughs of a university and an office building for HVAC energy-efficiency assessments, and took the photos and readings that went into their reports.</td><td class="when">Summer 2024</td></tr>
+        <tr><th scope="row">Bedford High School</th><td>A captain of the varsity soccer team, where I founded the Raise the Bar morning strength program that still runs today, and president of the Jewish Student Union.</td><td class="when">2025 to 2026</td></tr>
       </tbody>
     </table>
   </section>
