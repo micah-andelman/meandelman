@@ -1903,3 +1903,15 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 #hippocampus .p-body code, .hp-install p code, .hp-parts code { font: .92em ui-monospace, "Cascadia Code", Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: var(--board); color: var(--ink-2); }
 @media screen and (max-width: 760px) { .hp-code { font-size: 12.5px; padding: 12px 14px; } }
 @media print { .hp-code { font-size: 8pt; } }
+/* Hippocampus layout (2026-12-09): the three headline numbers in equal columns,
+   install text beside its prompt, and the long "Tested" note across both tool columns. */
+@media screen and (min-width: 1001px) {
+  #hippocampus .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
+  #hippocampus .specs dd { max-width: none; }
+  .hp-install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .hp-install > h2 { grid-column: 1 / -1; }
+  .hp-install > p { grid-column: 1; max-width: none; }
+  .hp-install > .hp-code { grid-column: 2; grid-row: 2 / span 2; margin: 4px 0 0; max-width: none; }
+  #hippo-3d.o3 { margin-top: clamp(32px, 5vh, 56px); }
+}
+@media screen and (min-width: 561px) { .hp-parts .pp-tools dl > div:last-child { grid-column: 1 / -1; } }
