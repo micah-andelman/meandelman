@@ -82,21 +82,16 @@
       <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list and a page of totals. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it holds any memory Claude suggests in an inbox until you approve it.</p>
       <p>Everything on this page uses the app's demo folder, a made-up grad student named Sam. My own memories stay on my laptop. You can try the same demo in your browser at <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">hippocampus.meandelman.com</a>, and the code is at <a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">github.com/micah-andelman/hippocampus</a>.</p>
       <dl class="specs">
-        <div><dt>9/12</dt><dd>questions answered from old sessions with the tools, and 0 of 12 without</dd></div>
-        <div><dt>0</dt><dd>packages to install besides Python</dd></div>
+        <div><dt>300,000</dt><dd>points of light drawn as the brain in the app</dd></div>
+        <div><dt>40</dt><dd>people&rsquo;s MRI scans averaged into its surface</dd></div>
       </dl>
     </div>
 
-    <section class="bc-photos hp-app" aria-labelledby="hp-app-t">
-      <h2 id="hp-app-t">The app</h2>
-      <p>One memory open in the brain view. Its links to other memories are drawn as arcs, and the panel on the right shows the note as Claude wrote it.</p>
-      <figure class="bf-photo hp-shot"><a href="img/hippocampus/detail.jpg" target="_blank" rel="noopener" aria-label="Open the detail screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/detail-800.webp 800w, img/hippocampus/detail.webp 1456w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/hippocampus/detail.jpg" srcset="img/hippocampus/detail-800.jpg 800w, img/hippocampus/detail.jpg 1456w" sizes="(max-width: 760px) 100vw, 1100px" width="1456" height="825" decoding="async" alt="The Hippocampus app: a brain drawn in points of light with coloured discs for memories. One memory is selected, arcs run from it to the memories it links to, and a panel on the right shows its text."></picture></a></figure>
-    </section>
 
     <section class="o3" id="hippo-3d" aria-labelledby="o3h-t">
       <h2 class="sr" id="o3h-t">How Hippocampus draws a memory folder, in 3D</h2>
       <div class="o3-stage">
-        <a class="o3-skip" href="#hp-views">Skip the 3D tour</a>
+        <a class="o3-skip" href="#hp-app">Skip the 3D tour</a>
         <canvas aria-hidden="true"></canvas>
         <div class="o3-tags" aria-hidden="true"></div>
         <p class="hb-ask" aria-hidden="true"><span>You</span>What did we decide about the salinity calibration?<br><span>Claude</span><code>memory_search("salinity calibration")</code><br><span></span>4 memories found</p>
@@ -115,6 +110,11 @@
       </div>
     </section>
 
+    <section class="bc-photos hp-app" id="hp-app" aria-labelledby="hp-app-t">
+      <h2 id="hp-app-t">The app</h2>
+      <p>One memory open in the brain view. Its links to other memories are drawn as arcs, and the panel on the right shows the note as Claude wrote it.</p>
+      <figure class="bf-photo hp-shot"><a href="img/hippocampus/detail.jpg" target="_blank" rel="noopener" aria-label="Open the detail screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/detail-800.webp 800w, img/hippocampus/detail.webp 1456w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/hippocampus/detail.jpg" srcset="img/hippocampus/detail-800.jpg 800w, img/hippocampus/detail.jpg 1456w" sizes="(max-width: 760px) 100vw, 1100px" width="1456" height="825" decoding="async" alt="The Hippocampus app: a brain drawn in points of light with coloured discs for memories. One memory is selected, arcs run from it to the memories it links to, and a panel on the right shows its text."></picture></a></figure>
+    </section>
     <section class="bc-photos hp-views" id="hp-views" aria-labelledby="hp-views-t">
       <h2 id="hp-views-t">The other views</h2>
       <p>The brain is the way in. The other pages show the same folder in the ways a brain is bad at: by date, by count, and by what needs attention.</p>
