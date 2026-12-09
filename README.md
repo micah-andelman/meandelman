@@ -2,7 +2,7 @@
 
 My portfolio site: [meandelman.com](https://meandelman.com). I'm an electrical engineering student at the University of Maryland, and the site is laid out like a circuit board: each project is a block diagram you can explore, with the real code behind it.
 
-It's plain HTML, CSS and JavaScript with no framework or build step, hosted on Cloudflare Pages. A short home page links to one page per project (`/buildfest`, `/otv`, `/brimcam`, `/pluto`), where the full write-ups, diagrams and 3D walkthroughs live.
+It's plain HTML, CSS and JavaScript with no framework or build step, hosted on Cloudflare Pages. A short home page links to one page per project (`/buildfest`, `/otv`, `/brimcam`, `/pluto`, `/hippocampus`), where the full write-ups, diagrams and 3D walkthroughs live.
 
 ## What's in it
 
@@ -21,7 +21,7 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 | File | What it is |
 |---|---|
 | `index.html` | Home: the hero, project cards, experience and contact |
-| `buildfest.html`, `otv.html`, `brimcam.html`, `pluto.html` | One page per project, with tabs across the top to move between them |
+| `buildfest.html`, `otv.html`, `brimcam.html`, `pluto.html`, `hippocampus.html` | One page per project, with tabs across the top to move between them |
 | `styles.css` | All styles (dark only) and print |
 | `main.js` | Diagrams, phone parts lists, route replay, scroll scenes |
 | `visuals.js` | The hero (exploded layers, protoboard sign), component artwork, schematic view, linked animations, card art |
@@ -33,6 +33,8 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 | `vendor/` | [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling (MIT) and [three.js](https://threejs.org) 0.170.0 for the 3D OTV (MIT) |
 | `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, once the visitor first scrolls, taps or moves the mouse, or the cards come near) |
 | `brimcam-elec.js`, `brimcam-elec.css` | The BrimCam electronics walkthrough: the XIAO ESP32S3 Sense, battery, switch and touch pad in 3D, wired as built. Scrolling moves the camera from part to part, with callouts, current pulses along the wires, the shield lifting off the chip and the Sense board dropping away |
+| `hippo3d.js` | The Hippocampus brain: the app's own brain-building code and shaders (from [micah-andelman/hippocampus](https://github.com/micah-andelman/hippocampus)) driven by scroll through seven stops, with the app's made-up demo memories. Also plays the Hippocampus card on the home page. It has its own file and its own WebGL context because it is all custom shaders, not lit models |
+| `models/brain.bin` | The brain surface: FreeSurfer's fsaverage5, packed by the Hippocampus repo's `tools/make_brain.py`. A modified copy, so `models/LICENSE-freesurfer.txt` and `models/NOTICE-brain.txt` must stay beside it |
 | `models/otv.glb` | The OTV, converted from the team's Onshape STEP export (meshopt-compressed). The Arduino, breadboard and wiring are drawn in `otv3d.js` from photos |
 
 ## Run it locally

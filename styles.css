@@ -1846,3 +1846,53 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
   padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
   background: color-mix(in srgb, var(--paper) calc(var(--fill) * 100%), transparent);
   color: color-mix(in srgb, color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)) calc(var(--txt) * 100%), transparent); }
+
+/* ---------- Hippocampus ----------
+   Screenshots keep their own shape. The tour's name tags carry a dot of their section's pigment. */
+.bf-photo.hp-shot img { aspect-ratio: auto; object-fit: contain; background: #0d0c0b; }
+.hp-app .hp-shot { max-width: 1100px; }
+.hp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px) clamp(14px, 2vw, 24px); }
+.hp-grid figcaption b { color: var(--ink-2); font-weight: 600; }
+.hp-shot img { transition: box-shadow .2s; }
+.hp-grid .hp-shot:hover img { box-shadow: 0 0 0 1px var(--copper), 0 18px 40px rgb(0 0 0 / .18); }
+.meta dd a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--copper) 55%, transparent); text-underline-offset: 3px; }
+.meta dd a:hover { text-decoration-color: var(--copper); }
+.hp-parts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); }
+.hp-parts .pp-tools dt { overflow-wrap: anywhere; }
+.hp-credits { margin: clamp(28px, 5vh, 44px) 0 0; max-width: 86ch; font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+.hp-credits a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.hp-credits a:hover { color: var(--copper-ink); text-decoration-color: var(--copper); }
+.hb-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.hb-tag i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.hb-tag small { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.hb-tag small.old { display: none; color: #e58a7a; }
+.hb-tag.old-on small.old { display: inline; }
+.hb-tag.on { box-shadow: 0 0 0 1px var(--copper); }
+.hb-ask, .hb-hint { display: none; }
+.o3-live .hb-ask { display: block; position: absolute; left: var(--gutter); top: calc(var(--hh, 56px) + 14px); margin: 0; max-width: min(430px, calc(100% - 2 * var(--gutter) - 130px)); padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.7; color: var(--ink); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.o3-live .hb-ask.on { opacity: 1; transform: none; }
+.hb-ask span { display: inline-block; min-width: 52px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.hb-ask code { font: 500 12.5px/1 ui-monospace, Consolas, monospace; color: var(--copper-ink); }
+.o3-live .hb-hint { display: block; position: absolute; left: 50%; top: calc(var(--hh, 56px) + 16px); translate: -50% 0; margin: 0; padding: 6px 12px; border-radius: 999px; font: 600 13px var(--text); color: var(--ink-2); background: color-mix(in srgb, var(--paper) 86%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.o3-live .hb-hint.on { opacity: 1; }
+#hippo-3d.o3-off { margin-top: clamp(32px, 6vh, 56px); }
+.art-hippo svg circle { vector-effect: non-scaling-stroke; }
+@media screen and (max-width: 760px) {
+  .hp-grid { grid-template-columns: 1fr; }
+  .o3-live .hb-ask { font-size: 13px; max-width: calc(100% - 2 * var(--gutter)); top: calc(var(--hh, 56px) + 52px); }
+  .o3-live .hb-hint { top: auto; bottom: clamp(150px, 30vh, 260px); }
+}
+@media screen and (max-width: 900px) { .hp-parts { grid-template-columns: 1fr 1fr; } .hp-parts .pp-tools { grid-column: 1 / -1; } }
+@media screen and (max-width: 560px) { .hp-parts { grid-template-columns: 1fr; } }
+@media print { .hp-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .hp-credits { font-size: 8pt; } }
+/* The fifth project card runs the full width: its picture on the left, the words on the right. */
+@media screen and (min-width: 1001px) {
+  .cards > .card-wide { grid-column: 1 / -1; }
+  .card-wide > a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 30px; align-content: center; padding-top: 30px; padding-bottom: 28px; }
+  .card-wide > a > * { grid-column: 2; }
+  .card-wide > a > .card-art { grid-column: 1; grid-row: 1 / span 5; margin: -30px 0 -28px -24px; aspect-ratio: auto; min-height: 360px; border-radius: 12px 0 0 12px; border-bottom: 0; border-right: 1px solid var(--rule); }
+  .card-wide > a > .card-ref, .card-wide > a > .card-trace, .card-wide > a > .card-shine { grid-column: auto; }
+  .card-wide .card-lede { max-width: 52ch; }
+}
+/* The 404 page's project links: as many across as fit, so a fifth project doesn't wrap alone. */
+.oc-go { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
