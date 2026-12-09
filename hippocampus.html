@@ -78,13 +78,14 @@
     </div>
     <div class="p-body">
       <p class="lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer.</p>
+      <dl class="specs">
+        <div><dt>3</dt><dd>milliseconds to search 100,000 messages from 1,000 past sessions</dd></div>
+        <div><dt>9/12</dt><dd>questions from old chats a fresh Claude session answered with it, and 0 without</dd></div>
+        <div><dt>889,109</dt><dd>words of my own memories and past sessions it searches, and counting</dd></div>
+      </dl>
       <p>Claude Code saves what it learns about you as small notes, then loads only a one-line index of them into each session. The folder fills up, and nothing shows you what is in it, what has gone out of date, or what Claude never loads at all. I wanted to see mine, so I built the tool to do it.</p>
       <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list and a page of totals, and any note can be edited, or a new one written, right there in the app. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it lets Claude save what it learns straight into the folder, with the index kept in step. Typing <code>/hippoignore</code> in a chat keeps that chat out of both the search and the memory.</p>
       <p>The brain and screenshots on this page use the app's demo folder, a made-up grad student named Sam. My own memories stay on my laptop. You can try the same demo in your browser at <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">hippocampus.meandelman.com</a>, editing and adding notes included (changes stay in your own tab), and the code is at <a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">github.com/micah-andelman/hippocampus</a>.</p>
-      <dl class="specs">
-        <div><dt>3</dt><dd>milliseconds to search 100,000 messages from 1,000 past sessions</dd></div>
-        <div><dt>873,633</dt><dd>words of my own memories and past sessions it searches, and counting</dd></div>
-      </dl>
     </div>
 
 
@@ -130,7 +131,7 @@
       <h2 id="hp-install-t">Installing it</h2>
       <p>It is on PyPI, so one line installs it: <code>pipx install hippocampus-memory</code>, then <code>hippocampus setup</code>. For anyone who would rather not open a terminal, the guide has a second way: paste this into Claude Code and it does the rest, asking before each step.</p>
       <pre class="hp-code">Install Hippocampus (the hippocampus-memory package on PyPI) for me. Check that Python 3.10 or newer is installed, and tell me how to get it if not. Install the package with pipx if I have it, otherwise with "python -m pip install --user hippocampus-memory". Then run "python -m hippocampus setup --yes" and "python -m hippocampus doctor", and fix anything doctor reports. Finish by telling me how to open the app.</pre>
-      <p>Setup finds the memory folder, connects the tools to Claude Code, indexes past sessions and puts a launcher on the desktop. People who also use ChatGPT can connect the tools to Codex, OpenAI's coding app, instead or as well. Setup only asks which one when both are installed, so for most people it is still one command and no questions.</p>
+      <p>Setup finds the memory folder, connects the tools to Claude Code, indexes past sessions and puts a launcher on the desktop. The same tools also work in the Claude desktop app and in ChatGPT's desktop app and Codex. Setup connects whichever of these you have and only asks when there is more than one, so for most people it is still one command and no questions.</p>
     </section>
 
     <div class="pluto-parts hp-parts" id="hp-parts" aria-label="What Hippocampus is made of">
@@ -160,7 +161,7 @@
           <div><dt>memory_save</dt><dd>Saves a memory and its line in MEMORY.md. A memory it replaces is kept in a holding folder, and with the inbox on it waits for approval instead.</dd></div>
           <div><dt>/hippoignore</dt><dd>A command you type, never Claude. The whole chat, before and after it, stays out of the search index, and nothing from it is saved.</dd></div>
           <div><dt>memory_review</dt><dd>The health report, so Claude can offer fixes.</dd></div>
-          <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, ChatGPT (Codex) or both, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
+          <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, the Claude desktop app, ChatGPT or all three, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
           <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
           <div><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second. In a second test, 1,000 made-up sessions holding 100,000 messages (2.5 million words) took 5 seconds to index; a typical search then took about 3 ms, 19 in 20 finished within 10 ms, and one sentence planted in the middle came back as the first result. In a third, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
         </dl>
