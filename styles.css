@@ -1850,6 +1850,7 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 /* ---------- Hippocampus ----------
    Screenshots keep their own shape. The tour's name tags carry a dot of their section's pigment. */
 .bf-photo.hp-shot img { aspect-ratio: auto; object-fit: contain; background: #0d0c0b; }
+.hp-app { max-width: 1100px; margin-inline: auto; }
 .hp-app .hp-shot { max-width: 1100px; }
 .hp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px) clamp(14px, 2vw, 24px); }
 .hp-grid figcaption b { color: var(--ink-2); font-weight: 600; }
