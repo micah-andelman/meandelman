@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hippocampus, Micah Andelman</title>
+<meta name="description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, new ones wait for your approval, and everything stays on your own computer.">
+<link rel="canonical" href="https://meandelman.com/hippocampus">
+<meta property="og:url" content="https://meandelman.com/hippocampus">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hippocampus, Micah Andelman">
+<meta property="og:description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, new ones wait for your approval, and everything stays on your own computer.">
+<meta property="og:image" content="https://meandelman.com/og-hippocampus.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hippocampus: a brain drawn in points of light, with one coloured disc for each memory. meandelman.com/hippocampus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101614">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Hippocampus", "url": "https://meandelman.com/hippocampus", "codeRepository": "https://github.com/micah-andelman/hippocampus", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "@id": "https://meandelman.com/#micah", "name": "Micah Andelman", "url": "https://meandelman.com/"}}</script>
+</head>
+<body class="subpage">
+<a class="skip" href="#hippocampus">Skip to the project</a>
+
+<header class="top">
+  <a class="mark" href="./">Micah Andelman</a><span class="mark-tag">B.S. EE 2029</span>
+  <nav aria-label="Sections">
+    <div class="pmenu">
+      <button class="pmenu-btn" type="button" aria-expanded="false" aria-controls="pmenu-list">Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+      <ul class="pmenu-list" id="pmenu-list" hidden>
+        <li><a href="buildfest.html"><small aria-hidden="true">U1</small><span>BuildFest</span><em>1st place: 988-training insights tool</em></a></li>
+        <li><a href="otv.html"><small aria-hidden="true">U2</small><span>ENES100 OTV</span><em>Autonomous water-sampling robot</em></a></li>
+        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap that logs dining-hall macros</em></a></li>
+        <li><a href="pluto.html"><small aria-hidden="true">U4</small><span>Pluto</span><em>Personal agent on Telegram</em></a></li>
+        <li><a href="hippocampus.html" aria-current="page"><small aria-hidden="true">U5</small><span>Hippocampus</span><em>See and search what Claude Code remembers</em></a></li>
+        <li class="pmenu-all"><a href="./#work">All projects <span aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+    <a href="./#experience">Experience</a>
+    <a href="./#skills">Skills</a>
+    <a href="micahandelman-resume.pdf">Résumé</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button class="egg" type="button" aria-expanded="false" aria-controls="eggs" aria-label="Things to find" title=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.3 0 6 5.2 6 9.5a6 6 0 0 1-12 0c0-4.3 2.7-9.5 6-9.5Z" /></svg></button>
+  </div>
+</header>
+
+<main>
+  <nav class="ptabs" aria-label="Projects">
+    <a href="buildfest.html"><small aria-hidden="true">U1</small>BuildFest</a>
+    <a href="otv.html"><small aria-hidden="true">U2</small>ENES100 OTV</a>
+    <a href="brimcam.html"><small aria-hidden="true">U3</small>BrimCam</a>
+    <a href="pluto.html"><small aria-hidden="true">U4</small>Pluto</a>
+    <a href="hippocampus.html" aria-current="page"><small aria-hidden="true">U5</small>Hippocampus</a>
+    <a class="home" href="./#work" aria-label="All projects"><span aria-hidden="true">&larr;</span> <span>All projects</span></a>
+  </nav>
+
+  <!-- ================= HIPPOCAMPUS ================= -->
+  <article class="project minor" id="hippocampus" aria-labelledby="hippocampus-t">
+    <div class="p-head">
+      <h1 id="hippocampus-t">Hippocampus</h1>
+      <dl class="meta">
+        <div><dt>When</dt><dd>Dec 2026 to now</dd></div>
+        <div><dt>Role</dt><dd>Solo</dd></div>
+        <div><dt>Status</dt><dd>Open source (MIT), version 0.1</dd></div>
+        <div><dt>Built with</dt><dd>Python (standard library only), SQLite full-text search, JavaScript, three.js, MCP</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">Live demo</a></dd></div>
+      </dl>
+    </div>
+    <div class="p-body">
+      <p class="lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, new ones wait for your approval, and everything stays on your own computer.</p>
+      <p>Claude Code saves what it learns about you as small notes, then loads only a one-line index of them into each session. The folder fills up, and nothing shows you what is in it, what has gone out of date, or what Claude never loads at all. I wanted to see mine, so I built the tool to do it.</p>
+      <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list and a page of totals. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it holds any memory Claude suggests in an inbox until you approve it.</p>
+      <p>Everything on this page uses the app's demo folder, a made-up grad student named Sam. My own memories stay on my laptop. You can try the same demo in your browser at <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">hippocampus.meandelman.com</a>, and the code is at <a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">github.com/micah-andelman/hippocampus</a>.</p>
+      <dl class="specs">
+        <div><dt>9/12</dt><dd>questions answered from old sessions with the tools, and 0 of 12 without</dd></div>
+        <div><dt>0</dt><dd>packages to install besides Python</dd></div>
+      </dl>
+    </div>
+
+    <section class="bc-photos hp-app" aria-labelledby="hp-app-t">
+      <h2 id="hp-app-t">The app</h2>
+      <p>One memory open in the brain view. Its links to other memories are drawn as arcs, and the panel on the right shows the note as Claude wrote it.</p>
+      <figure class="bf-photo hp-shot"><a href="img/hippocampus/detail.jpg" target="_blank" rel="noopener" aria-label="Open the detail screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/detail-800.webp 800w, img/hippocampus/detail.webp 1456w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/hippocampus/detail.jpg" srcset="img/hippocampus/detail-800.jpg 800w, img/hippocampus/detail.jpg 1456w" sizes="(max-width: 760px) 100vw, 1100px" width="1456" height="825" decoding="async" alt="The Hippocampus app: a brain drawn in points of light with coloured discs for memories. One memory is selected, arcs run from it to the memories it links to, and a panel on the right shows its text."></picture></a></figure>
+    </section>
+
+    <section class="o3" id="hippo-3d" aria-labelledby="o3h-t">
+      <h2 class="sr" id="o3h-t">How Hippocampus draws a memory folder, in 3D</h2>
+      <div class="o3-stage">
+        <a class="o3-skip" href="#hp-views">Skip the 3D tour</a>
+        <canvas aria-hidden="true"></canvas>
+        <div class="o3-tags" aria-hidden="true"></div>
+        <p class="hb-ask" aria-hidden="true"><span>You</span>What did we decide about the salinity calibration?<br><span>Claude</span><code>memory_search("salinity calibration")</code><br><span></span>4 memories found</p>
+        <p class="hb-hint" aria-hidden="true">Drag sideways to turn it</p>
+        <ol class="o3-steps">
+          <li><span class="o3-n">01 / 07</span><h3>Hippocampus</h3><p>The app is named after the part of the brain that files new memories. It is drawn first, and everything else grows out of it.</p></li>
+          <li><span class="o3-n">02 / 07</span><h3>Surface</h3><p>The cerebrum is real data: the average surface of 40 people's MRI scans, from the FreeSurfer project, drawn as a cloud of points. The cerebellum and brain stem under it are modelled.</p></li>
+          <li><span class="o3-n">03 / 07</span><h3>Lobes</h3><p>Claude Code's index file, MEMORY.md, is split into sections. Each section gets a lobe, so related memories sit together.</p></li>
+          <li><span class="o3-n">04 / 07</span><h3>Memories</h3><p>Every disc is one memory file. These 34 are the demo folder: a made-up grad student named Sam, not me.</p></li>
+          <li><span class="o3-n">05 / 07</span><h3>Links</h3><p>Memories point at each other, and each link is drawn as an arc. Here the tide pool logger is tied to ten others, so it is the note the rest lean on.</p></li>
+          <li><span class="o3-n">06 / 07</span><h3>Recall</h3><p>Claude gets the same folder as tools. A search runs over the memories and every past session, and what it finds comes back with the note it came from.</p></li>
+          <li><span class="o3-n">07 / 07</span><h3>Review</h3><p>A red ring marks a memory that may be out of date. The health report lists those, along with memories that overlap and ones Claude never loads.</p></li>
+        </ol>
+        <div class="o3-bar" aria-hidden="true"><span>Hippocampus</span><span>Surface</span><span>Lobes</span><span>Memories</span><span>Links</span><span>Recall</span><span>Review</span></div>
+        <p class="o3-load" aria-hidden="true">Loading&hellip;</p>
+      </div>
+    </section>
+
+    <section class="bc-photos hp-views" id="hp-views" aria-labelledby="hp-views-t">
+      <h2 id="hp-views-t">The other views</h2>
+      <p>The brain is the way in. The other pages show the same folder in the ways a brain is bad at: by date, by count, and by what needs attention.</p>
+      <div class="hp-grid">
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/timeline.jpg" target="_blank" rel="noopener" aria-label="Open the timeline screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/timeline-800.webp 800w, img/hippocampus/timeline.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/timeline.jpg" srcset="img/hippocampus/timeline-800.jpg 800w, img/hippocampus/timeline.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The timeline view: one lane per section, with each memory placed by the latest date it mentions."></picture></a><figcaption><b>Timeline.</b> One lane per section, with each memory placed by the latest date it mentions. Scrolling widens it down to single days.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/insights.jpg" target="_blank" rel="noopener" aria-label="Open the insights screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/insights-800.webp 800w, img/hippocampus/insights.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/insights.jpg" srcset="img/hippocampus/insights-800.jpg 800w, img/hippocampus/insights.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The insights page: large totals, a band showing how the memories divide by section, and a grid of dots by section and kind."></picture></a><figcaption><b>Insights.</b> What the folder adds up to: totals, how the memories divide by section and kind, when each was last dated, and every link as an arc.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/inbox.jpg" target="_blank" rel="noopener" aria-label="Open the inbox screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/inbox-800.webp 800w, img/hippocampus/inbox.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/inbox.jpg" srcset="img/hippocampus/inbox-800.jpg 800w, img/hippocampus/inbox.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The inbox: a memory Claude has suggested, shown as it will read once saved, with buttons to approve or reject it."></picture></a><figcaption><b>Inbox.</b> Memories Claude has suggested, shown the way they will read once saved. Each one can be edited, approved or rejected. A rejected one is moved to a holding folder, not deleted.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/health.jpg" target="_blank" rel="noopener" aria-label="Open the health screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/health-800.webp 800w, img/hippocampus/health.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/health.jpg" srcset="img/hippocampus/health-800.jpg 800w, img/hippocampus/health.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The health report: how much of MEMORY.md Claude loads, and lists of memories that look out of date."></picture></a><figcaption><b>Health.</b> How much of MEMORY.md Claude actually loads, and which memories look out of date, overlap, or are never read.</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="pluto-parts hp-parts" id="hp-parts" aria-label="What Hippocampus is made of">
+      <div class="pp-col">
+        <h3>Why it is useful</h3>
+        <dl>
+          <div><dt>You can see it</dt><dd>Claude Code's memory is a folder of text files most people never open. The app makes it something you can look over in a minute.</dd></div>
+          <div><dt>Claude can find it</dt><dd>Claude Code loads the first 200 lines of its index and cuts the rest off without a warning. Search reaches every memory and every old session.</dd></div>
+          <div><dt>You stay in charge</dt><dd>Nothing becomes a memory until you approve it, and the health report says what to fix.</dd></div>
+        </dl>
+      </div>
+      <div class="pp-col">
+        <h3>Ground rules</h3>
+        <dl>
+          <div><dt>Local only</dt><dd>Nothing is sent anywhere. The page only talks to the app on your own machine, and requests from other websites are refused.</dd></div>
+          <div><dt>Python and nothing else</dt><dd>No packages, no build step, no account. The one library it draws with, three.js, ships inside it.</dd></div>
+          <div><dt>Never deletes</dt><dd>Rejected and replaced memories are moved to holding folders.</dd></div>
+          <div><dt>Nothing automatic</dt><dd>No hooks. Claude suggests a memory only when you ask it to.</dd></div>
+        </dl>
+      </div>
+      <div class="pp-col pp-tools">
+        <h3>The tools Claude gets</h3>
+        <dl>
+          <div><dt>memory_search</dt><dd>Ranked search over the memories and past sessions, with snippets. It matches words, with stemming, so "soldering" finds "soldered".</dd></div>
+          <div><dt>memory_read</dt><dd>One memory in full.</dd></div>
+          <div><dt>session_read</dt><dd>A past session, opened around a search hit.</dd></div>
+          <div><dt>memory_propose</dt><dd>Queues a suggested memory in the inbox. It cannot write anywhere else.</dd></div>
+          <div><dt>memory_review</dt><dd>The health report, so Claude can offer fixes.</dd></div>
+          <div><dt>Setup and doctor</dt><dd>One command connects everything and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
+          <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
+          <div><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="hp-credits">The brain's shape is fsaverage5 from the <a href="https://surfer.nmr.mgh.harvard.edu" target="_blank" rel="noopener">FreeSurfer</a> project at the Martinos Center for Biomedical Imaging, used in a modified form under the <a href="models/LICENSE-freesurfer.txt">FreeSurfer license</a> (<a href="models/NOTICE-brain.txt">what was changed</a>). It is drawn with <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>. The idea of drawing a knowledge base as a brain made of points comes from <a href="https://mindcorpus.org/" target="_blank" rel="noopener">mindcorpus</a>. Hippocampus is my own project and is not affiliated with mindcorpus or Anthropic.</p>
+  </article>
+
+
+  <nav class="pnext" aria-label="More projects">
+    <a class="prev" href="pluto.html"><span>Previous project</span><b>Pluto</b></a>
+    <a class="next" href="buildfest.html"><span>Next project</span><b>BuildFest</b></a>
+  </nav>
+  <section class="pcontact" aria-label="Contact">
+    <p>Questions about this project? <a href="mailto:micah@meandelman.com">micah@meandelman.com</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Micah Andelman, College Park and Bedford.</p>
+  <dl class="titleblock">
+    <div class="tb-title"><dt>Title</dt><dd>Micah Andelman, portfolio</dd></div>
+    <div><dt>Drawn by</dt><dd>M. Andelman</dd></div>
+    <div><dt>Rev</dt><dd class="rev">C</dd></div>
+    <div><dt>Date</dt><dd>Nov 2026</dd></div>
+    <div><dt>Sheet</dt><dd>6 of 6</dd></div>
+  </dl>
+</footer>
+
+<script src="vendor/lenis-1.1.20.min.js" defer></script>
+<script src="layout.js" defer></script>
+<script src="main.js" defer></script>
+<script src="extras.js" defer></script>
+<script src="visuals.js" defer></script>
+<script type="module" src="hippo3d.js"></script>
+</body>
+</html>

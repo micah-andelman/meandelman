@@ -1382,7 +1382,8 @@
   // Chip i: lifts off and shrinks on its way to a spot under the button (to 75%), then slides
   // up under the header into the button; the button flashes as each one goes in.
   const proj = (q, p) => {
-    const a = 0.1 + q.i * 0.12, t = clamp((p - a) / 0.5); // each slides in before the next arrives
+    const gap = Math.min(0.12, 0.36 / Math.max(1, projs.length - 1)); // however many projects, the last one is in by the end
+    const a = 0.1 + q.i * gap, t = clamp((p - a) / 0.5); // each slides in before the next arrives
     const t1 = ss(0, 0.75, t), t2 = ss(0.75, 1, t);
     const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.mid.s), t1));
     const x = lerp(q.from.x, q.mid.x, t1);

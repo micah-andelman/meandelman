@@ -282,7 +282,7 @@
       "help              this list",
       "whoami            who built this",
       "projects          list the projects",
-      "open <name>       jump to buildfest, otv, pluto, brimcam, route, experience or contact",
+      "open <name>       jump to buildfest, otv, pluto, brimcam, hippocampus, route, experience or contact",
       "ping micah        start an email to me",
       "resume            open my résumé",
       "thermal           toggle the thermal view",
@@ -292,9 +292,9 @@
       "clear, exit",
     ].forEach((l) => print_(esc(l))),
     whoami: () => print_("Micah Andelman. First-year electrical engineering student at the University of Maryland, graduating December 2029."),
-    projects: () => ["BuildFest         1st place: 988-training insights tool for EveryMind", "ENES100 OTV       autonomous water-sampling robot for my ENES100 class", "Pluto             personal agent on Telegram", "BrimCam           camera cap that logs dining-hall meals"].forEach((l) => print_(l)),
+    projects: () => ["BuildFest         1st place: 988-training insights tool for EveryMind", "ENES100 OTV       autonomous water-sampling robot for my ENES100 class", "Pluto             personal agent on Telegram", "BrimCam           camera cap that logs dining-hall meals", "Hippocampus       see and search what Claude Code remembers"].forEach((l) => print_(l)),
     open: (a) => {
-      const map = { buildfest: "/buildfest.html#buildfest", otv: "/otv.html#otv", pluto: "/pluto.html#pluto", brimcam: "/brimcam.html#brimcam", glasses: "/brimcam.html#brimcam", route: "/otv.html#otv-route", experience: "/#experience", skills: "/#skills", contact: "/#contact" };
+      const map = { buildfest: "/buildfest.html#buildfest", otv: "/otv.html#otv", pluto: "/pluto.html#pluto", brimcam: "/brimcam.html#brimcam", hippocampus: "/hippocampus.html#hippocampus", brain: "/hippocampus.html#hippo-3d", glasses: "/brimcam.html#brimcam", route: "/otv.html#otv-route", experience: "/#experience", skills: "/#skills", contact: "/#contact" };
       if (!map[a]) return print_(`open: unknown section "${esc(a || "")}". Try open otv.`, "err");
       print_(`Opening ${a}.`);
       setTimeout(() => go(map[a]), 250);

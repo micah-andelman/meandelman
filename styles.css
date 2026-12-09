@@ -52,7 +52,7 @@ body {
 }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--mask); }
+a:hover { color: var(--copper-ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
@@ -108,7 +108,7 @@ a:hover { color: var(--mask); }
 .index a { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--rule); text-decoration: none; }
 .index li:last-child a { border-bottom: 1px solid var(--rule); }
 .index .yr { color: var(--ink-3); }
-.index a:hover span:first-child { color: var(--mask); }
+.index a:hover span:first-child { color: var(--copper-ink); }
 
 /* ---------- projects ---------- */
 .project {
@@ -195,7 +195,8 @@ a:hover { color: var(--mask); }
 /* ---------- contact ---------- */
 .contact p { margin: 0 0 20px; max-width: var(--measure); font-size: clamp(19px, 1.6vw, 22px); }
 .contact ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: clamp(19px, 1.6vw, 22px); }
-.contact a { color: var(--mask); }
+.contact a { color: var(--copper-ink); }
+.contact a:hover { color: var(--ink); }
 
 .foot { padding: 28px var(--gutter) 40px; color: var(--ink-3); font-size: 15px; border-top: 1px solid var(--rule); }
 .foot p { margin: 0; }
@@ -1349,7 +1350,8 @@ html.explode .hero.exploding::before, html.explode .hero.exploding::after { opac
 .pnext span { display: block; font-size: 14px; color: var(--ink-3); }
 .pnext b { display: block; margin-top: 4px; font-family: var(--display); font-size: clamp(28px, 3vw, 40px); line-height: 1; }
 .pcontact { padding: 28px var(--gutter) clamp(40px, 8vh, 80px); color: var(--ink-2); }
-.pcontact a { color: var(--mask); }
+.pcontact a { color: var(--copper-ink); }
+.pcontact a:hover { color: var(--ink); }
 @media screen and (max-width: 760px) { .pnext { grid-template-columns: 1fr; } .pnext .next { grid-column: 1; } }
 @media print { .crumbs, .pnext, .pcontact { display: none; } .card > a { box-shadow: none; padding: 8px 0; } .card-go, .card-more { display: none; } .cards { gap: 8px; } }
 
@@ -1731,15 +1733,15 @@ html.thermal .pb-heat { opacity: .9; }
 /* the exploding hero's layers fly toward the camera and could widen the page on small phones */
 .hero-scene { overflow-x: clip; }
 
-/* ---------- "Skip the 3D tour" under each project title ---------- */
-.glance-skip { margin: 10px 0 0; font-size: 14px; }
-.glance-skip a { color: var(--ink-3); }
-.glance-skip a:hover { color: var(--copper-ink); }
+/* ---------- "Skip the 3D tour": pinned in the tour's own stage, so it is on screen only while the tour is ---------- */
+.o3-skip { display: none; }
+.o3-live .o3-skip { display: block; position: absolute; right: var(--gutter); top: calc(var(--hh, 56px) + 12px); z-index: 2; font: 600 13px var(--text); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--rule); color: var(--ink-2); background: color-mix(in srgb, var(--paper) 85%, transparent); text-decoration: none; }
+.o3-live .o3-skip:hover, .o3-live .o3-skip:focus-visible { border-color: var(--copper); color: var(--copper-ink); }
 #otv-parts, #cap-flow, #pluto-parts { scroll-margin-top: 76px; }
 @media screen and (max-width: 760px) {
-  .glance-skip a { display: inline-block; padding: 8px 0; }
+  .o3-live .o3-skip { font-size: 12px; padding: 7px 11px; }
+  .o3-live .o3-src { max-width: calc(100% - 2 * var(--gutter) - 140px); }
 }
-@media print { .glance-skip { display: none; } }
 
 /* ---------- BrimCam photos ---------- */
 .bc-photos { margin-top: clamp(40px, 7vh, 72px); }
@@ -1844,3 +1846,53 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
   padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
   background: color-mix(in srgb, var(--paper) calc(var(--fill) * 100%), transparent);
   color: color-mix(in srgb, color-mix(in srgb, var(--ink-3) calc(var(--land) * 100%), var(--ink)) calc(var(--txt) * 100%), transparent); }
+
+/* ---------- Hippocampus ----------
+   Screenshots keep their own shape. The tour's name tags carry a dot of their section's pigment. */
+.bf-photo.hp-shot img { aspect-ratio: auto; object-fit: contain; background: #0d0c0b; }
+.hp-app .hp-shot { max-width: 1100px; }
+.hp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px) clamp(14px, 2vw, 24px); }
+.hp-grid figcaption b { color: var(--ink-2); font-weight: 600; }
+.hp-shot img { transition: box-shadow .2s; }
+.hp-grid .hp-shot:hover img { box-shadow: 0 0 0 1px var(--copper), 0 18px 40px rgb(0 0 0 / .18); }
+.meta dd a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--copper) 55%, transparent); text-underline-offset: 3px; }
+.meta dd a:hover { text-decoration-color: var(--copper); }
+.hp-parts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); }
+.hp-parts .pp-tools dt { overflow-wrap: anywhere; }
+.hp-credits { margin: clamp(28px, 5vh, 44px) 0 0; max-width: 86ch; font-size: 14px; line-height: 1.55; color: var(--ink-3); }
+.hp-credits a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.hp-credits a:hover { color: var(--copper-ink); text-decoration-color: var(--copper); }
+.hb-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.hb-tag i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.hb-tag small { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.hb-tag small.old { display: none; color: #e58a7a; }
+.hb-tag.old-on small.old { display: inline; }
+.hb-tag.on { box-shadow: 0 0 0 1px var(--copper); }
+.hb-ask, .hb-hint { display: none; }
+.o3-live .hb-ask { display: block; position: absolute; left: var(--gutter); top: calc(var(--hh, 56px) + 14px); margin: 0; max-width: min(430px, calc(100% - 2 * var(--gutter) - 130px)); padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.7; color: var(--ink); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.o3-live .hb-ask.on { opacity: 1; transform: none; }
+.hb-ask span { display: inline-block; min-width: 52px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.hb-ask code { font: 500 12.5px/1 ui-monospace, Consolas, monospace; color: var(--copper-ink); }
+.o3-live .hb-hint { display: block; position: absolute; left: 50%; top: calc(var(--hh, 56px) + 16px); translate: -50% 0; margin: 0; padding: 6px 12px; border-radius: 999px; font: 600 13px var(--text); color: var(--ink-2); background: color-mix(in srgb, var(--paper) 86%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.o3-live .hb-hint.on { opacity: 1; }
+#hippo-3d.o3-off { margin-top: clamp(32px, 6vh, 56px); }
+.art-hippo svg circle { vector-effect: non-scaling-stroke; }
+@media screen and (max-width: 760px) {
+  .hp-grid { grid-template-columns: 1fr; }
+  .o3-live .hb-ask { font-size: 13px; max-width: calc(100% - 2 * var(--gutter)); top: calc(var(--hh, 56px) + 52px); }
+  .o3-live .hb-hint { top: auto; bottom: clamp(150px, 30vh, 260px); }
+}
+@media screen and (max-width: 900px) { .hp-parts { grid-template-columns: 1fr 1fr; } .hp-parts .pp-tools { grid-column: 1 / -1; } }
+@media screen and (max-width: 560px) { .hp-parts { grid-template-columns: 1fr; } }
+@media print { .hp-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .hp-credits { font-size: 8pt; } }
+/* The fifth project card runs the full width: its picture on the left, the words on the right. */
+@media screen and (min-width: 1001px) {
+  .cards > .card-wide { grid-column: 1 / -1; }
+  .card-wide > a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 30px; align-content: center; padding-top: 30px; padding-bottom: 28px; }
+  .card-wide > a > * { grid-column: 2; }
+  .card-wide > a > .card-art { grid-column: 1; grid-row: 1 / span 5; margin: -30px 0 -28px -24px; aspect-ratio: auto; min-height: 360px; border-radius: 12px 0 0 12px; border-bottom: 0; border-right: 1px solid var(--rule); }
+  .card-wide > a > .card-ref, .card-wide > a > .card-trace, .card-wide > a > .card-shine { grid-column: auto; }
+  .card-wide .card-lede { max-width: 52ch; }
+}
+/* The 404 page's project links: as many across as fit, so a fifth project doesn't wrap alone. */
+.oc-go { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
