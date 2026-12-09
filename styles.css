@@ -1896,3 +1896,9 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 }
 /* The 404 page's project links: as many across as fit, so a fifth project doesn't wrap alone. */
 .oc-go { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* Hippocampus: the install prompt, and inline code in its write-up */
+.hp-install > p { max-width: 74ch; }
+.hp-code { margin: 14px 0; max-width: 860px; padding: 16px 18px; border-radius: 10px; background: var(--board); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); font: 13.5px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+#hippocampus .p-body code, .hp-install p code, .hp-parts code { font: .92em ui-monospace, "Cascadia Code", Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: var(--board); color: var(--ink-2); }
+@media screen and (max-width: 760px) { .hp-code { font-size: 12.5px; padding: 12px 14px; } }
+@media print { .hp-code { font-size: 8pt; } }
