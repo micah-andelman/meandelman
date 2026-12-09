@@ -851,7 +851,7 @@ async function brainScene(sec, opts = {}) {
         let left = n !== hub && x < fx - 4 && hubOn > askW && hubOn > oldW;
         if (!left && x + 16 + tw > W - 12) left = true;
         if (left && x - 12 - tw < 8) left = x + 16 + tw > W - 12 && x > W / 2;       // no room on that side either: whichever side has more
-        const px = left ? Math.max(x, tw + 20) : Math.min(x, W - tw - 20);          // and never off the edge of the stage
+        const px = left ? Math.max(x, tw + 20) : Math.min(x, W - tw - 30);          // and never off the edge of the stage
         shown.push({ t, x: px, y, w, left, x0: left ? px - 12 - tw : px + 12, x1: left ? px - 12 : px + 12 + tw });
       }
       // two names that would land on top of each other: the lower one steps down
