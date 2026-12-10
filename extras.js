@@ -114,7 +114,7 @@
   const HEAT = {
     vision: 0.12, front: 0.3, depth: 0.3, color: 0.38, mcu: 0.55, drive: 0.95, arm: 0.62, pump: 0.72, power: 0.8,
     phone: 0.2, location: 0.15, schedule: 0.1, agent: 0.92, calendar: 0.35, gmail: 0.45, canvas: 0.4, grades: 0.25,
-    planner: 0.3, transit: 0.5, places: 0.2, cap: 0.85, herald: 0.3, gemini: 0.5, macros: 0.15,
+    planner: 0.3, transit: 0.5, places: 0.2, cap: 0.85, server: 0.3, claude: 0.5, macros: 0.15,
   };
   // Inferno-style ramp: deep violet, magenta, orange, yellow.
   const RAMP = [[0, [22, 11, 54]], [0.3, [96, 18, 110]], [0.55, [190, 55, 82]], [0.78, [240, 120, 32]], [1, [250, 222, 92]]];

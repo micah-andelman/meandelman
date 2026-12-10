@@ -111,7 +111,7 @@
   });
 
   // Flows: a vertical chain, one step under the next.
-  [["#brimcam", ["cap", "herald", "gemini", "macros"]], ["#buildfest", ["survey", "pipeline", "dash", "reports"]]].forEach(([id, order]) => {
+  [["#brimcam", ["cap", "server", "claude", "macros"]], ["#buildfest", ["survey", "pipeline", "dash", "reports"]]].forEach(([id, order]) => {
     const flow = document.querySelector(`${id} [data-diagram] svg`);
     if (!flow) return;
     const blocks = byKey(flow), traces = tracesByKey(flow);

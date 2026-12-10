@@ -1093,7 +1093,7 @@
   // The 3D cap (otv3d.js) takes its shot by dispatching "capshot"; light the flow diagram the same way.
   document.addEventListener("capshot", () => {
     const fig = $("#brimcam [data-diagram]");
-    ["cap", "herald", "gemini", "macros"].forEach((k, i) => setTimeout(() => flash(fig, k, 1600), 300 + i * 450));
+    ["cap", "server", "claude", "macros"].forEach((k, i) => setTimeout(() => flash(fig, k, 1600), 300 + i * 450));
   });
   const cap = $(".capx");
   if (cap) {
@@ -1164,7 +1164,7 @@
           flashEl.classList.remove("go");
           void flashEl.getBBox();
           flashEl.classList.add("go");
-          ["cap", "herald", "gemini", "macros"].forEach((k, i) => setTimeout(() => flash(flowFig, k, 1600), 300 + i * 450));
+          ["cap", "server", "claude", "macros"].forEach((k, i) => setTimeout(() => flash(flowFig, k, 1600), 300 + i * 450));
         } else if (p < 0.8) shot = false;
       };
       addEventListener("scroll", run, { passive: true });
