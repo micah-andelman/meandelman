@@ -28,8 +28,11 @@ It's plain HTML, CSS and JavaScript with no framework or build step, hosted on C
 | `extras.js` | Code viewer, replay status, serial monitor, thermal view, easter eggs |
 | `404.html` | The "Open circuit" page. Links are absolute, since it's served at whatever address was broken |
 | `_headers` | Cloudflare Pages response headers: security headers (CSP, HSTS, no framing) and long caching for `vendor/` and `fonts/` |
-| `photos.py` | Resizes photos in `photos-in/` and strips their metadata |
-| `deploy.sh` | Builds `dist/` and deploys to Cloudflare Pages |
+| `photos.py` | Resizes photos in `photos-in/` into `photos/` and strips their metadata |
+| `build.sh` | Builds `dist/`: copies the site, hashes the CSS/JS/résumé links, stamps the revision, minifies |
+| `check.py` | Checks `dist/` for broken internal links, missing anchors and missing assets |
+| `deploy.sh` | Manual deploy: `build.sh`, `check.py`, then Wrangler to Cloudflare Pages |
+| `.github/workflows/site.yml` | Builds and checks every pull request; deploys `master` to Cloudflare Pages |
 | `vendor/` | [Lenis](https://github.com/darkroomengineering/lenis) smooth scrolling (MIT) and [three.js](https://threejs.org) 0.170.0 for the 3D OTV (MIT) |
 | `otv3d.js` | The 3D scenes: the OTV tour, the course run (scroll between stops; the pool, the underside and the limbo play out on their own), the exploded BrimCam cap (which then lands on a mannequin's head, follows its gaze to the plate, takes the shot and cuts to real footage from `img/brimcam/pov.mp4` when that file exists) and Pluto as a 3D sequence diagram (one lane per service, each message an arrow, lane heads that fill in and stick with you as you scroll). Also plays the home page cards on a clock. Loads three.js and the model only when a scene is near (on the home page, once the visitor first scrolls, taps or moves the mouse, or the cards come near) |
 | `brimcam-elec.js`, `brimcam-elec.css` | The BrimCam electronics walkthrough: the XIAO ESP32S3 Sense, battery, switch and touch pad in 3D, wired as built. Scrolling moves the camera from part to part, with callouts, current pulses along the wires, the shield lifting off the chip and the Sense board dropping away |
@@ -47,11 +50,23 @@ Links between pages use the `.html` names so this works; on Cloudflare they redi
 
 ## Deploy
 
+Pushing to `master` deploys. GitHub Actions runs `build.sh` and `check.py`, then deploys `dist/` with Wrangler. Pull requests run the same build and checks without deploying, so a broken link or missing file fails the PR instead of reaching the site.
+
+The deploy needs two repository secrets, `CLOUDFLARE_API_TOKEN` (a token with Account > Cloudflare Pages > Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them, pushes still build and check but skip the deploy.
+
+To deploy by hand from this machine:
+
 ```sh
 ./deploy.sh
 ```
 
-`deploy.sh` copies an explicit list of files, so a new top-level CSS or JS file has to be added to its `cp`, hash and minify lines or it won't ship. This copies the site into `dist/`, adds content hashes to the CSS and JS links so browsers never run a stale copy, and deploys with Wrangler.
+### Part photos
+
+Put originals in `photos-in/` (git-ignored, since they can carry location data), run `python photos.py`, and commit what it writes to `photos/`. Those are resized JPEGs with the metadata stripped. The deploy only ships photos that are committed.
+
+### Adding a file
+
+`build.sh` copies an explicit list of files, so a new top-level CSS or JS file has to be added to its `cp`, hash and minify lines or it won't ship. `check.py` catches a page that links a file the build left out.
 
 ## How it was built
 
