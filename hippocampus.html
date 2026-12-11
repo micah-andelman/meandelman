@@ -72,12 +72,12 @@
         <div><dt>When</dt><dd>Dec 2026 to now</dd></div>
         <div><dt>Role</dt><dd>Solo</dd></div>
         <div><dt>Status</dt><dd>Open source (MIT), version 0.2, published on PyPI</dd></div>
-        <div><dt>Built with</dt><dd>Claude Code, Python (standard library only), SQLite full-text search, JavaScript, three.js, MCP</dd></div>
+        <div><dt>Built with</dt><dd>Claude Code, Python (standard library only), SQLite full-text search, JavaScript, three.js, MCP, Cloudflare Workers</dd></div>
         <div><dt>Links</dt><dd><a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://pypi.org/project/hippocampus-memory/" target="_blank" rel="noopener">PyPI</a></dd></div>
       </dl>
     </div>
     <div class="p-body">
-      <p class="lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer.</p>
+      <p class="lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer unless you choose to share it with Claude Duet and claude.ai.</p>
       <dl class="specs">
         <div><dt>3</dt><dd>milliseconds to search 100,000 messages from 1,000 past sessions</dd></div>
         <div><dt>0</dt><dd>packages to install beyond Python itself: no dependencies, no build step, no account</dd></div>
@@ -146,9 +146,9 @@
       <div class="pp-col">
         <h3>Ground rules</h3>
         <dl>
-          <div><dt>Local only</dt><dd>Nothing is sent anywhere. The page only talks to the app on your own machine, and requests from other websites are refused.</dd></div>
+          <div><dt>Local only</dt><dd>Nothing is sent anywhere. The page only talks to the app on your own machine, and requests from other websites are refused. The one exception is remote mode, and only if you turn it on.</dd></div>
           <div><dt>Python and nothing else</dt><dd>No packages, no build step, no account. The one library it draws with, three.js, ships inside it.</dd></div>
-          <div><dt>Never deletes</dt><dd>Rejected and replaced memories are moved to holding folders.</dd></div>
+          <div><dt>Deletes only when you say so</dt><dd>Rejected and replaced memories are moved to holding folders. A memory is removed for good only when you press Delete, check what will go, and confirm. Claude's tools cannot delete.</dd></div>
           <div><dt>Nothing in the background</dt><dd>No hooks and no process left running. Claude saves through the tools while you work with it.</dd></div>
         </dl>
       </div>
@@ -162,6 +162,7 @@
           <div><dt>/hippoignore</dt><dd>A command you type, never Claude. The whole chat, before and after it, stays out of the search index, and nothing from it is saved.</dd></div>
           <div><dt>memory_review</dt><dd>The health report, so Claude can offer fixes.</dd></div>
           <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, the Claude desktop app, ChatGPT or all three, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
+          <div><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes (never past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. They can read, search and save, following the same inbox setting.</dd></div>
           <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
           <div><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second. In a second test, 1,000 made-up sessions holding 100,000 messages (2.5 million words) took 5 seconds to index; a typical search then took about 3 ms, 19 in 20 finished within 10 ms, and one sentence planted in the middle came back as the first result. In a third, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
         </dl>
