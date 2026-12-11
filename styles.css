@@ -1900,8 +1900,14 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 /* Hippocampus: the install prompt, and inline code in its write-up */
 .hp-install > p { max-width: 74ch; }
 .hp-code { margin: 14px 0; max-width: 860px; padding: 16px 18px; border-radius: 10px; background: var(--board); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); font: 13.5px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hp-code { position: relative; padding-top: 48px; }
+.hp-code > code { font: inherit; color: inherit; }
+.hp-copy { position: absolute; top: 10px; right: 10px; padding: 5px 11px; border: 0; border-radius: 6px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); font: 600 12.5px/1.4 var(--text); letter-spacing: .01em; cursor: pointer; transition: color .15s, box-shadow .15s; }
+.hp-copy:hover, .hp-copy:focus-visible { color: var(--copper-ink); box-shadow: inset 0 0 0 1px var(--copper); outline: none; }
+.hp-copy.done { color: var(--copper-ink); }
+@media print { .hp-copy { display: none; } .hp-code { padding-top: 16px; } }
 #hippocampus .p-body code, .hp-install p code, .hp-parts code { font: .92em ui-monospace, "Cascadia Code", Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: var(--board); color: var(--ink-2); }
-@media screen and (max-width: 760px) { .hp-code { font-size: 12.5px; padding: 12px 14px; } }
+@media screen and (max-width: 760px) { .hp-code { font-size: 12.5px; padding: 44px 14px 12px; } }
 @media print { .hp-code { font-size: 8pt; } }
 /* Hippocampus layout (2026-12-09): the three headline numbers in equal columns,
    install text beside its prompt, and the long "Tested" note across both tool columns. */

@@ -341,4 +341,21 @@
     e.preventDefault();
     openMonitor(mon.hidden);
   });
+  // Copy buttons on prompt boxes (Hippocampus install prompt)
+  $$(".hp-copy").forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener("click", async () => {
+      const text = btn.parentElement.querySelector("code").textContent;
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const range = document.createRange();
+        range.selectNodeContents(btn.parentElement.querySelector("code"));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand("copy"); sel.removeAllRanges();
+      }
+      btn.textContent = "Copied"; btn.classList.add("done");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1800);
+    });
+  });
 })();
