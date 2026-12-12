@@ -1920,4 +1920,6 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
   .hp-install > .hp-code { grid-column: 2; grid-row: 2 / span 2; margin: 4px 0 0; max-width: none; }
   #hippo-3d.o3 { margin-top: clamp(32px, 5vh, 56px); }
 }
-@media screen and (min-width: 561px) { .hp-parts .pp-tools dl > div:last-child { grid-column: 1 / -1; } }
+@media screen and (min-width: 561px) { .hp-parts .pp-tools dl > div.wide { grid-column: 1 / -1; } }
+.hp-parts .pp-tools h4 { margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.hp-parts .pp-tools h3 + h4 { margin-top: 4px; }

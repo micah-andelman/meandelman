@@ -235,18 +235,26 @@ FINISH with a short summary, in this order:
       </div>
       <div class="pp-col pp-tools">
         <h3>The tools Claude gets</h3>
+        <h4>Tools Claude calls</h4>
         <dl>
           <div><dt>memory_search</dt><dd>Ranked search over the memories and past sessions, with snippets. It matches words, with stemming, so "soldering" finds "soldered".</dd></div>
+          <div><dt>memory_save</dt><dd>Saves a memory and its line in MEMORY.md. A memory it replaces is kept in a holding folder, and with the inbox on it waits for approval instead.</dd></div>
           <div><dt>memory_read</dt><dd>One memory in full.</dd></div>
           <div><dt>session_read</dt><dd>A past session, opened around a search hit.</dd></div>
-          <div><dt>memory_save</dt><dd>Saves a memory and its line in MEMORY.md. A memory it replaces is kept in a holding folder, and with the inbox on it waits for approval instead.</dd></div>
-          <div><dt>/hippoignore</dt><dd>A command you type, never Claude. The whole chat, before and after it, stays out of the search index, and nothing from it is saved.</dd></div>
           <div><dt>memory_review</dt><dd>The health report, so Claude can offer fixes.</dd></div>
-          <div><dt>open_app and /openhippo</dt><dd>Ask Claude to open Hippocampus, or type <code>/openhippo</code> in Claude Code, and the app's window opens.</dd></div>
+          <div><dt>open_app</dt><dd>Opens the app's window when you ask Claude to show Hippocampus.</dd></div>
+        </dl>
+        <h4>Commands you type</h4>
+        <dl>
+          <div><dt>/openhippo</dt><dd>Opens the app's window from Claude Code.</dd></div>
+          <div><dt>/hippoignore</dt><dd>The whole chat, before and after it, stays out of the search index, and nothing from it is saved. Claude never runs it for you.</dd></div>
+        </dl>
+        <h4>Setting up and staying safe</h4>
+        <dl>
           <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, the Claude desktop app, ChatGPT or all three, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
-          <div><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes (never past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. They can read, search and save, following the same inbox setting.</dd></div>
           <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
-          <div><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second. In a second test, 1,000 made-up sessions holding 100,000 messages (2.5 million words) took 5 seconds to index; a typical search then took about 3 ms, 19 in 20 finished within 10 ms, and one sentence planted in the middle came back as the first result. In a third, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
+          <div class="wide"><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes (never past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. They can read, search and save, following the same inbox setting.</dd></div>
+          <div class="wide"><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second. In a second test, 1,000 made-up sessions holding 100,000 messages (2.5 million words) took 5 seconds to index; a typical search then took about 3 ms, 19 in 20 finished within 10 ms, and one sentence planted in the middle came back as the first result. In a third, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
         </dl>
       </div>
     </div>
