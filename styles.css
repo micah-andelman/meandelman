@@ -1927,3 +1927,19 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 @media screen and (min-width: 561px) { .hp-parts .pp-tools dl > div.wide { grid-column: 1 / -1; } }
 .hp-parts .pp-tools h4 { margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .hp-parts .pp-tools h3 + h4 { margin-top: 4px; }
+/* Hippocampus (2026-12-12): the folded prompt runs the height of the text beside it, and the blocks under it
+   are stacked full width with their items in columns, so no column is left half empty. */
+@media screen and (min-width: 1001px) {
+  .hp-install > .hp-code.folded { align-self: stretch; contain: size; display: flex; flex-direction: column; }
+  .hp-install > .hp-code.folded > code { flex: 1 1 0; min-height: 0; max-height: none; }
+  .hp-install > .hp-code.folded > .hp-more { flex: none; align-self: flex-start; }
+  .hp-install > p:last-of-type { margin-bottom: 0; }
+}
+@media screen and (min-width: 901px) {
+  .hp-parts { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .hp-parts .pp-col + .pp-col { padding-top: 24px; border-top: 1px solid var(--rule); }
+  .hp-parts .pp-col dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; }
+  .hp-parts .pp-col:nth-child(2) dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hp-parts .pp-tools dl > div.wide { grid-column: auto; }
+  .hp-parts .pp-tools dl > div.wide:last-child { grid-column: 1 / -1; max-width: 118ch; }
+}
