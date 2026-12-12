@@ -86,7 +86,10 @@
 
 <script>
   // Show which address was broken (as text, never as HTML).
-  document.getElementById("oc-path").textContent = decodeURIComponent(location.pathname);
+  // A malformed escape (/%E0%A4%A) makes decodeURIComponent throw, so fall back to the raw path.
+  var p = location.pathname;
+  try { p = decodeURIComponent(p); } catch (e) {}
+  document.getElementById("oc-path").textContent = p;
 </script>
 <script src="/vendor/lenis-1.1.20.min.js" defer></script>
 <script src="/main.js" defer></script>
