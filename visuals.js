@@ -145,6 +145,13 @@
       } else if (ch === "," || ch === ".") {
         svgEl("path", { d: `M${x + 1},47 h6 v6 l-4,5 h-2 l2,-5 h-2 Z`, class: "on" }, g);
         x += 10;
+      } else if (ch === "+") {
+        svgEl("path", { d: `M${x + 3},25 h5 v-5 h4 v5 h5 v4 h-5 v5 h-4 v-5 h-5 Z`, class: "on" }, g);
+        x += 20;
+      } else if (ch === "×") {
+        svgEl("path", { d: `M${x + 3},22 L${x + 6},19 L${x + 17},31 L${x + 14},34 Z`, class: "on" }, g);
+        svgEl("path", { d: `M${x + 14},19 L${x + 17},22 L${x + 6},34 L${x + 3},31 Z`, class: "on" }, g);
+        x += 20;
       } else x += 14;
     }
     svg.setAttribute("viewBox", `-2 0 ${x + 6} 58`);
