@@ -342,6 +342,18 @@
     openMonitor(mon.hidden);
   });
   // Copy buttons on prompt boxes (Hippocampus install prompt)
+  // The install prompt is long: show its first lines, and let the reader open the rest. Copy always takes all of it.
+  $$(".hp-code").forEach((box) => {
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "hp-more";
+    const set = (open) => {
+      box.classList.toggle("folded", !open);
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Hide the prompt" : "Show the full prompt";
+    };
+    more.addEventListener("click", () => set(box.classList.contains("folded")));
+    box.appendChild(more); set(false);
+  });
   $$(".hp-copy").forEach((btn) => {
     const label = btn.textContent;
     btn.addEventListener("click", async () => {

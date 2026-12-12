@@ -1906,6 +1906,10 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 .hp-copy:hover, .hp-copy:focus-visible { color: var(--copper-ink); box-shadow: inset 0 0 0 1px var(--copper); outline: none; }
 .hp-copy.done { color: var(--copper-ink); }
 @media print { .hp-copy { display: none; } .hp-code { padding-top: 16px; } }
+.hp-code.folded > code { display: block; max-height: 8em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.hp-more { display: block; margin: 12px 0 0; padding: 5px 11px; border: 0; border-radius: 6px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); font: 600 12.5px/1.4 var(--text); letter-spacing: .01em; cursor: pointer; transition: color .15s, box-shadow .15s; }
+.hp-more:hover, .hp-more:focus-visible { color: var(--copper-ink); box-shadow: inset 0 0 0 1px var(--copper); outline: none; }
+@media print { .hp-more { display: none; } .hp-code.folded > code { max-height: none; -webkit-mask-image: none; mask-image: none; } }
 #hippocampus .p-body code, .hp-install p code, .hp-parts code { font: .92em ui-monospace, "Cascadia Code", Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: var(--board); color: var(--ink-2); }
 @media screen and (max-width: 760px) { .hp-code { font-size: 12.5px; padding: 44px 14px 12px; } }
 @media print { .hp-code { font-size: 8pt; } }
