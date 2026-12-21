@@ -142,7 +142,10 @@
       } else if (ch === "/") {
         svgEl("path", { d: `M${x + 15},4 L${x + 5},50 L${x + 1},50 L${x + 11},4 Z`, class: "on" }, g);
         x += 18;
-      } else if (ch === "," || ch === ".") {
+      } else if (ch === ".") {
+        svgEl("path", { d: `M${x + 1},47 h6 v6 h-6 Z`, class: "on" }, g);
+        x += 10;
+      } else if (ch === ",") {
         svgEl("path", { d: `M${x + 1},47 h6 v6 l-4,5 h-2 l2,-5 h-2 Z`, class: "on" }, g);
         x += 10;
       } else if (ch === "+") {

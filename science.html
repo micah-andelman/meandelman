@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Science Library, Micah Andelman</title>
+<meta name="description" content="A library of interactive science pictures: a black hole, a Faraday cage, an electron beam and more, each computed from the physics while you watch and free to open in a browser.">
+<link rel="canonical" href="https://meandelman.com/science">
+<meta property="og:url" content="https://meandelman.com/science">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Science Library, Micah Andelman">
+<meta property="og:description" content="A library of interactive science pictures: a black hole, a Faraday cage, an electron beam and more, each computed from the physics while you watch and free to open in a browser.">
+<meta property="og:image" content="https://meandelman.com/og-science.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A black hole with a glowing disk of gas, its light bent into an arch over the top. meandelman.com/science">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101614">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Library: science you can see", "url": "https://science.meandelman.com/", "author": {"@type": "Person", "@id": "https://meandelman.com/#micah", "name": "Micah Andelman", "url": "https://meandelman.com/"}}</script>
+</head>
+<body class="subpage">
+<a class="skip" href="#science">Skip to the project</a>
+
+<header class="top">
+  <a class="mark" href="./">Micah Andelman</a><span class="mark-tag">B.S. EE 2029</span>
+  <nav aria-label="Sections">
+    <div class="pmenu">
+      <button class="pmenu-btn" type="button" aria-expanded="false" aria-controls="pmenu-list">Projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+      <ul class="pmenu-list" id="pmenu-list" hidden>
+        <li><a href="buildfest.html"><small aria-hidden="true">U1</small><span>BuildFest</span><em>1st place: 988-training insights tool</em></a></li>
+        <li><a href="otv.html"><small aria-hidden="true">U2</small><span>ENES100 OTV</span><em>Autonomous water-sampling robot</em></a></li>
+        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap that logs dining-hall macros</em></a></li>
+        <li><a href="pluto.html"><small aria-hidden="true">U4</small><span>Pluto</span><em>Personal agent on Telegram</em></a></li>
+        <li><a href="hippocampus.html"><small aria-hidden="true">U5</small><span>Hippocampus</span><em>See and search what Claude Code remembers</em></a></li>
+        <li><a href="science.html" aria-current="page"><small aria-hidden="true">U6</small><span>Science Library</span><em>Interactive pictures of real physics</em></a></li>
+        <li class="pmenu-all"><a href="./#work">All projects <span aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+    <a href="./#experience">Experience</a>
+    <a href="./#skills">Skills</a>
+    <a href="micahandelman-resume.pdf">Résumé</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button class="egg" type="button" aria-expanded="false" aria-controls="eggs" aria-label="Things to find" title=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.3 0 6 5.2 6 9.5a6 6 0 0 1-12 0c0-4.3 2.7-9.5 6-9.5Z" /></svg></button>
+  </div>
+</header>
+
+<main>
+  <nav class="ptabs" aria-label="Projects">
+    <a href="buildfest.html"><small aria-hidden="true">U1</small>BuildFest</a>
+    <a href="otv.html"><small aria-hidden="true">U2</small>ENES100 OTV</a>
+    <a href="brimcam.html"><small aria-hidden="true">U3</small>BrimCam</a>
+    <a href="pluto.html"><small aria-hidden="true">U4</small>Pluto</a>
+    <a href="hippocampus.html"><small aria-hidden="true">U5</small>Hippocampus</a>
+    <a href="science.html" aria-current="page"><small aria-hidden="true">U6</small>Science Library</a>
+    <a class="home" href="./#work" aria-label="All projects"><span aria-hidden="true">&larr;</span> <span>All projects</span></a>
+  </nav>
+
+  <!-- ================= SCIENCE LIBRARY ================= -->
+  <article class="project minor" id="science" aria-labelledby="science-t">
+    <div class="p-head">
+      <h1 id="science-t">Science Library</h1>
+      <dl class="meta">
+        <div><dt>When</dt><dd>Dec 2026 to now</dd></div>
+        <div><dt>Role</dt><dd>Concept, direction and visual standard</dd></div>
+        <div><dt>Status</dt><dd>Live, with pages still being added</dd></div>
+        <div><dt>Built with</dt><dd>Claude Code, JavaScript, WebGL 2, Cloudflare Workers</dd></div>
+        <div><dt>Links</dt><dd><a href="https://science.meandelman.com/" target="_blank" rel="noopener">Open the library</a></dd></div>
+      </dl>
+    </div>
+    <div class="p-body">
+      <p class="lede">A library of science you can see. Each page is one picture of a real thing, such as a black hole, a Faraday cage or an electron beam, computed from the physics while you watch. It runs in a browser, and there is nothing to install or sign up for.</p>
+      <dl class="specs">
+        <div><dt>4.92</dt><dd>cm: the electron beam radius one page computes, where the equipment maker's data sheet says 5</dd></div>
+        <div><dt>0</dt><dd>graphics libraries: every picture is drawn directly in WebGL</dd></div>
+      </dl>
+      <p>This one is a passion project. It started with a page that draws the shapes of atomic orbitals, and I liked it enough to want the same thing for the rest of physics. The first plan was a set of courses with lessons and practice problems. They felt forced, so I dropped them and kept the part I cared about: one striking picture per page, with a short explanation for anyone who wants it.</p>
+      <p>The rule is that a page has to look like the real thing. Pages were compared with photographs, and I sent them back when they looked fake or moved unevenly. The colliding galaxies took five passes against a Hubble photo.</p>
+    </div>
+
+    <section class="bc-photos hp-app" id="sl-hole" aria-labelledby="sl-hole-t">
+      <h2 id="sl-hole-t">A black hole, one ray at a time</h2>
+      <p>For every pixel, the page follows a ray of light backwards from the camera through curved space until it reaches the disk, the stars or the horizon. The disk is flat. The arch over the top is its far side, seen by light that bent over the hole.</p>
+      <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/black-hole/" target="_blank" rel="noopener" aria-label="Open the black hole in the library"><picture><source type="image/webp" srcset="img/science/black-hole-800.webp 800w, img/science/black-hole.webp 1800w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/science/black-hole.jpg" srcset="img/science/black-hole-800.jpg 800w, img/science/black-hole.jpg 1800w" sizes="(max-width: 760px) 100vw, 1100px" width="1800" height="1020" decoding="async" alt="A black hole seen from just above its flat, glowing disk of gas. The far side of the disk appears as an arch over the black shadow, and the right side is brighter."></picture></a><figcaption>The right side is brighter because that gas is moving towards the camera at about half the speed of light.</figcaption></figure>
+    </section>
+
+    <section class="bc-photos hp-views" id="sl-ee" aria-labelledby="sl-ee-t">
+      <h2 id="sl-ee-t">Four from electricity and magnetism</h2>
+      <p>These are the closest to what I study. Click one to open it and change it.</p>
+      <div class="hp-grid">
+        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/charged-particles/" target="_blank" rel="noopener" aria-label="Open electrons in a magnetic field in the library"><picture><source type="image/webp" srcset="img/science/electron-beam-800.webp 800w, img/science/electron-beam.webp 1500w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/science/electron-beam.jpg" srcset="img/science/electron-beam-800.jpg 800w, img/science/electron-beam.jpg 1500w" sizes="(max-width: 760px) 100vw, 640px" width="1500" height="1000" loading="lazy" decoding="async" alt="A glass bulb between two red coils, with a blue glowing ring of electrons inside it."></picture></a><figcaption><b>Electrons in a magnetic field.</b> Two coils bend an electron beam into a circle. Drag to change the coil current and the voltage, and the circle follows.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/faraday-cage/" target="_blank" rel="noopener" aria-label="Open the Faraday cage in the library"><picture><source type="image/webp" srcset="img/science/faraday-cage-800.webp 800w, img/science/faraday-cage.webp 1500w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/science/faraday-cage.jpg" srcset="img/science/faraday-cage-800.jpg 800w, img/science/faraday-cage.jpg 1500w" sizes="(max-width: 760px) 100vw, 640px" width="1500" height="1000" loading="lazy" decoding="async" alt="A Tesla coil throwing sparks to the floor beside a wire cage. A lamp outside the cage glows and one inside is dark."></picture></a><figcaption><b>The Faraday cage.</b> Neither lamp is plugged in. The coil's field lights the one outside and hardly reaches the one in the cage.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/electric-field/" target="_blank" rel="noopener" aria-label="Open the electric field in the library"><picture><source type="image/webp" srcset="img/science/electric-field-800.webp 800w, img/science/electric-field.webp 1500w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/science/electric-field.jpg" srcset="img/science/electric-field-800.jpg 800w, img/science/electric-field.jpg 1500w" sizes="(max-width: 760px) 100vw, 640px" width="1500" height="1000" loading="lazy" decoding="async" alt="A plasma globe with blue and pink threads running from the centre ball to the glass."></picture></a><figcaption><b>The electric field.</b> The threads in a plasma globe follow the computed field. Bring the pointer to the glass and they bend towards it.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/radiation/" target="_blank" rel="noopener" aria-label="Open how a charge makes light in the library"><picture><source type="image/webp" srcset="img/science/radiation-800.webp 800w, img/science/radiation.webp 1500w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/science/radiation.jpg" srcset="img/science/radiation-800.jpg 800w, img/science/radiation.jpg 1500w" sizes="(max-width: 760px) 100vw, 640px" width="1500" height="1000" loading="lazy" decoding="async" alt="Blue field lines around a single charge, with a round shell of kinks travelling outwards."></picture></a><figcaption><b>How a charge makes light.</b> Shake one charge and the kink in its field travels outwards. That kink is light.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="bc-photos" id="sl-check" aria-labelledby="sl-check-t">
+      <h2 id="sl-check-t">Checking one against the real equipment</h2>
+      <p>The electron beam page copies a real teaching tube, with 124-turn coils 14.75 cm in radius. It works out the coils' field, then pushes an electron through it step by step. At 300 V and 1.58 A it gets a circle of radius 4.92 cm. The maker's data sheet says 5 cm.</p>
+      <p>You can check it with a calculator too. The radius should be the square root of 2mV/e, divided by B. At 220 V and 1.17 mT, that gives 4.27 cm, and the page reads 4.3 cm.</p>
+    </section>
+
+    <div class="pluto-parts hp-parts" id="sl-parts" aria-label="What is computed and what is not">
+      <div class="pp-col">
+        <h3>What is computed</h3>
+        <dl>
+          <div><dt>Black hole</dt><dd>The path of light around a hole that is not spinning, from general relativity, along with the brightening and reddening of the disk.</dd></div>
+          <div><dt>Faraday cage</dt><dd>The field at each lamp, from the charge on about two thousand pieces of cage wire.</dd></div>
+          <div><dt>Moving charge</dt><dd>The full field of an accelerating charge, including the delay before its motion is felt further away.</dd></div>
+        </dl>
+      </div>
+      <div class="pp-col">
+        <h3>What is not</h3>
+        <dl>
+          <div><dt>Black hole</dt><dd>The streaks in the disk are noise, the stars are made up, and the colours are shifted to ones an eye can see.</dd></div>
+          <div><dt>Faraday cage</dt><dd>How bright a lamp gets for a given field was chosen, not measured.</dd></div>
+          <div><dt>Plasma globe</dt><dd>The wavering, forking and colours of the threads are modelled on photographs.</dd></div>
+          <div><dt>Every page says so</dt><dd>Press Explain on any page for its own list of what is exact and what is simplified.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="hp-credits">Each page credits the ideas, data and images it uses at the end of its explanation. More about the library is on its <a href="https://science.meandelman.com/about/" target="_blank" rel="noopener">About page</a>.</p>
+  </article>
+
+
+  <nav class="pnext" aria-label="More projects">
+    <a class="prev" href="hippocampus.html"><span>Previous project</span><b>Hippocampus</b></a>
+    <a class="next" href="buildfest.html"><span>Next project</span><b>BuildFest</b></a>
+  </nav>
+  <section class="pcontact" aria-label="Contact">
+    <p>Questions about this project? <a href="mailto:micah@meandelman.com">micah@meandelman.com</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Micah Andelman, College Park and Bedford.</p>
+  <dl class="titleblock">
+    <div class="tb-title"><dt>Title</dt><dd>Micah Andelman, portfolio</dd></div>
+    <div><dt>Drawn by</dt><dd>M. Andelman</dd></div>
+    <div><dt>Rev</dt><dd class="rev">C</dd></div>
+    <div><dt>Date</dt><dd>Nov 2026</dd></div>
+    <div><dt>Sheet</dt><dd>7 of 7</dd></div>
+  </dl>
+</footer>
+
+<script src="vendor/lenis-1.1.20.min.js" defer></script>
+<script src="layout.js" defer></script>
+<script src="main.js" defer></script>
+<script src="extras.js" defer></script>
+<script src="visuals.js" defer></script>
+</body>
+</html>
