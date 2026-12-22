@@ -7,7 +7,7 @@
 .et-steps { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 32px; }
 .et-n { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
 .et-steps h3 { margin: 2px 0 6px; font-family: var(--display); font-size: 21px; line-height: 1.15; font-weight: 600; }
-.et-steps p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.et-steps p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 .et-steps code { font-size: .92em; }
 .et-after { margin-top: clamp(32px, 6vh, 72px); }
 
@@ -25,9 +25,9 @@
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent), 0 18px 40px -24px rgb(0 0 0 / .35);
   opacity: 0; transform: translateY(14px); pointer-events: none;
-  transition: opacity .35s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1);
+  transition: opacity .12s, transform .12s;
 }
-.et-live .et-steps li.on { opacity: 1; transform: none; pointer-events: auto; transition-delay: .1s; }
+.et-live .et-steps li.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .35s .12s cubic-bezier(.2, .7, .2, 1), transform .45s .12s cubic-bezier(.2, .7, .2, 1); }
 .et-live .et-steps h3 { font-size: clamp(30px, 3.2vw, 42px); }
 
 /* Callout pinned to the part in focus: a dot, a leader and a tag. */

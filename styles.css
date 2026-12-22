@@ -1123,8 +1123,8 @@ html.mtrace-on .project, html.mtrace-on .work, html.mtrace-on .experience, html.
 .o3-tag.l { translate: -100% 0; }
 :is(.o3-live, .o3-still) .o3-src { display: block; position: absolute; left: var(--gutter); top: calc(var(--hh, 56px) + 14px); margin: 0; max-width: 34ch; font-size: 13px; color: var(--ink-3); }
 .o3-live .o3-steps { position: absolute; left: var(--gutter); bottom: clamp(28px, 7vh, 72px); width: min(380px, calc(100% - 2 * var(--gutter))); padding: 0; display: block; }
-.o3-live .o3-steps li { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; pointer-events: none; }
-.o3-live .o3-steps li.on { opacity: 1; transform: none; pointer-events: auto; }
+.o3-live .o3-steps li { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 0; transform: translateY(10px); transition: opacity .12s, transform .12s; pointer-events: none; } /* the old caption is gone before the new one comes in */
+.o3-live .o3-steps li.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .32s .12s, transform .32s .12s; }
 .o3-live .o3-steps li { padding: 16px 18px 18px; border-radius: 10px; background: color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent); }
 .o3-live .o3-bar { padding: 7px 12px; border-radius: 8px; background: color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .o3-live .o3-src { padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 70%, transparent); }
@@ -1843,8 +1843,8 @@ html.docking .hero .ly-tag-cu { display: none; }
 html.docking .top .mark-tag { opacity: clamp(0, (var(--dock, 0) - .9) * 10, 1); }
 @media (max-width: 520px) { .mark-tag { display: none; } }
 /* The intro line that becomes the header tag (B.S. EE 2029) */
-html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
-.dock > .dock-long { white-space: normal; color: var(--ink); }
+html.tag-dock.docked-start .hero .who p:last-child { opacity: 0 !important; }
+.dock > .dock-long { white-space: normal; }
 .dock > .dock-short { --land: 0; --txt: 1; --fill: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   padding: 2px 7px; border: 1px solid var(--rule); border-radius: 4px; font: 600 12px/1.4 var(--text); letter-spacing: .04em;
   background: color-mix(in srgb, var(--paper) calc(var(--fill) * 100%), transparent);
@@ -1949,14 +1949,6 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 
 /* Science Library: a still picture on its home card, and its two-column accuracy notes */
 .art-science img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.sl-hero { margin-top: clamp(32px, 5vh, 56px); }
-.sl-row { margin-top: clamp(32px, 5vh, 52px); padding-top: 20px; border-top: 1px solid var(--rule); }
-.project .bc-photos.sl-row h2 { margin-bottom: 14px; font-size: 22px; }
-.sl-row .hp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.sl-row .hp-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
-.sl-hero .hp-shot:hover img { box-shadow: 0 0 0 1px var(--accent), 0 18px 40px rgb(0 0 0 / .18); }
-.sl-hero figcaption { max-width: 86ch; } .sl-hero figcaption b { color: var(--ink-2); font-weight: 600; }
-@media screen and (max-width: 760px) { .sl-row .hp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sl-row .hp-shot:first-child { grid-column: 1 / -1; } }
 
 /* Signature type: labels and controls in Bahnschrift, everything you read in Sitka */
 :is(.top nav, .silk, .ptabs, .meta, .specs dd, .card-meta, .card-specs dd, .card-go, .card-ref, .chip, .index .yr, .titleblock, .pnext span, .pmenu-list, .eggs, button, table th, .o3-n, .o3-bar, .o3-tags) { font-family: var(--text); font-stretch: 96%; }
@@ -1989,7 +1981,9 @@ html.explode .hero.exploding > .hero-bot { opacity: clamp(0, 1 - var(--e) * 6, 1
 .hero .who p + p { margin-top: 8px; color: var(--ink-2); }
 .hero .who p { text-wrap: pretty; }
 .hero .who p:first-child { text-wrap: balance; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.35; }
-html.explode .hero.exploding .who p + p { opacity: clamp(0, 1 - var(--e) * 6, 1); }
+html.explode .hero.exploding .who p { opacity: clamp(0, 1 - var(--e) * 8, 1); }
+/* the wire is gone before the green board shows, so it never cuts across it */
+html.explode .hero.exploding .hero-trace.hero-trace { opacity: clamp(0, 1 - var(--e) * 9, 1); }
 /* less haze and no layer labels while the board opens */
 html.explode .hero.exploding .ly-mask { opacity: calc(min(var(--e), 1) * .45 * var(--fade)); }
 .hero .ly-tag { display: none; }
@@ -2016,7 +2010,7 @@ html.explode .hero.exploding .ly-mask { opacity: calc(min(var(--e), 1) * .45 * v
 .card-lead h3 { font-size: clamp(30px, 3vw, 46px); }
 
 /* ---------- Section headings on project pages: clearly bigger than the text under them ---------- */
-.project :is(.bc-photos, .otv-photos) h2, .project .bc-photos.sl-row h2, .project h2.bf-show-h { margin-bottom: 14px; font-family: var(--display); font-size: clamp(24px, 2vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.project :is(.bc-photos, .otv-photos) h2, .project h2.bf-show-h { margin-bottom: 14px; font-family: var(--display); font-size: clamp(24px, 2vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
 
 /* ---------- 3D tour captions: large enough to read from a laptop ---------- */
 @media screen and (min-width: 761px) {
@@ -2040,3 +2034,77 @@ html.explode .hero.exploding .ly-mask { opacity: calc(min(var(--e), 1) * .45 * v
 }
 /* the grain stays faint while the board opens (it used to jump to full strength and grey everything out) */
 html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade)); }
+
+/* ---------- Skills in three columns, contact in two: no empty right half on wide screens ---------- */
+@media screen and (min-width: 1001px) {
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 48px); align-items: start; }
+  .skills h2 { margin: 0 0 clamp(28px, 5vh, 48px); }
+  .skills-lede { grid-column: span 2; align-self: end; }
+  .bin, .bin:last-child { grid-template-columns: 1fr; gap: 20px; border-bottom: 0; }
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; }
+  .contact > * { grid-column: 1; }
+  .contact > .conn { grid-column: 2; grid-row: 2 / span 2; align-self: end; margin-bottom: clamp(24px, 4vh, 36px); }
+}
+
+/* ---------- Science library: point at a subject and its three pictures drop out ---------- */
+.sl-show { margin-top: clamp(28px, 4vh, 44px); padding-top: 24px; border-top: 1px solid var(--rule); }
+.project .sl-show h2 { margin: 0 0 18px; font-size: clamp(24px, 2vw, 30px); line-height: 1.2; letter-spacing: -.01em; }
+.sl-panel + .sl-panel { margin-top: 32px; }
+.sl-panel h3 { margin: 0 0 12px; font-family: var(--display); font-size: 22px; font-weight: 600; }
+.sl-trio { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 2.68; perspective: 1600px; }
+.sl-pic { position: relative; display: block; overflow: hidden; border-radius: 8px; background: #050606; color: #fff; text-decoration: none; box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
+.sl-pic:first-child { grid-row: span 2; }
+.sl-pic img, .sl-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-pic video { opacity: 0; transition: opacity .35s; }
+.sl-pic.live video { opacity: 1; }
+.sl-pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); transition: box-shadow .2s; pointer-events: none; }
+.sl-pic:hover::after, .sl-pic:focus-visible::after { box-shadow: inset 0 0 0 2px var(--accent); }
+.sl-cap { position: absolute; inset: auto 0 0; padding: 46px 16px 13px; background: linear-gradient(transparent, rgb(0 0 0 / .82)); }
+.sl-cap b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.25; }
+.sl-pic:first-child .sl-cap { padding: 70px 22px 18px; }
+.sl-pic:first-child .sl-cap b { font-size: clamp(22px, 2vw, 30px); }
+.sl-cap span { display: block; margin-top: 3px; max-width: 56ch; font: 400 15px/1.4 var(--text); color: rgb(255 255 255 / .82); }
+/* the small pictures show their title; the sentence slides open when you point at one */
+@media (hover: hover) and (min-width: 701px) {
+  .sl-pic:not(:first-child) .sl-cap { padding-top: 34px; }
+  .sl-pic:not(:first-child) .sl-cap span { display: grid; max-height: 0; margin: 0; overflow: hidden; opacity: 0; transition: max-height .28s, opacity .2s; }
+  .sl-pic:not(:first-child):is(:hover, :focus-visible) .sl-cap span { max-height: 64px; margin-top: 3px; opacity: 1; }
+}
+.sl-more { margin: 14px 0 0; font: 600 15px/1.4 var(--text); }
+.sl-more a { color: var(--accent); text-decoration: none; }
+.sl-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project .sl-note { margin: 10px 0 0; max-width: none; font-size: 15px; color: var(--ink-3); }
+
+.sl-show.on .sl-panel { margin: 0; }
+.sl-show.on .sl-panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sl-show.on .sl-panel:not(.open) { display: none; }
+.sl-show.on .open .sl-pic { transform-origin: 50% 0; animation: sl-drop .62s cubic-bezier(.2, .9, .25, 1) both; }
+.sl-show.on .open .sl-pic:nth-child(2) { animation-delay: .09s; }
+.sl-show.on .open .sl-pic:nth-child(3) { animation-delay: .18s; }
+@keyframes sl-drop { from { opacity: 0; transform: translateY(-70px) rotateX(-58deg); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+.sl-tabs button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--ink-3); font-family: var(--display); font-weight: 600; line-height: 1.2; transition: color .18s; }
+.sl-tabs button:hover, .sl-tabs [aria-selected="true"] { color: var(--ink); }
+.sl-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+@media screen and (min-width: 901px) {
+  .sl-show.on { display: grid; grid-template-columns: clamp(180px, 16vw, 236px) minmax(0, 1fr); column-gap: clamp(20px, 2.4vw, 36px); }
+  .sl-show.on > h2, .sl-show.on > .sl-note { grid-column: 1 / -1; }
+  .sl-show.on > .sl-note { grid-column: 2; }
+  .sl-tabs:not([hidden]) { display: flex; flex-direction: column; border-left: 1px solid var(--rule); align-self: start; }
+  .sl-tabs button { flex: 1; min-height: 56px; margin-left: -1px; padding: 6px 0 6px 18px; border-left: 3px solid transparent; font-size: clamp(18px, 1.5vw, 22px); }
+  .sl-tabs [aria-selected="true"] { border-left-color: var(--accent); }
+}
+@media screen and (max-width: 900px) {
+  .sl-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sl-tabs button { min-height: 44px; padding: 8px 14px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--rule); font: 600 15px/1.2 var(--text); }
+  .sl-tabs [aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+}
+@media screen and (max-width: 700px) {
+  .sl-trio { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; gap: 10px; }
+  .sl-pic { aspect-ratio: 4 / 3; }
+  .sl-pic:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .sl-pic:not(:first-child) .sl-cap { padding: 30px 12px 10px; }
+  .sl-pic:not(:first-child) .sl-cap span { display: none; }
+  .sl-cap b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-show.on .open .sl-pic { animation: none; } }
+@media print { .sl-tabs { display: none !important; } .sl-show.on .sl-panel { display: block !important; } }

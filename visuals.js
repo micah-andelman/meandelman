@@ -438,7 +438,7 @@
       hero.style.setProperty("--e", e.toFixed(4));
       hero.style.transform = e < 0.001 ? "none"
         : WIDE.matches
-          ? `rotateX(${(e * 52).toFixed(2)}deg) rotateZ(${(-e * 24).toFixed(2)}deg) scale(${(1 - e * 0.3).toFixed(4)})`
+          ? `translateY(${(-e * 9).toFixed(2)}vh) rotateX(${(e * 52).toFixed(2)}deg) rotateZ(${(-e * 24).toFixed(2)}deg) scale(${(1 - e * 0.3).toFixed(4)})`
           : `rotateX(${(e * 48).toFixed(2)}deg) rotateZ(${(-e * 10).toFixed(2)}deg) scale(${(1 - e * 0.36).toFixed(4)})`;
       hero.classList.toggle("exploding", e > 0.001);
     };
@@ -1242,10 +1242,10 @@
   const names = words.map((n) => make("dock-name", n.textContent.trim()));
   const titles = [...index.querySelectorAll("a > span:first-child")];
   const projs = titles.map((t) => make("dock-proj", t.textContent, under));
-  // The intro line lifts off as one piece, shrinks, and turns into the B.S. EE 2029 tag beside
+  // The degree line lifts off as one piece, shrinks, and turns into the B.S. EE 2029 tag beside
   // the header name, landing just after the name does.
   const mtag = document.querySelector(".top .mark-tag");
-  const who = hero.querySelector(".who p");
+  const who = hero.querySelector(".who p:last-child"); // the degree line: it says what the tag says
   const tag = mtag && who ? { long: make("dock-long", who.textContent), short: make("dock-short", mtag.textContent) } : null;
   root.classList.add("docking");
 
@@ -1265,10 +1265,11 @@
     const hs = getComputedStyle(h1);
     layer.style.setProperty("--fs", hs.fontSize);
     [...names, ...projs].forEach((el) => { el.style.transform = "none"; });
+    names.forEach((el) => { for (const k of ["fontFamily", "fontWeight", "letterSpacing"]) el.style[k] = hs[k]; });
     const ps = getComputedStyle(titles[0]);
     const ws = who && getComputedStyle(who);
     if (tag) {
-      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight"]) tag.long.style[k] = ws[k];
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "color", "textWrap"]) tag.long.style[k] = ws[k];
       tag.long.style.width = who.getBoundingClientRect().width + "px"; // wraps the same as the real line
       tag.long.style.transform = tag.short.style.transform = "none";
     }
@@ -1323,7 +1324,6 @@
       const padX = 10, padY = 6;
       paths.push({ kind: "tag", el: tag.short, sw, sh,
         box: { x: a.left - padX, y: a.top + dy - padY, w: a.width + 2 * padX, h: a.height + 2 * padY },
-        text: { x: a.left, y: a.top + dy, w: a.width, h: a.height },
         from: { x: a.left, y: a.top + dy + (a.height - sh * s0) / 2, s: s0 },
         to: { x: t.left, y: t.top + (t.height - sh) / 2, s: t.width / sw } });
     }
@@ -1355,12 +1355,15 @@
     for (const q of paths) {
       if (q.kind === "proj") { proj(q, p); continue; }
       if (q.kind === "tag") { tagMove(q, p); continue; }
-      // Line two starts a beat later, so it swings up beside line one.
-      // Line two slides right before it rises, so it never passes over line one.
-      const a = q.i * 0.12, t = ss(a, 0.85 + a * 0.5, p);
-      const tx = q.i ? 1 - Math.pow(1 - t, 2.4) : t, ty = q.i ? t * t * (3 - 2 * t) : 1 - Math.pow(1 - t, 2.2);
-      const x = lerp(q.from.x, q.to.x, tx), y = lerp(q.from.y, q.to.y, ty);
+      // The two lines travel as one block: the gap between them shrinks with the letters. Near the
+      // end line two slides right, then rises beside line one, so it never passes over it.
+      const t = ss(0, 0.9, p), one = paths[0];
       const s = Math.exp(lerp(Math.log(q.from.s), Math.log(q.to.s), t));
+      let x = lerp(one.from.x, one.to.x, t), y = lerp(one.from.y, one.to.y, 1 - Math.pow(1 - t, 1.5));
+      if (q.i) {
+        const off = (k, u) => s * lerp((q.from[k] - one.from[k]) / q.from.s, (q.to[k] - one.to[k]) / q.to.s, u);
+        x += off("x", ss(0.4, 0.8, t)); y += off("y", ss(0.66, 1, t));
+      }
       q.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
       q.el.style.opacity = p <= 0 ? 0 : (1 - ss(0.9, 1, p)).toFixed(3);
     }
@@ -1374,22 +1377,17 @@
     const el = tag.short, s0 = q.from.s;
     if (t2 <= 0) {
       // Collapse: the outline closes in from around the sentence to the pill's own size, at the
-      // big pill's scale (so the border and corners stay in proportion). The sentence fades out
-      // as it closes, the tag's text fades in at the end, and the fill comes up behind it.
-      const k = ss(0.1, 1, t1);
+      // big pill's scale (so the border and corners stay in proportion). The sentence has faded
+      // out before it closes, the tag's text fades in at the end, and the fill comes up behind it.
+      const k = ss(0.4, 1, t1); // waits for the sentence to fade, so no words are cut by the outline
       const x = lerp(q.box.x, q.from.x, k), y = lerp(q.box.y, q.from.y, k);
       const w = lerp(q.box.w / s0, q.sw, k), h = lerp(q.box.h / s0, q.sh, k);
       el.style.width = w.toFixed(2) + "px";
       el.style.height = h.toFixed(2) + "px";
-      // The sentence is clipped to the closing outline, so the words are swallowed, not cut across.
-      const T = q.text, r = 4 * s0;
-      const cl = Math.max(0, x - T.x), ct = Math.max(0, y - T.y);
-      const cr = Math.max(0, T.x + T.w - (x + w * s0)), cb = Math.max(0, T.y + T.h - (y + h * s0));
-      tag.long.style.clipPath = `inset(${ct.toFixed(1)}px ${cr.toFixed(1)}px ${cb.toFixed(1)}px ${cl.toFixed(1)}px round ${r.toFixed(1)}px)`;
       el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s0.toFixed(4)})`;
-      el.style.setProperty("--txt", ss(0.5, 0.95, t1).toFixed(3));
+      el.style.setProperty("--txt", ss(0.3, 0.75, t1).toFixed(3));
       el.style.setProperty("--fill", ss(0.45, 1, t1).toFixed(3));
-      tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0.15, 0.6, t1)).toFixed(3);
+      tag.long.style.opacity = p <= 0 ? 0 : (1 - ss(0, 0.45, t1)).toFixed(3);
       el.style.opacity = p <= 0 ? 0 : ss(0, 0.12, t1).toFixed(3);
     } else {
       // Fly: one solid pill. Sideways first, so it is clear of the name when it comes up beside it.
@@ -1437,4 +1435,52 @@
   });
   h1.addEventListener("animationend", () => requestAnimationFrame(measure)); // sheen moves the gradient
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+})();
+
+// ===================================================================== Science library: subjects
+// Point at a subject (or tap it, or use the arrow keys) and its three pictures drop out. Only the
+// open subject's clips load and play, and they stop when they are off screen.
+(() => {
+  const show = document.querySelector(".sl-show");
+  if (!show) return;
+  const tabs = [...show.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  let at = -1, timer = 0, seen = false;
+  const clips = (i, play) => panels[i]?.querySelectorAll("video").forEach((v) => {
+    if (still) return;
+    if (!play) { v.pause(); return; }
+    if (!v.src) { v.addEventListener("playing", () => v.parentElement.classList.add("live"), { once: true }); v.src = v.dataset.src; }
+    v.play().catch(() => {});
+  });
+  const open = (i) => {
+    clearTimeout(timer);
+    if (i === at) return;
+    clips(at, false);
+    at = i;
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; panels[j].classList.toggle("open", j === i); });
+    if (seen) clips(i, true);
+  };
+  show.querySelector(".sl-tabs").hidden = false;
+  show.classList.add("on");
+  tabs.forEach((t, i) => {
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", t.id);
+    // a short wait, so crossing the list on the way to a picture doesn't change it
+    t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(open, 110, i); } });
+    t.addEventListener("pointerleave", () => clearTimeout(timer));
+    t.addEventListener("click", () => open(i));
+    t.addEventListener("keydown", (e) => {
+      const n = tabs.length, to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const j = (to + n) % n;
+      tabs[j].focus(); open(j);
+    });
+  });
+  open(0);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !seen) show.querySelectorAll("img[loading]").forEach((im) => { im.loading = "eager"; }); // the next subject's stills are ready before it is asked for
+    seen = e.isIntersecting; clips(at, seen);
+  }, { rootMargin: "150px" }).observe(show);
 })();

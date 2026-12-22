@@ -77,59 +77,92 @@
       </dl>
     </div>
     <div class="p-body">
-      <p class="lede">A library of science you can see. Each page is one picture of a real thing, from a black hole to a snowflake, drawn live from the science behind it. It runs in a browser, and there is nothing to install or sign up for.</p>
+      <p class="lede">A library of science you can see. Each page is one picture of a real thing, from a black hole to a virus, drawn live from the science behind it. It runs in a browser, and there is nothing to install or sign up for.</p>
       <dl class="specs">
-        <div><dt>30+</dt><dd>pictures so far, in physics, space, the Earth, chemistry, biology and maths</dd></div>
+        <div><dt>100+</dt><dd>pictures so far, in seven subjects</dd></div>
         <div><dt>0</dt><dd>graphics libraries: every picture is drawn directly in WebGL</dd></div>
       </dl>
       <p>This is a passion project. It started with a page that draws the shapes of atomic orbitals, and I wanted the same thing for the rest of science. The first plan was a set of courses with lessons and practice problems. They felt forced, so I dropped them and kept one striking picture per page, with a short explanation for anyone who wants it.</p>
       <p>The rule is that a page has to look like the real thing. Pages were compared with photographs, and I sent them back when they looked fake or moved unevenly.</p>
     </div>
 
-    <section class="bc-photos sl-hero" aria-labelledby="sl-hole-t">
-      <h2 class="sr" id="sl-hole-t">A black hole</h2>
-      <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/black-hole/" target="_blank" rel="noopener" aria-label="Open the black hole in the library"><picture><source type="image/webp" srcset="img/science/black-hole-1000.webp 1000w, img/science/black-hole.webp 2200w" sizes="100vw"><img src="img/science/black-hole.jpg" srcset="img/science/black-hole-1000.jpg 1000w, img/science/black-hole.jpg 2200w" sizes="100vw" width="2200" height="1238" decoding="async" alt="A black hole seen from just above its flat, glowing disk of gas. The far side of the disk appears as an arch over the black shadow, and the right side is brighter."></picture></a><figcaption><b>A black hole.</b> For every pixel, the page follows a ray of light backwards through curved space. The arch is the far side of a flat disk, seen by light that bent over the top. Click any picture on this page to open the live version.</figcaption></figure>
-    </section>
-
-    <section class="bc-photos sl-row" aria-labelledby="sl-1">
-      <h2 id="sl-1">Space</h2>
-      <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/eclipse/" target="_blank" rel="noopener" aria-label="Open A total eclipse in the library"><picture><source type="image/webp" srcset="img/science/eclipse.webp"><img src="img/science/eclipse.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The black disk of the Moon in front of the Sun, with the pale corona streaming out around it."></picture></a><figcaption><b>A total eclipse.</b> The view from northern Spain on 12 August 2026, with the Sun, Moon and planets where they really were.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/saturn-rings/" target="_blank" rel="noopener" aria-label="Open Saturn's rings in the library"><picture><source type="image/webp" srcset="img/science/saturn-rings.webp"><img src="img/science/saturn-rings.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Saturn and its rings, with the planet's shadow falling across them."></picture></a><figcaption><b>Saturn's rings.</b> Every ringlet sits where the Cassini spacecraft measured it.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/sun-surface/" target="_blank" rel="noopener" aria-label="Open The surface of the Sun in the library"><picture><source type="image/webp" srcset="img/science/sun-surface.webp"><img src="img/science/sun-surface.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The orange, grainy edge of the Sun with a dark sunspot."></picture></a><figcaption><b>The surface of the Sun.</b> Boiling gas and a sunspot wider than the Earth.</figcaption></figure>
+    <section class="sl-show" aria-labelledby="sl-t">
+      <h2 id="sl-t">Three from each subject</h2>
+      <div class="sl-tabs" role="tablist" aria-label="Subjects" hidden>
+        <button type="button" role="tab" id="sl-tab-space" aria-controls="sl-space" aria-selected="true">Space</button>
+        <button type="button" role="tab" id="sl-tab-earth" aria-controls="sl-earth" aria-selected="false" tabindex="-1">Earth</button>
+        <button type="button" role="tab" id="sl-tab-biology" aria-controls="sl-biology" aria-selected="false" tabindex="-1">Biology</button>
+        <button type="button" role="tab" id="sl-tab-chemistry" aria-controls="sl-chemistry" aria-selected="false" tabindex="-1">Chemistry</button>
+        <button type="button" role="tab" id="sl-tab-physics" aria-controls="sl-physics" aria-selected="false" tabindex="-1">Physics</button>
+        <button type="button" role="tab" id="sl-tab-mathematics" aria-controls="sl-mathematics" aria-selected="false" tabindex="-1">Mathematics</button>
+        <button type="button" role="tab" id="sl-tab-computer-science" aria-controls="sl-computer-science" aria-selected="false" tabindex="-1">Computer science</button>
       </div>
-    </section>
-    <section class="bc-photos sl-row" aria-labelledby="sl-2">
-      <h2 id="sl-2">The Earth</h2>
-      <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/hurricane/" target="_blank" rel="noopener" aria-label="Open A hurricane in the library"><picture><source type="image/webp" srcset="img/science/hurricane.webp"><img src="img/science/hurricane.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A hurricane from orbit, its eye open and the curve of the Earth behind it."></picture></a><figcaption><b>A hurricane.</b> A category 4 storm seen from 400 km up, turning 200 times faster than life.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/earth/" target="_blank" rel="noopener" aria-label="Open The Earth, right now in the library"><picture><source type="image/webp" srcset="img/science/earth.webp"><img src="img/science/earth.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Earth from space, half in daylight, with city lights on the dark side."></picture></a><figcaption><b>The Earth, right now.</b> Day and night fall where they are at the minute you open it.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/ocean/" target="_blank" rel="noopener" aria-label="Open The open sea in the library"><picture><source type="image/webp" srcset="img/science/ocean.webp"><img src="img/science/ocean.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A calm sea at sunset with a bright path of sunlight on the water."></picture></a><figcaption><b>The open sea.</b> Waves at sunset, with a path of light leading to the Sun.</figcaption></figure>
+      <div class="sl-stage">
+        <div class="sl-panel" id="sl-space">
+          <h3>Space</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/pulsar/" target="_blank" rel="noopener"><img src="img/science/show/pulsar.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A blue-white star with curved magnetic field lines around it and two bright beams shining from its poles."><video data-src="img/science/show/pulsar.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A pulsar</b><span>A star heavier than the Sun and no wider than a city, sweeping its beams round like a lighthouse.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/black-hole/" target="_blank" rel="noopener"><img src="img/science/show/black-hole.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A black disk under an arch of glowing gas, crossed by a bright flat ring."><video data-src="img/science/show/black-hole.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A black hole</b><span>Every pixel is a ray of light followed through curved space.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/supernova/" target="_blank" rel="noopener"><img src="img/science/show/supernova.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A ragged oval cloud of orange, green and blue filaments among stars."><video data-src="img/science/show/supernova.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The Crab Nebula</b><span>The wreck of a star that people saw explode in 1054.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/space/" target="_blank" rel="noopener">See all of space in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-earth">
+          <h3>Earth</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/aurora/" target="_blank" rel="noopener"><img src="img/science/show/aurora.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Green curtains of light above snowy mountains, reflected in a dark lake."><video data-src="img/science/show/aurora.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The aurora</b><span>Curtains of light over a lake in northern Norway, coloured by the heights where electrons stop.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/lava/" target="_blank" rel="noopener"><img src="img/science/show/lava.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An orange river of lava running between dark, cracked rock."><video data-src="img/science/show/lava.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>Lava</b><span>A river of melted rock at dusk, its skin going dark as it cools.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/hurricane/" target="_blank" rel="noopener"><img src="img/science/show/hurricane.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A white spiral storm with a clear eye, and the curve of the Earth behind it."><video data-src="img/science/show/hurricane.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A hurricane</b><span>A category 4 storm seen from orbit.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/earth/" target="_blank" rel="noopener">See all of Earth in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-biology">
+          <h3>Biology</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/virus/" target="_blank" rel="noopener"><img src="img/science/show/virus.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A teal faceted virus head on a twisted red tail, standing on thin jointed legs on a rough blue surface."><video data-src="img/science/show/virus.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The T4 virus</b><span>A virus with a protein head and six jointed legs, standing on the bacterium it is about to infect.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/neuron/" target="_blank" rel="noopener"><img src="img/science/show/neuron.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A glowing green nerve cell with many fine branches and one long blue fibre."><video data-src="img/science/show/neuron.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A neuron</b><span>A single nerve cell, firing, as it glows under a microscope.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/turing-patterns/" target="_blank" rel="noopener"><img src="img/science/show/turing-patterns.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A pufferfish covered in a maze of dark and pale stripes."><video data-src="img/science/show/turing-patterns.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>How a fish gets its stripes</b><span>Two chemicals spreading through the skin draw the maze.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/biology/" target="_blank" rel="noopener">See all of biology in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-chemistry">
+          <h3>Chemistry</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/snowflake/" target="_blank" rel="noopener"><img src="img/science/show/snowflake.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A pale blue six-armed snowflake on a dark background."><video data-src="img/science/show/snowflake.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A snowflake</b><span>A single ice crystal growing. The moisture in the air decides its shape.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/bismuth/" target="_blank" rel="noopener"><img src="img/science/show/bismuth.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A cluster of blue, purple and gold square crystals on a stone."><video data-src="img/science/show/bismuth.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>Bismuth</b><span>A metal that freezes into square stairs, then turns blue and gold in the air.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/bz-reaction/" target="_blank" rel="noopener"><img src="img/science/show/bz-reaction.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A round glass dish of red liquid covered in pale rings and spirals."><video data-src="img/science/show/bz-reaction.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>Chemical waves</b><span>A dish of red liquid that draws rings and spirals by itself.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/chemistry/" target="_blank" rel="noopener">See all of chemistry in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-physics">
+          <h3>Physics</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/electric-field/" target="_blank" rel="noopener"><img src="img/science/show/electric-field.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A glass globe filled with blue threads that end in pink points."><video data-src="img/science/show/electric-field.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A plasma globe</b><span>The glowing threads follow the electric field. On the live page they reach for your finger.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/soap-bubble/" target="_blank" rel="noopener"><img src="img/science/show/soap-bubble.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A soap bubble with swirling bands of gold, blue, pink and green."><video data-src="img/science/show/soap-bubble.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A soap bubble</b><span>Every colour is worked out from the thickness of the film.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/prism/" target="_blank" rel="noopener"><img src="img/science/show/prism.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A glass prism turning a white beam into a rainbow."><video data-src="img/science/show/prism.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A prism</b><span>A narrow beam of white light fans out into colour.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/physics/" target="_blank" rel="noopener">See all of physics in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-mathematics">
+          <h3>Mathematics</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/lorenz/" target="_blank" rel="noopener"><img src="img/science/show/lorenz.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Loops of gold and white light in the shape of a butterfly, over a dark reflecting floor."><video data-src="img/science/show/lorenz.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The Lorenz attractor</b><span>A hundred and fifty lights draw a butterfly that never repeats.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/hyperbolic-plane/" target="_blank" rel="noopener"><img src="img/science/show/hyperbolic-plane.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A round stained-glass window whose flowers shrink towards the rim."><video data-src="img/science/show/hyperbolic-plane.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The hyperbolic plane</b><span>A window where every flower is the same size and the rim is infinitely far away.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/mandelbrot/" target="_blank" rel="noopener"><img src="img/science/show/mandelbrot.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The black Mandelbrot set edged in gold, with blue and orange around it."><video data-src="img/science/show/mandelbrot.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The Mandelbrot set</b><span>Falling towards an edge that never runs out of detail.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/mathematics/" target="_blank" rel="noopener">See all of mathematics in the library</a></p>
+        </div>
+        <div class="sl-panel" id="sl-computer-science">
+          <h3>Computer science</h3>
+          <div class="sl-trio">
+            <a class="sl-pic" href="https://science.meandelman.com/topics/cpu-adder/" target="_blank" rel="noopener"><img src="img/science/show/cpu-adder.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A purple chip surface with silver and gold wiring, some of it glowing."><video data-src="img/science/show/cpu-adder.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>Four bits of silicon</b><span>A bare chip adding two numbers. The wires that glow are carrying a one.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/path-tracing/" target="_blank" rel="noopener"><img src="img/science/show/path-tracing.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A glass ball, a teal bottle, fruit and a gold ball on a wooden table."><video data-src="img/science/show/path-tracing.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>A picture made of light</b><span>A computer follows light around a room until grain turns into a photograph.</span></span></a>
+            <a class="sl-pic" href="https://science.meandelman.com/topics/enigma/" target="_blank" rel="noopener"><img src="img/science/show/enigma.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An open wooden Enigma machine with round keys and lit letters."><video data-src="img/science/show/enigma.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="sl-cap"><b>The Enigma machine</b><span>Three turning wheels scramble every key you press.</span></span></a>
+          </div>
+          <p class="sl-more"><a href="https://science.meandelman.com/subjects/computer-science/" target="_blank" rel="noopener">See all of computer science in the library</a></p>
+        </div>
       </div>
-    </section>
-    <section class="bc-photos sl-row" aria-labelledby="sl-3">
-      <h2 id="sl-3">Light</h2>
-      <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/soap-bubble/" target="_blank" rel="noopener" aria-label="Open A soap bubble in the library"><picture><source type="image/webp" srcset="img/science/soap-bubble.webp"><img src="img/science/soap-bubble.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A soap bubble with swirling bands of green, pink and gold."></picture></a><figcaption><b>A soap bubble.</b> Every colour is worked out from the thickness of the film.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/rainbow/" target="_blank" rel="noopener" aria-label="Open A double rainbow in the library"><picture><source type="image/webp" srcset="img/science/rainbow.webp"><img src="img/science/rainbow.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A double rainbow over a green meadow under dark clouds."></picture></a><figcaption><b>A double rainbow.</b> Both bows come from how light waves scatter off raindrops.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/cherenkov/" target="_blank" rel="noopener" aria-label="Open Cherenkov light in the library"><picture><source type="image/webp" srcset="img/science/cherenkov.webp"><img src="img/science/cherenkov.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A reactor core glowing blue at the bottom of a pool."></picture></a><figcaption><b>Cherenkov light.</b> The blue glow of a reactor pool, from electrons that outrun light in water.</figcaption></figure>
-      </div>
-    </section>
-    <section class="bc-photos sl-row" aria-labelledby="sl-4">
-      <h2 id="sl-4">Electricity</h2>
-      <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/faraday-cage/" target="_blank" rel="noopener" aria-label="Open The Faraday cage in the library"><picture><source type="image/webp" srcset="img/science/faraday-cage.webp"><img src="img/science/faraday-cage.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A Tesla coil throwing sparks beside a wire cage, with a glowing lamp between them."></picture></a><figcaption><b>The Faraday cage.</b> A Tesla coil lights the lamp outside. The one in the cage stays dark.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/electric-field/" target="_blank" rel="noopener" aria-label="Open A plasma globe in the library"><picture><source type="image/webp" srcset="img/science/electric-field.webp"><img src="img/science/electric-field.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A plasma globe with blue and pink threads."></picture></a><figcaption><b>A plasma globe.</b> The threads follow the electric field, and bend towards your pointer.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/charged-particles/" target="_blank" rel="noopener" aria-label="Open An electron beam in the library"><picture><source type="image/webp" srcset="img/science/charged-particles.webp"><img src="img/science/charged-particles.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A glowing blue ring of electrons in a glass bulb between two red coils."></picture></a><figcaption><b>An electron beam.</b> Two coils bend a beam of electrons into a circle you can resize.</figcaption></figure>
-      </div>
-    </section>
-    <section class="bc-photos sl-row" aria-labelledby="sl-5">
-      <h2 id="sl-5">Patterns</h2>
-      <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/mandelbrot/" target="_blank" rel="noopener" aria-label="Open The Mandelbrot set in the library"><picture><source type="image/webp" srcset="img/science/mandelbrot.webp"><img src="img/science/mandelbrot.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Gold spirals along the edge of the Mandelbrot set."></picture></a><figcaption><b>The Mandelbrot set.</b> Its edge never ends, so you can keep falling in.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/snowflake/" target="_blank" rel="noopener" aria-label="Open A snowflake in the library"><picture><source type="image/webp" srcset="img/science/snowflake.webp"><img src="img/science/snowflake.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A blue-white six-sided snowflake."></picture></a><figcaption><b>A snowflake.</b> Grow one crystal and see how the moisture in the air shapes it.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="https://science.meandelman.com/topics/murmuration/" target="_blank" rel="noopener" aria-label="Open A murmuration in the library"><picture><source type="image/webp" srcset="img/science/murmuration.webp"><img src="img/science/murmuration.jpg" width="785" height="442" loading="lazy" decoding="async" alt="A flock of starlings folding across a dusk sky."></picture></a><figcaption><b>A murmuration.</b> Forty-nine thousand starlings, each steering by its nearest seven.</figcaption></figure>
-      </div>
+      <p class="sl-note">These are recordings of the live pages. Click one to open the real thing, which you can turn, change and take apart.</p>
     </section>
 
     <div class="pluto-parts hp-parts" id="sl-parts" aria-label="How real the pictures are">
@@ -146,7 +179,6 @@
         <dl>
           <div><dt>Black hole</dt><dd>The streaks in the disk and the stars behind it.</dd></div>
           <div><dt>Hurricane</dt><dd>The outline of the eye and bands, shaped to match photographs. It is not a weather simulation.</dd></div>
-          <div><dt>Eclipse</dt><dd>The pattern of the corona. The streamers are not the ones seen that evening.</dd></div>
           <div><dt>Every page says so</dt><dd>Press Explain on a page for what is exact, what is simplified, and its credits.</dd></div>
         </dl>
       </div>
