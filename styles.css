@@ -36,9 +36,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
-/* Phones: no pinch-zoom or sideways drift; the page only scrolls down. clip (not hidden) keeps position: sticky working. Diagram boxes still scroll sideways on their own. */
+/* Phones: pinch to zoom works, a double tap does not zoom, and the page never drifts sideways. clip (not hidden) keeps position: sticky working. Diagram boxes still scroll sideways on their own. */
 html, body { overflow-x: clip; }
-html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { touch-action: pan-x pan-y pinch-zoom; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -1651,7 +1651,8 @@ html.thermal .pb-heat { opacity: .9; }
 @media (prefers-reduced-motion: reduce) { .rosette { transition: none; } }
 
 /* The BuildFest screenshot ring takes sideways swipes; vertical ones still scroll the page. */
-.bf-show .bf-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bf-show .bf-stage { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+html.zoomed .bf-show .bf-stage { touch-action: pan-x pan-y pinch-zoom; } /* zoomed in, a finger moves the view, not the ring */
 .bf-show .bf-stage img { -webkit-user-drag: none; pointer-events: none; }
 .bf-show .bf-stage { cursor: grab; }
 .bf-ring.live { transition: none; }
@@ -2117,3 +2118,6 @@ html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade
 .hero h1::after { display: none; }
 .top .mark { font-family: var(--text); font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
 @media screen and (min-width: 761px) { .hero h1 { font-size: clamp(56px, 12.2vw, 210px); line-height: .92; } }
+
+/* iPhones zoom in by themselves on a text box smaller than 16px */
+@media (pointer: coarse) { .serial input { font-size: 16px; } }

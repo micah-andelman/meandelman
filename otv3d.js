@@ -1280,8 +1280,11 @@ async function course(sec, routes) {
   const site = typeof lenis !== "undefined" ? lenis : null; // main.js's smooth scroller
   const SCROLL_KEYS = { ArrowDown: 1, PageDown: 1, " ": 1, End: 1, ArrowUp: -1, PageUp: -1, Home: -1 };
   let touchY = null;
+  const zoomed = () => (window.visualViewport?.scale || 1) > 1.02;
+  let free = false; // zoomed in, the finger moves the view, so the run plays without holding the page
   const lock = () => {
-    locked = true; lockedAt = performance.now(); gestures = 0; fast = false;
+    if (zoomed()) { free = true; return; }
+    free = false; locked = true; lockedAt = performance.now(); gestures = 0; fast = false;
     lockY = secTop();
     site?.stop(); site?.scrollTo(lockY, { immediate: true, force: true });
     scrollTo({ top: lockY, behavior: "instant" });
@@ -1292,6 +1295,7 @@ async function course(sec, routes) {
     locked = false; site?.start();
     sec.classList.remove("o3r-locked", "o3r-fast");
   };
+  window.visualViewport?.addEventListener("resize", () => { if (zoomed() && locked) { unlock(); released = free = true; } });
   const skip = () => {
     p = 1; done = true; unlock(); released = true;
     const to = secTop() + sec.offsetHeight + 1;
@@ -1308,10 +1312,10 @@ async function course(sec, routes) {
     if (gestures === 1) { fast = true; sec.classList.add("o3r-fast"); }
     else skip();
   };
-  addEventListener("wheel", (e) => { if (!locked) return; e.preventDefault(); e.stopImmediatePropagation(); gesture(Math.sign(e.deltaY)); }, { passive: false, capture: true });
+  addEventListener("wheel", (e) => { if (!locked || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); gesture(Math.sign(e.deltaY)); }, { passive: false, capture: true });
   addEventListener("touchstart", (e) => { touchY = e.touches[0]?.clientY ?? null; }, { passive: true });
   addEventListener("touchmove", (e) => {
-    if (!locked) return;
+    if (!locked || e.touches.length > 1) return; // two fingers: a pinch
     e.preventDefault();
     const y = e.touches[0]?.clientY;
     if (touchY != null && y != null && Math.abs(y - touchY) > 24) { gesture(touchY > y ? 1 : -1); touchY = y; }
@@ -1370,10 +1374,10 @@ async function course(sec, routes) {
       // lock when the section's top crosses the top of the screen, from either direction
       const top = sec.getBoundingClientRect().top;
       if (!locked && !done && !released && prevTop !== null && Math.sign(prevTop) !== Math.sign(top || 1) && Math.abs(top) < innerHeight * 0.9) lock();
-      if (Math.abs(top) > innerHeight * 1.2) released = false; // away from the section: arm the lock again
+      if (Math.abs(top) > innerHeight * 1.2) released = free = false; // away from the section: arm the lock again
       prevTop = top;
       if (locked && Math.abs(scrollY - lockY) > 2) scrollTo({ top: lockY, behavior: "instant" }); // scrollbar drags
-      if (locked && p < 1) p = Math.min(1, p + (dt / T) * (fast ? 3 : 1));
+      if ((locked || free) && p < 1) p = Math.min(1, p + (dt / T) * (fast ? 3 : 1));
       if (p >= 1 && !done) { done = true; unlock(); }
     }
     const t = p * T;

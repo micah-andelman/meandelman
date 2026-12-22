@@ -285,7 +285,8 @@
     // (touch-action: pan-y). Sideways drags turn the ring under the pointer; a quick flick carries on.
     let sx = null, sy = 0, p0 = 0, mode = "", lastX = 0, lastT = 0, vel = 0, dragged = false;
     stage.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !e.isPrimary) return;
+      if (e.pointerType === "touch" && document.documentElement.classList.contains("zoomed")) return; // panning a zoomed page
       sx = e.clientX; sy = e.clientY; p0 = pos; mode = ""; dragged = false; vel = 0; lastX = sx; lastT = e.timeStamp;
     });
     stage.addEventListener("pointermove", (e) => {

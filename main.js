@@ -1,7 +1,29 @@
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// iOS Safari ignores user-scalable=no in the viewport tag; cancelling its gesture events stops pinch-zoom.
-["gesturestart", "gesturechange", "gestureend"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+// Pinch zoom is a magnifying glass over the page, not a new screen size. Some browsers (iOS Safari) report a
+// smaller innerWidth and innerHeight while zoomed in, which would jolt every scroll-driven scene, so
+// these two keep the unzoomed size. html.zoomed lets the parts that take over touch step aside.
+(() => {
+  const vv = window.visualViewport, root = document.documentElement;
+  if (!vv) return;
+  const zoomed = () => vv.scale > 1.02;
+  const get = (k) => Object.getOwnPropertyDescriptor(window, k)?.get;
+  const gw = get("innerWidth"), gh = get("innerHeight");
+  if (gw && gh) {
+    let w = root.clientWidth, h = gh.call(window), cw = w;
+    const read = () => {
+      if (!zoomed()) { w = gw.call(window); h = gh.call(window); cw = root.clientWidth; }
+      else if (root.clientWidth !== cw) { w = cw = root.clientWidth; h = root.clientHeight; } // turned while zoomed in
+    };
+    try {
+      Object.defineProperty(window, "innerWidth", { configurable: true, get: () => (read(), w) });
+      Object.defineProperty(window, "innerHeight", { configurable: true, get: () => (read(), h) });
+    } catch (_) {}
+  }
+  const mark = () => root.classList.toggle("zoomed", zoomed());
+  vv.addEventListener("resize", mark);
+  mark();
+})();
 
 // Diagram blocks: screen readers announce the visible text (name, detail, designator), so the
 // accessible name always matches what's on screen. The short name stays in data-name.
