@@ -396,6 +396,21 @@
     hero.before(scene);
     scene.appendChild(hero);
     document.documentElement.classList.add("explode");
+    // The robot rides in its own pinned layer, so it drives off flat instead of tilting with the board.
+    const bot = $(".hero-bot", hero), car = bot && $(".hero-car", bot);
+    if (car) {
+      const lane = document.createElement("div");
+      lane.className = "hero-lane";
+      lane.appendChild(car);
+      hero.before(lane);
+      const park = () => { // the box the robot has on the page, out to the right edge of the screen
+        const wide = WIDE.matches;
+        car.style.cssText = `left:${wide ? bot.offsetLeft : 0}px;top:${bot.offsetTop}px;width:${hero.offsetWidth - (wide ? bot.offsetLeft : 0)}px;height:${bot.offsetHeight}px`;
+      };
+      park();
+      new ResizeObserver(park).observe(hero); new ResizeObserver(park).observe(bot);
+      document.fonts?.ready.then(park);
+    }
     const plate = (cls, label) => {
       const d = document.createElement("div");
       d.className = `ly ${cls}`;

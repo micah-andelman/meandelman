@@ -1971,13 +1971,18 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 .ly-core { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pb-board) 70%, #fff 30%), 0 40px 80px rgb(0 0 0 / .45); }
 
 /* ---------- First screen: the robot itself, turning beside the name ---------- */
-html .hero > .hero-bot.hero-bot { position: absolute; z-index: 0; right: calc(var(--gutter) * .4); top: 0; width: 47%; height: calc(100% - 300px); min-height: 300px; }
+html .hero > .hero-bot.hero-bot { position: absolute; z-index: 0; right: 0; top: 0; width: 47%; height: calc(100% - 300px); min-height: 300px; }
+.hero-lane { position: sticky; top: 56px; height: 0; z-index: 2; pointer-events: none; }
+.hero-car { position: absolute; inset: 0; }
+html.docked-start .hero-car:not(.on) img { opacity: 0; }
+@media screen and (max-width: 760px) { .hero-lane { top: var(--hh, 52px); } }
+@media print { .hero-lane { display: none; } }
 .card3d-hero, .card3d-hero .o3-stage { position: absolute; inset: 0; pointer-events: none; }
-.hero-bot canvas, .hero-bot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hero-bot canvas { opacity: 0; transition: opacity .8s ease; }
-.hero-bot.on canvas { opacity: 1; }
-.hero-bot img { transition: opacity .8s ease; }
-.hero-bot.on img { opacity: 0; }
+.hero-car canvas, .hero-car img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hero-car canvas { opacity: 0; transition: opacity .8s ease; }
+.hero-car.on canvas { opacity: 1; }
+.hero-car img { transition: opacity .8s ease; }
+.hero-car.on img { opacity: 0; }
 .hero-bot a { position: absolute; z-index: 2; right: calc(var(--gutter) * .6); bottom: 26px; font: 600 13px var(--text); color: var(--ink-3); text-decoration: none; padding: 8px 0; }
 .hero-bot a:hover, .hero-bot a:focus-visible { color: var(--accent); }
 html.explode .hero.exploding > .hero-bot { opacity: clamp(0, 1 - var(--e) * 6, 1); }
@@ -2033,3 +2038,5 @@ html.explode .hero.exploding .ly-mask { opacity: calc(min(var(--e), 1) * .45 * v
   .conn a, .hp-copy, .hp-more, .o3-skip { min-height: 44px; }
   .o3-skip { display: inline-flex; align-items: center; }
 }
+/* the grain stays faint while the board opens (it used to jump to full strength and grey everything out) */
+html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade)); }

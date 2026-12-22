@@ -771,6 +771,25 @@ async function tour(sec, opts = {}) {
     return travel > 0 ? clamp(-r.top / travel) : 0;
   };
 
+  // First screen only: as soon as the page scrolls, the pool goes, the robot turns side-on and drives off
+  // the right edge. Back at the top it reverses in again. It runs on time, so a slow and a fast scroll look the same.
+  let leave = null;
+  if (opts.spin) {
+    const bowl = new K.THREE.Group(); bowl.position.set(POOL.x, -0.121, POOL.z); scene.add(bowl); bowl.updateMatrixWorld(true);
+    const tub = R.root.getObjectByName("m6"); if (tub) bowl.attach(tub);
+    bowl.attach(water);
+    let d = -1;
+    leave = (dt) => {
+      const goal = scrollY > 6 ? 1 : 0;
+      d = d < 0 ? goal : goal > d ? Math.min(1, d + dt / 2) : Math.max(0, d - dt / 1.3);
+      const k = 1 - sm(0, 0.16, d);
+      bowl.visible = k > 0.01; bowl.scale.setScalar(Math.max(0.01, k)); ripples.forEach((m) => { m.visible = bowl.visible; });
+      const go = Math.pow(clamp((d - 0.36) / 0.64), 1.7) * 1.1; // metres driven
+      R.root.position.z = go; R.sync();
+      return { turn: sm(0, 0.26, d), go };
+    };
+  }
+
   let cur = -1, spin0 = 0;
   const frame = (time) => {
     if (!W) return;
@@ -785,7 +804,9 @@ async function tour(sec, opts = {}) {
     const k = 1.45 * (cam.aspect < 1.25 ? Math.min(2.1, 1.25 / cam.aspect) : 1) * (opts.zoom || 1); // narrow screens: back off
     const drift = REDUCED ? 0 : 1;
     tmpT.lerpVectors(A.tgt, B.tgt, t);
-    const az = A.az + angDiff(A.az, B.az) * t + (opts.spin ? (time - (spin0 ||= time)) / 7000 : drift * 0.09 * Math.sin(time / 4200)); // the first-screen robot turns all the way round
+    let az = A.az + angDiff(A.az, B.az) * t + (opts.spin ? (time - (spin0 ||= time)) / 7000 : drift * 0.09 * Math.sin(time / 4200)); // the first-screen robot turns all the way round
+    const out = leave && leave(dt);
+    if (out) az += angDiff(az, -Math.PI / 2 - 0.05) * out.turn;
     const el = A.el + (B.el - A.el) * t + drift * 0.025 * Math.sin(time / 5300);
     const st = ocam.to(az, el, (A.r + (B.r - A.r) * t) * k, tmpT, dt, 0.35);
     ocam.place(cam, cam.position);
@@ -797,7 +818,7 @@ async function tour(sec, opts = {}) {
       bar.forEach((b, j) => b.classList.toggle("on", j === on));
       Object.entries(nets).forEach(([n, m]) => { m.userData.on = ({ 1: "drive", 2: "vision", 3: "arm", 4: "sonar", 5: "pump" })[on] === n; });
     }
-    wheels.forEach((w) => { w.rotation.x = s * 5.5; });
+    wheels.forEach((w) => { w.rotation.x = s * 5.5 + (out ? out.go / 0.034 : 0); });
     R.setArm(REDUCED ? 0 : -0.95 * (1 - sm(2.35, 2.9, s)));
     R.setFlow(sm(4.6, 5.0, s)); // raised until the Arm stop, then swings down over the pool
     R.setMarker(1 - 0.92 * Math.max(clamp(1 - Math.abs(s - 2) * 1.4), 0.85 * clamp(1 - Math.abs(s - 5) * 1.4))); // see-through for the look down at the deck, and for the pump under it
@@ -2570,7 +2591,7 @@ if (cardEls.length && GL && !REDUCED) {
     })() }),
     brimcam: (sec) => capScene(sec, { card: true, shared: true, zoom: 1.12, loop: cardLoop, clock: clockOf(15, 1.8) }), // ends on the shot, then cuts back to the cap
     buildfest: (sec) => buildfestScene(sec, { shared: true, loop: cardLoop }),
-    hero: (sec) => tour(sec, { card: true, shared: true, zoom: 0.98, spin: true, loop: cardLoop, clock: () => 0 }),
+    hero: (sec) => tour(sec, { card: true, shared: true, zoom: 1, spin: true, loop: cardLoop, clock: () => 0 }),
     pluto: (sec) => plutoScene(sec, { card: true, shared: true, zoom: 1.4, loop: cardLoop, clock: clockOf(14, 2.2, 0, 0) }),
   };
   // Building a card (parsing the model, the environment map, compiling shaders) takes a frame or more,
@@ -2588,7 +2609,7 @@ if (cardEls.length && GL && !REDUCED) {
       try {
         await kit();
         const make = SCENES[sec.dataset.scene];
-        if (make) { await make(sec); await sec.querySelector("canvas")?.__ready; sec.closest(".card")?.classList.add("card-3d-on"); sec.closest(".hero-bot")?.classList.add("on"); }
+        if (make) { await make(sec); await sec.querySelector("canvas")?.__ready; sec.closest(".card")?.classList.add("card-3d-on"); sec.closest(".hero-car")?.classList.add("on"); }
       } catch (e) { console.warn("cards3d", e); sec.closest(".card")?.classList.add("card-3d-off"); }
       busy = false; buildNext();
     });
@@ -2610,8 +2631,8 @@ if (cardEls.length && GL && !REDUCED) {
   START_ON.forEach((t) => addEventListener(t, start, { passive: true }));
   // On a laptop or desktop (mouse or trackpad), build in the quiet moment after load instead: waiting for
   // the first scroll put each build (100-250 ms) right in the middle of that scroll, which read as lag.
-  if (matchMedia("(pointer: fine)").matches && !navigator.connection?.saveData) {
-    const soon = () => setTimeout(start, 1200);
+  if (!navigator.connection?.saveData) { // phones wait longer: the robot should be ready to drive off at the first scroll
+    const soon = () => setTimeout(start, matchMedia("(pointer: fine)").matches ? 1200 : 2500);
     if (document.readyState === "complete") soon(); else addEventListener("load", soon, { once: true });
   }
 }
