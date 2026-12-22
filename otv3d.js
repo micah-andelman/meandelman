@@ -756,7 +756,7 @@ async function tour(sec, opts = {}) {
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
     // Wide screens: nudge the robot right and up, clear of the chapter card in the bottom-left.
-    if (W >= 760) cam.setViewOffset(W, H, -W * 0.09, -20, W, H); else cam.clearViewOffset();
+    if (W >= 760 && !opts.spin) cam.setViewOffset(W, H, -W * 0.09, -20, W, H); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     lsvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   };
@@ -771,7 +771,7 @@ async function tour(sec, opts = {}) {
     return travel > 0 ? clamp(-r.top / travel) : 0;
   };
 
-  let cur = -1;
+  let cur = -1, spin0 = 0;
   const frame = (time) => {
     if (!W) return;
     const s = progress() * (N - 1);
@@ -785,7 +785,7 @@ async function tour(sec, opts = {}) {
     const k = 1.45 * (cam.aspect < 1.25 ? Math.min(2.1, 1.25 / cam.aspect) : 1) * (opts.zoom || 1); // narrow screens: back off
     const drift = REDUCED ? 0 : 1;
     tmpT.lerpVectors(A.tgt, B.tgt, t);
-    const az = A.az + angDiff(A.az, B.az) * t + drift * 0.09 * Math.sin(time / 4200);
+    const az = A.az + angDiff(A.az, B.az) * t + (opts.spin ? (time - (spin0 ||= time)) / 7000 : drift * 0.09 * Math.sin(time / 4200)); // the first-screen robot turns all the way round
     const el = A.el + (B.el - A.el) * t + drift * 0.025 * Math.sin(time / 5300);
     const st = ocam.to(az, el, (A.r + (B.r - A.r) * t) * k, tmpT, dt, 0.35);
     ocam.place(cam, cam.position);
@@ -1613,13 +1613,12 @@ async function capScene(sec, opts = {}) {
     const front = 1 - 0.06 * Math.max(0, Math.cos(th)) * Math.sin(ph); // structured front panels stand a little flatter
     return out.set(RX * Math.sin(th) * c * s, RY * sy * s, RZ * Math.cos(th) * c * front * s);
   };
+  const archAt = (th) => 0.36 * Math.sqrt(Math.max(0, 1 - (angDiff(th, Math.PI) / 0.42) ** 2)); // the opening's edge: a smooth arch
   const ARCH = (th, ph) => Math.abs(angDiff(th, Math.PI)) < 0.42 * (1 - ph / 0.36) && ph < 0.36; // the back opening
   const crownGeo = (s) => {
     const NT = 96, NP = 36, pos = [], idx = [];
-    for (let j = 0; j <= NP; j++) for (let i = 0; i <= NT; i++) { crownPt((i / NT) * Math.PI * 2, (j / NP) * Math.PI / 2, s, tmpV); pos.push(tmpV.x, tmpV.y, tmpV.z); }
+    for (let j = 0; j <= NP; j++) for (let i = 0; i <= NT; i++) { const th = (i / NT) * Math.PI * 2, p0 = archAt(th); crownPt(th, p0 + (j / NP) * (Math.PI / 2 - p0), s, tmpV); pos.push(tmpV.x, tmpV.y, tmpV.z); }
     for (let j = 0; j < NP; j++) for (let i = 0; i < NT; i++) {
-      const th = ((i + 0.5) / NT) * Math.PI * 2, ph = ((j + 0.5) / NP) * Math.PI / 2;
-      if (ARCH(th, ph)) continue;
       const a = j * (NT + 1) + i, b = a + 1, c = a + NT + 1, d = c + 1;
       idx.push(a, c, b, b, c, d);
     }
@@ -2533,7 +2532,7 @@ async function buildfestScene(sec, opts = {}) {
 // scroll: the OTV tour, the cap coming apart and taking its shot, and one message to Pluto. Nothing
 // here is tied to scrolling. All four are built once the visitor starts using the page (see start below),
 // so they're already playing by the time you scroll down to them; each card renders only while it's on screen. Without WebGL, or with reduced motion, the cards keep their 2D drawings.
-const cardEls = [...document.querySelectorAll(".card3d")];
+const cardEls = [...document.querySelectorAll(".card3d-hero, .card3d")];
 if (cardEls.length && GL && !REDUCED) {
   // Two cards sit side by side, each its own WebGL context. Drawing both at full rate while the page
   // moves competed with the scroll for the GPU and made it stutter, so while scrolling each card draws
@@ -2571,6 +2570,7 @@ if (cardEls.length && GL && !REDUCED) {
     })() }),
     brimcam: (sec) => capScene(sec, { card: true, shared: true, zoom: 1.12, loop: cardLoop, clock: clockOf(15, 1.8) }), // ends on the shot, then cuts back to the cap
     buildfest: (sec) => buildfestScene(sec, { shared: true, loop: cardLoop }),
+    hero: (sec) => tour(sec, { card: true, shared: true, zoom: 0.98, spin: true, loop: cardLoop, clock: () => 0 }),
     pluto: (sec) => plutoScene(sec, { card: true, shared: true, zoom: 1.4, loop: cardLoop, clock: clockOf(14, 2.2, 0, 0) }),
   };
   // Building a card (parsing the model, the environment map, compiling shaders) takes a frame or more,
@@ -2588,7 +2588,7 @@ if (cardEls.length && GL && !REDUCED) {
       try {
         await kit();
         const make = SCENES[sec.dataset.scene];
-        if (make) { await make(sec); await sec.querySelector("canvas")?.__ready; sec.closest(".card")?.classList.add("card-3d-on"); }
+        if (make) { await make(sec); await sec.querySelector("canvas")?.__ready; sec.closest(".card")?.classList.add("card-3d-on"); sec.closest(".hero-bot")?.classList.add("on"); }
       } catch (e) { console.warn("cards3d", e); sec.closest(".card")?.classList.add("card-3d-off"); }
       busy = false; buildNext();
     });
@@ -2606,7 +2606,7 @@ if (cardEls.length && GL && !REDUCED) {
     queue.push(...cardEls); buildNext();
   };
   const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) start(); }, { rootMargin: "50% 0px" });
-  cardEls.forEach((c) => near.observe(c));
+  cardEls.forEach((c) => { if (!c.matches(".card3d-hero")) near.observe(c); }); // the first screen has its still picture until then
   START_ON.forEach((t) => addEventListener(t, start, { passive: true }));
   // On a laptop or desktop (mouse or trackpad), build in the quiet moment after load instead: waiting for
   // the first scroll put each build (100-250 ms) right in the middle of that scroll, which read as lag.

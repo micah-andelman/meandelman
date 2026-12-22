@@ -416,7 +416,7 @@
     hero.append(tagCu, tagSilk);
     let last = -1;
     const run = () => {
-      const span = innerHeight * (WIDE.matches ? 0.75 : 0.36); // phones: about half the scroll, so the projects come sooner
+      const span = innerHeight * (WIDE.matches ? 0.4 : 0.36); // phones: about half the scroll, so the projects come sooner
       const e = ease(clamp((scrollY - innerHeight * 0.04) / span));
       if (Math.abs(e - last) < 0.001) return;
       last = e;
@@ -1331,7 +1331,7 @@
   let last = -1, ticking = false, vh = innerHeight;
   const tick = () => {
     ticking = false;
-    const p = clamp(scrollY / (vh * 0.6));
+    const p = clamp(scrollY / (vh * (innerWidth > 760 ? 0.36 : 0.6))); // wide screens: in step with the shorter board scroll
     if (Math.abs(p - last) < 0.0005 || !paths.length) return;
     last = p;
     root.style.setProperty("--dock", p.toFixed(4));

@@ -86,9 +86,15 @@
   </div>
   <section class="hero" aria-labelledby="name">
     <h1 id="name">Micah<br>Andelman</h1>
+    <div class="hero-bot">
+      <img src="img/otv/hero-bot.webp" width="1200" height="960" alt="" fetchpriority="high">
+      <div class="card3d-hero" data-scene="hero" aria-hidden="true"><div class="o3-stage"><canvas></canvas><div class="o3-tags"></div></div></div>
+      <a href="otv.html">ENES100 OTV, our water-sampling robot &rarr;</a>
+    </div>
     <div class="hero-trace" aria-hidden="true"><i class="line"></i><i class="via"></i><i class="drop"><b></b></i></div>
     <div class="hero-foot">
       <div class="who">
+        <p>I build robots, wearables and software tools.</p>
         <p>First-year electrical engineering student at the University of Maryland, graduating December 2029.</p>
       </div>
       <ol class="index" aria-label="Projects">
@@ -106,7 +112,7 @@
     <h2 id="work-t">Projects</h2>
     <p class="work-sub">Each project has its own page with the full write-up, diagrams and 3D walkthroughs.</p>
     <ol class="cards">
-      <li class="card card-win" id="buildfest-card">
+      <li class="card card-lead card-win" id="buildfest-card">
         <a href="buildfest.html">
           <div class="card-art art-bf" aria-hidden="true"><div class="card3d" data-scene="buildfest"><div class="o3-stage"><canvas></canvas><div class="o3-tags"></div></div></div><svg viewBox="0 0 400 225">
             <rect class="f-win" x="14" y="14" width="372" height="197" rx="12" />
@@ -127,12 +133,12 @@
           <p class="card-award"><b>1st place</b> of 44 teams<br>EveryMind's Choice award</p>
           <h3>BuildFest</h3>
           <p class="card-meta">Nov 2026 &middot; Five-person team, 44 teams competing</p>
-          <p class="card-lede">A one-week challenge to turn a Maryland mental health nonprofit's 988 training feedback into a working tool. Ours turns their survey exports into an offline dashboard, a funder summary and session tools, and won first place.</p>
+          <p class="card-lede">A one-week challenge: we turned a Maryland mental health nonprofit's 988 training feedback into an offline dashboard and session tools.</p>
           <dl class="card-specs"><div><dt>200+</dt><dd>students competing</dd></div><div><dt>1,272</dt><dd>survey responses analyzed</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
       </li>
-      <li class="card" id="otv-card">
+      <li class="card card-lead" id="otv-card">
         <a href="otv.html">
           <div class="card-art art-otv" aria-hidden="true"><div class="card3d" data-scene="otv"><div class="o3-stage"><canvas></canvas><div class="o3-tags"></div><div class="o3c-flash"></div></div></div><svg viewBox="-20 -20 840 440">
             <rect class="a-floor" x="0" y="0" width="800" height="400" rx="8" />
@@ -159,7 +165,7 @@
           <span class="card-ref" aria-hidden="true">U2</span>
           <h3>ENES100 OTV</h3>
           <p class="card-meta">Fall 2026 · Electrical and software lead, eight-person team</p>
-          <p class="card-lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
+          <p class="card-lede">A robot that drives itself to a pool, measures and samples the water, then finds its own way through an obstacle course.</p>
           <dl class="card-specs"><div><dt>200/200</dt><dd>points across both Milestone 7 runs</dd></div><div><dt>3,062</dt><dd>lines of firmware</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
@@ -199,7 +205,7 @@
           <span class="card-ref" aria-hidden="true">U3</span>
           <h3>BrimCam</h3>
           <p class="card-meta">Fall 2026 · Solo, in progress</p>
-          <p class="card-lede">A camera in the brim of a baseball cap that estimates the calories and macros in my dining-hall meals. It photographs the tray, my server names each item and estimates the portion, and the numbers come from UMD Dining's published nutrition facts.</p>
+          <p class="card-lede">A camera in the brim of a cap that estimates the calories and macros in my dining-hall meals.</p>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
       </li>
@@ -224,7 +230,7 @@
           <span class="card-ref" aria-hidden="true">U4</span>
           <h3>Pluto</h3>
           <p class="card-meta">2026 · Solo</p>
-          <p class="card-lede">A personal agent I texted on Telegram. It was Claude Code running headless on a server, with tools I built for my calendar, email, Canvas, grades and the campus buses. It messaged me every morning and evening, and sent a longer review on Sundays.</p>
+          <p class="card-lede">A personal agent I texted on Telegram, with tools I built for my calendar, email, grades and the campus buses.</p>
           <dl class="card-specs"><div><dt>36</dt><dd>tool modules</dd></div><div><dt>24</dt><dd>offline test suites</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
@@ -235,7 +241,7 @@
           <span class="card-ref" aria-hidden="true">U5</span>
           <h3>Hippocampus</h3>
           <p class="card-meta">Dec 2026 to now &middot; Solo, open source</p>
-          <p class="card-lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain made from real MRI data, Claude files new ones as it learns them, and everything stays on your own computer.</p>
+          <p class="card-lede">An open-source app that shows what Claude Code remembers about you, as points on a 3D brain.</p>
           <dl class="card-specs"><div><dt>3</dt><dd>milliseconds to search 100,000 past messages</dd></div><div><dt>889,109</dt><dd>words of my own sessions it searches, and counting</dd></div></dl>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
@@ -246,7 +252,7 @@
           <span class="card-ref" aria-hidden="true">U6</span>
           <h3>Science Library</h3>
           <p class="card-meta">Dec 2026 to now &middot; Passion project</p>
-          <p class="card-lede">Science you can see. Each page is one picture of a real thing, from a black hole to a snowflake, drawn live from the science behind it.</p>
+          <p class="card-lede">Science you can see: a black hole, a snowflake and about 30 more, drawn live from the science behind them.</p>
           <span class="card-go">Open the project <span aria-hidden="true">&rarr;</span></span>
         </a>
       </li>
@@ -276,7 +282,7 @@
       <h3>Languages</h3>
       <ul>
           <li class="chip"><span class="chip-name">C/C++</span><span class="chip-refs"><a href="otv.html" aria-label="U2, used in ENES100 OTV">U2</a></span></li>
-          <li class="chip"><span class="chip-name">Python</span><span class="chip-refs"><a href="buildfest.html" aria-label="U1, used in BuildFest">U1</a><a href="pluto.html" aria-label="U4, used in Pluto">U4</a></span></li>
+          <li class="chip"><span class="chip-name">Python</span><span class="chip-refs"><a href="buildfest.html" aria-label="U1, used in BuildFest">U1</a><a href="pluto.html" aria-label="U4, used in Pluto">U4</a><a href="hippocampus.html" aria-label="U5, used in Hippocampus">U5</a></span></li>
           <li class="chip"><span class="chip-name">Java</span></li>
           <li class="chip"><span class="chip-name">MATLAB</span></li>
       </ul>
@@ -294,10 +300,10 @@
     <div class="bin">
       <h3>Software and tools</h3>
       <ul>
-          <li class="chip"><span class="chip-name">Claude Code</span><span class="chip-refs"><a href="brimcam.html" aria-label="U3, used in BrimCam">U3</a><a href="pluto.html" aria-label="U4, used in Pluto">U4</a></span></li>
+          <li class="chip"><span class="chip-name">Claude Code</span><span class="chip-refs"><a href="brimcam.html" aria-label="U3, used in BrimCam">U3</a><a href="pluto.html" aria-label="U4, used in Pluto">U4</a><a href="hippocampus.html" aria-label="U5, used in Hippocampus">U5</a><a href="science.html" aria-label="U6, used in the Science Library">U6</a></span></li>
           <li class="chip"><span class="chip-name">Google APIs</span><span class="chip-note">Gmail, Calendar</span><span class="chip-refs"><a href="pluto.html" aria-label="U4, used in Pluto">U4</a></span></li>
           <li class="chip"><span class="chip-name">Telegram bots</span><span class="chip-refs"><a href="pluto.html" aria-label="U4, used in Pluto">U4</a></span></li>
-          <li class="chip"><span class="chip-name">Git and GitHub</span><span class="chip-refs"><a href="otv.html" aria-label="U2, used in ENES100 OTV">U2</a></span></li>
+          <li class="chip"><span class="chip-name">Git and GitHub</span><span class="chip-refs"><a href="otv.html" aria-label="U2, used in ENES100 OTV">U2</a><a href="hippocampus.html" aria-label="U5, used in Hippocampus">U5</a></span></li>
           <li class="chip"><span class="chip-name">Fly.io</span><span class="chip-refs"><a href="pluto.html" aria-label="U4, used in Pluto">U4</a></span></li>
       </ul>
     </div>
@@ -307,9 +313,9 @@
   <section class="contact" id="contact" aria-labelledby="contact-t">
     <h2 id="contact-t">Get in touch</h2>
     <p>Email is the fastest way to reach me.</p>
+    <a class="contact-mail" href="mailto:micah@meandelman.com">micah@meandelman.com</a>
     <div class="conn">
       <ul>
-        <li><a href="mailto:micah@meandelman.com"><i class="pin" aria-hidden="true"></i><span>micah@meandelman.com</span></a></li>
         <li><a href="https://www.linkedin.com/in/micah-andelman"><i class="pin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
         <li><a href="https://github.com/micah-andelman"><i class="pin" aria-hidden="true"></i><span>GitHub</span></a></li>
         <li><a href="micahandelman-resume.pdf"><i class="pin" aria-hidden="true"></i><span>Résumé (PDF)</span></a></li>
