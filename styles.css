@@ -1946,7 +1946,11 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 
 /* Science Library: a still picture on its home card, and its two-column accuracy notes */
 .art-science img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-@media screen and (min-width: 561px) { #sl-parts.hp-parts { grid-template-columns: 1fr 1fr; } }
-@media screen and (min-width: 901px) {
-  #sl-parts.hp-parts { grid-template-columns: minmax(0, 1fr); }
-}
+.sl-hero { margin-top: clamp(32px, 5vh, 56px); }
+.sl-row { margin-top: clamp(32px, 5vh, 52px); padding-top: 20px; border-top: 1px solid var(--rule); }
+.project .bc-photos.sl-row h2 { margin-bottom: 14px; font-size: 22px; }
+.sl-row .hp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sl-row .hp-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+.sl-hero .hp-shot:hover img { box-shadow: 0 0 0 1px var(--copper), 0 18px 40px rgb(0 0 0 / .18); }
+.sl-hero figcaption { max-width: 86ch; } .sl-hero figcaption b { color: var(--ink-2); font-weight: 600; }
+@media screen and (max-width: 760px) { .sl-row .hp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sl-row .hp-shot:first-child { grid-column: 1 / -1; } }
