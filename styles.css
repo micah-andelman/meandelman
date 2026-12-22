@@ -2121,3 +2121,12 @@ html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade
 
 /* iPhones zoom in by themselves on a text box smaller than 16px */
 @media (pointer: coarse) { .serial input { font-size: 16px; } }
+
+/* OTV: the clip of the real robot, under the intro */
+.otv-run { margin: clamp(32px, 6vh, 56px) 0 0; }
+.otv-run video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 74vh; object-fit: cover; border-radius: 8px; background: #3c4040; cursor: pointer; }
+.otv-run figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-top: 12px; color: var(--ink-2); font-family: var(--text); font-size: 15px; line-height: 1.5; }
+.otv-run figcaption span { max-width: var(--measure); }
+.otv-run button { flex: none; min-width: 72px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line, #2c3833); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.otv-run button:hover { border-color: var(--accent); }
+@media print { .otv-run { display: none; } }

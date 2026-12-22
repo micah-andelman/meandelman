@@ -1485,3 +1485,17 @@
     seen = e.isIntersecting; clips(at, seen);
   }, { rootMargin: "150px" }).observe(show);
 })();
+
+// The OTV clip plays only while it is on screen. The button (or a click on the picture) pauses it, and it
+// stays paused. With reduced motion it waits for the button.
+document.querySelectorAll(".otv-run").forEach((fig) => {
+  const v = fig.querySelector("video"), b = fig.querySelector("button");
+  let want = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+  const label = () => { b.textContent = v.paused ? "Play" : "Pause"; };
+  const go = () => { if (want && seen) v.play().catch(() => {}); else v.pause(); };
+  const flip = () => { want = v.paused; go(); };
+  b.addEventListener("click", flip);
+  v.addEventListener("click", flip);
+  ["play", "pause"].forEach((t) => v.addEventListener(t, label));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.2 }).observe(v);
+});
