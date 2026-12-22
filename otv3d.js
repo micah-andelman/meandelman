@@ -273,9 +273,9 @@ function buildRobot(K, { pool = true } = {}) {
   const beamMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
   const SPREAD = Math.tan(15 * Math.PI / 180); // HC-SR04: a beam about 15 degrees each side
   const sonarG = new Group(); root.add(sonarG);
-  const sonarCone = new Mesh(new THREE.ConeGeometry(SPREAD, 1, 32, 1, true).translate(0, -0.5, 0), beamMat("#e0965a")); sonarG.add(sonarCone);
+  const sonarCone = new Mesh(new THREE.ConeGeometry(SPREAD, 1, 32, 1, true).translate(0, -0.5, 0), beamMat("#d6ab62")); sonarG.add(sonarCone);
   const ringGeo = new THREE.RingGeometry(0.9, 1, 40).rotateX(-Math.PI / 2);
-  const sonarOut = new Mesh(ringGeo, beamMat("#e0965a")), sonarEcho = new Mesh(ringGeo, beamMat("#f4e6d6")), sonarHit = new Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), beamMat("#ffffff"));
+  const sonarOut = new Mesh(ringGeo, beamMat("#d6ab62")), sonarEcho = new Mesh(ringGeo, beamMat("#f4e6d6")), sonarHit = new Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), beamMat("#ffffff"));
   sonarG.add(sonarOut, sonarEcho, sonarHit);
   const WATER_Y = -0.1214 + 0.04; // 40 mm of water, in the robot's frame
   const sp_ = new Vector3();
@@ -1051,11 +1051,11 @@ async function course(sec, routes) {
   // a ring going out, a flash where it lands, and the echo ring coming back
   const FSPREAD = Math.tan(8 * Math.PI / 180), FRANGE = 1.5;
   const bm = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
-  const pingMat = bm("#e0965a");
+  const pingMat = bm("#d6ab62");
   const frontPing = new Group(); scene.add(frontPing);
   const fCone = new Mesh(new THREE.ConeGeometry(FSPREAD, 1, 24, 1, true).translate(0, -0.5, 0).rotateX(-Math.PI / 2), pingMat); frontPing.add(fCone);
   const fRing = new THREE.RingGeometry(0.88, 1, 40);
-  const fOut = new Mesh(fRing, bm("#e0965a")), fEcho = new Mesh(fRing, bm("#f4e6d6")), fHit = new Mesh(new THREE.CircleGeometry(1, 32), bm("#ffffff"));
+  const fOut = new Mesh(fRing, bm("#d6ab62")), fEcho = new Mesh(fRing, bm("#f4e6d6")), fHit = new Mesh(new THREE.CircleGeometry(1, 32), bm("#ffffff"));
   frontPing.add(fOut, fEcho, fHit);
   const la = new Vector3(), lb = new Vector3(), fusW = new Vector3();
 
@@ -1919,7 +1919,7 @@ async function capScene(sec, opts = {}) {
     return travel > 0 ? clamp(-r.top / travel) : 0;
   };
   // the camera's frame, drawn as thin lines from the lens to a 4:3 rectangle around the tray
-  const frameMat = new THREE.LineBasicMaterial({ color: "#e0965a", transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const frameMat = new THREE.LineBasicMaterial({ color: "#d6ab62", transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
   const frameGeo = new THREE.BufferGeometry(); frameGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(48), 3));
   const frameLines = new THREE.LineSegments(frameGeo, frameMat); frameLines.frustumCulled = false; frameLines.visible = false; scene.add(frameLines);
   const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => new Vector3(tray.position.x + sx * 0.215, tray.position.y + 0.014, tray.position.z + sz * 0.161));
@@ -2143,7 +2143,7 @@ async function plutoScene(sec, opts = {}) {
   // ---- the lanes and the messages between them. Times are in chapters (0 to 7), the same clock the
   // step cards use: Ask, Telegram, Pluto, Canvas, Calendar, Reply, Done.
   const LANES = [
-    { name: "My phone", color: "#e0965a" },
+    { name: "My phone", color: "#d6ab62" },
     { name: "Telegram", sub: "Telegram's servers", color: "#5aa9e6" },
     { name: "Pluto", sub: "Claude Code, headless, on Fly.io", color: "#3fd68f" },
     { name: "Canvas", sub: "assignments", color: "#e2685c" },
@@ -2289,7 +2289,7 @@ async function plutoScene(sec, opts = {}) {
   {
     const scr = new Mesh(new THREE.PlaneGeometry(PW * 0.9, PD * 0.93), new THREE.MeshBasicMaterial({ map: screen.t, toneMapped: false }));
     scr.position.z = 0.0155; heads[0].phone.add(scr);
-    const pg = new Mesh(new THREE.PlaneGeometry(0.42, 0.66), add("#e0965a", glowTex, 0.18)); pg.position.z = -0.01; heads[0].phone.add(pg); heads[0].halo = pg;
+    const pg = new Mesh(new THREE.PlaneGeometry(0.42, 0.66), add("#d6ab62", glowTex, 0.18)); pg.position.z = -0.01; heads[0].phone.add(pg); heads[0].halo = pg;
   }
   const tgPanel = panel(1, (c, W_, H_, st = 0) => {
     c.font = `500 25px ${FONT}`; c.textBaseline = "top";

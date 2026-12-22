@@ -5,8 +5,8 @@
 .et canvas, .et-label, .et-rail, .et-load, .et-hint, .et-prog { display: none; }
 
 .et-steps { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 32px; }
-.et-n { font-size: 13px; font-weight: 600; color: var(--copper-ink); letter-spacing: .04em; }
-.et-steps h3 { margin: 2px 0 6px; font-family: var(--display); font-size: 28px; line-height: 1; font-weight: 700; }
+.et-n { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.et-steps h3 { margin: 2px 0 6px; font-family: var(--display); font-size: 21px; line-height: 1.15; font-weight: 600; }
 .et-steps p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
 .et-steps code { font-size: .92em; }
 .et-after { margin-top: clamp(32px, 6vh, 72px); }
@@ -44,7 +44,7 @@
 .et-rail i { display: block; width: 12px; height: 2px; border-radius: 1px; background: currentColor; transition: width .35s cubic-bezier(.2, .7, .2, 1), background .3s; }
 .et-rail span { opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; }
 .et-rail:hover span, .et-rail button.on span { opacity: 1; transform: none; }
-.et-rail button.on { color: var(--copper-ink); font-weight: 600; }
+.et-rail button.on { color: var(--accent); font-weight: 600; }
 .et-rail button.on i { width: 28px; background: var(--copper); }
 .et-rail button:hover { color: var(--ink); }
 

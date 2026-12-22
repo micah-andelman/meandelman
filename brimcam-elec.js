@@ -295,7 +295,7 @@ async function start() {
     glass.rotation.z = -Math.PI / 2; glass.position.set(5.6, 0, 0); cam.add(glass);
   }
   // Field of view, shown for the camera step and the shot.
-  const fov = new THREE.Mesh(new THREE.ConeGeometry(16, 44, 4, 1, true), new THREE.MeshBasicMaterial({ color: 0xe0965a, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  const fov = new THREE.Mesh(new THREE.ConeGeometry(16, 44, 4, 1, true), new THREE.MeshBasicMaterial({ color: 0xd6ab62, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
   fov.geometry.translate(0, -22, 0); fov.geometry.rotateZ(Math.PI / 2); fov.geometry.rotateX(Math.PI / 4);
   fov.position.set(6.3, 0, 0); fov.visible = false; cam.add(fov);
 
@@ -373,7 +373,7 @@ async function start() {
   }
 
   // ---------- focus effects ----------
-  const COPPER = 0xe0965a;
+  const COPPER = 0xd6ab62;
   function brackets(cx, cz, w, d, y, parent = scene) {
     const g = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({ color: COPPER, transparent: true, opacity: 0, depthWrite: false });
