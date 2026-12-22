@@ -2108,3 +2108,11 @@ html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade
 }
 @media (prefers-reduced-motion: reduce) { .sl-show.on .open .sl-pic { animation: none; } }
 @media print { .sl-tabs { display: none !important; } .sl-show.on .sl-panel { display: block !important; } }
+
+/* ---------- The name: Bahnschrift, as heavy as it goes, flat paper white ----------
+   The header copy uses the same face, so the name lands in its own letters when it docks. */
+.hero h1, .dock-name { font-family: var(--text); font-weight: 700; font-stretch: 100%; letter-spacing: -.025em; }
+.hero h1, .dock-name { background: none; color: #ece8df; }
+.hero h1::after { display: none; }
+.top .mark { font-family: var(--text); font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+@media screen and (min-width: 761px) { .hero h1 { font-size: clamp(56px, 12.2vw, 210px); line-height: .92; } }
