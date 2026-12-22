@@ -1983,7 +1983,7 @@ html.docked-start .hero-car:not(.on) img { opacity: 0; }
 .hero-car.on canvas { opacity: 1; }
 .hero-car img { transition: opacity .8s ease; }
 .hero-car.on img { opacity: 0; }
-.hero-bot a { position: absolute; z-index: 2; right: calc(var(--gutter) * .6); bottom: 26px; font: 600 13px var(--text); color: var(--ink-3); text-decoration: none; padding: 8px 0; }
+.hero-bot a { position: absolute; z-index: 2; right: var(--gutter); bottom: 26px; font: 600 13px var(--text); color: var(--ink-3); text-decoration: none; padding: 8px 0; }
 .hero-bot a:hover, .hero-bot a:focus-visible { color: var(--accent); }
 html.explode .hero.exploding > .hero-bot { opacity: clamp(0, 1 - var(--e) * 6, 1); }
 .hero .who p + p { margin-top: 8px; color: var(--ink-2); }

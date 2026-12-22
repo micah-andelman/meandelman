@@ -781,7 +781,7 @@ async function tour(sec, opts = {}) {
     let d = -1;
     leave = (dt) => {
       const goal = scrollY > 6 ? 1 : 0;
-      d = d < 0 ? goal : goal > d ? Math.min(1, d + dt / 2) : Math.max(0, d - dt / 1.3);
+      d = d < 0 ? goal : goal > d ? Math.min(1, d + dt / 2.8) : Math.max(0, d - dt / 1.3);
       const k = 1 - sm(0, 0.16, d);
       bowl.visible = k > 0.01; bowl.scale.setScalar(Math.max(0.01, k)); ripples.forEach((m) => { m.visible = bowl.visible; });
       const go = Math.pow(clamp((d - 0.36) / 0.64), 1.7) * 1.1; // metres driven
