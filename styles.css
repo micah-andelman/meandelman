@@ -74,7 +74,7 @@ a:hover { color: var(--accent); }
   transition: border-color .2s;
 }
 .top.scrolled { border-bottom-color: var(--rule); }
-.mark { font-family: var(--display); font-weight: 600; font-size: 18px; text-decoration: none; letter-spacing: .01em; transition: color .2s; }
+.mark { font-family: var(--display); font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: .01em; transition: color .2s; }
 .mark:hover, .mark:focus-visible { color: var(--accent); }
 .top nav { display: flex; gap: clamp(14px, 2.5vw, 28px); margin-left: auto; }
 .top nav a { text-decoration: none; font-size: 16px; color: var(--ink-2); }
@@ -89,7 +89,7 @@ a:hover { color: var(--accent); }
 .hero h1 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(56.24px, 12.95vw, 222px);
   line-height: .94;
   letter-spacing: -.015em;
@@ -1793,7 +1793,7 @@ picture { display: contents; }
 .dock { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 .dock > span { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; will-change: transform, opacity; opacity: 0; line-height: 1; }
 .dock-name {
-  font-family: var(--display); font-weight: 600; font-size: var(--fs, 200px); letter-spacing: -.02em;
+  font-family: var(--display); font-weight: 700; font-size: var(--fs, 200px); letter-spacing: -.02em;
   color: transparent;
   background: linear-gradient(100deg,
     #cfcabf 0%, #ece8df 30%,
