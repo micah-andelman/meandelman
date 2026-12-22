@@ -608,8 +608,7 @@ html.thermal .heatkey { display: flex; }
 @media print { .runstat { display: none; } .arena { display: block; } }
 
 
-/* =====================================================================
-   Visual layer (visuals.js): hero board, component art, 7-segment stats,
+/* ==============================================================   Visual layer (visuals.js): hero board, component art, 7-segment stats,
    Pluto rack and brief, BrimCam drawing and viewfinder, panel edges,
    parts list, connector and title block.
    ===================================================================== */
@@ -1963,3 +1962,10 @@ html.tag-dock.docked-start .hero .who p:first-child { opacity: 0 !important; }
 .hero .who p { max-width: min(46ch, 460px); }
 /* "Andelman" is 4.3 times as wide as its type size: keep it inside the gutters on a phone */
 @media screen and (max-width: 760px) { .hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 4.45); } }
+=======
+/* Scroll smoothness (2026-12-14): the hero's shadows used to scale with --e, which changes every scroll
+   frame, so the big headline, trace and board shadows were re-painted on every frame. They now stay fixed;
+   the layers fading in with --e (opacity) still bring them in gradually, and opacity is cheap to animate. */
+.hero.exploding h1 { filter: drop-shadow(0 16px 14px rgb(0 0 0 / .55)); }
+.hero.exploding .hero-trace { filter: drop-shadow(0 10px 8px rgb(0 0 0 / .45)); }
+.ly-core { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pb-board) 70%, #fff 30%), 0 40px 80px rgb(0 0 0 / .45); }

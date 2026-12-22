@@ -2608,4 +2608,10 @@ if (cardEls.length && GL && !REDUCED) {
   const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) start(); }, { rootMargin: "50% 0px" });
   cardEls.forEach((c) => near.observe(c));
   START_ON.forEach((t) => addEventListener(t, start, { passive: true }));
+  // On a laptop or desktop (mouse or trackpad), build in the quiet moment after load instead: waiting for
+  // the first scroll put each build (100-250 ms) right in the middle of that scroll, which read as lag.
+  if (matchMedia("(pointer: fine)").matches && !navigator.connection?.saveData) {
+    const soon = () => setTimeout(start, 1200);
+    if (document.readyState === "complete") soon(); else addEventListener("load", soon, { once: true });
+  }
 }
