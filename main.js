@@ -502,9 +502,11 @@ onScroll();
     svg.setAttribute("width", h.width);
     svg.setAttribute("height", h.height);
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<defs><filter id="phosphor" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    svg.innerHTML = `<defs><filter id="phosphor" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="phosphor-line" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood class="scope-ink"/><feComposite in2="d" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="o"/><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="o"/></feMerge></filter></defs>`;
+    // The outline is the filled letters grown a little, minus the letters, so the overlapping pieces
+    // a variable font builds its letters from never show as lines inside them.
     const g = document.createElementNS(SVGNS, "g");
-    g.setAttribute("filter", "url(#phosphor)");
     svg.appendChild(g);
     // Each line is revealed behind a sweeping beam, like a scope trace, outline first.
     const lines = [];
@@ -518,10 +520,10 @@ onScroll();
       const pad = 12;
       g.insertAdjacentHTML("beforeend",
         `<clipPath id="${id}"><rect x="${x - pad}" y="${y - pad}" width="${r.width + 2 * pad}" height="${r.height + 2 * pad}"/></clipPath>` +
-        `<text clip-path="url(#${id})" x="${x}" y="${y + m.fontBoundingBoxAscent}">${n.textContent}</text>` +
-        `<rect class="beam" x="${x - pad}" y="${y + r.height * 0.08}" width="3" height="${r.height * 0.84}"/>`);
-      const t = g.lastElementChild.previousElementSibling;
-      Object.assign(t.style, { font, letterSpacing: cs.letterSpacing });
+        `<g clip-path="url(#${id})"><text filter="url(#phosphor-line)" x="${x}" y="${y + m.fontBoundingBoxAscent}">${n.textContent}</text></g>` +
+        `<rect class="beam" filter="url(#phosphor)" x="${x - pad}" y="${y + r.height * 0.08}" width="3" height="${r.height * 0.84}"/>`);
+      const t = g.lastElementChild.previousElementSibling.firstElementChild;
+      Object.assign(t.style, { font, fontStretch: cs.fontStretch, letterSpacing: cs.letterSpacing });
       lines.push({ clip: g.querySelector(`#${id} rect`), beam: g.lastElementChild, w: r.width + 2 * pad });
     });
     hero.classList.add("scoping");
@@ -529,12 +531,13 @@ onScroll();
     h1.appendChild(svg);
     const D = 1050;
     await Promise.all(lines.map(({ clip, beam, w }, i) => {
-      const opts = { duration: D, delay: 120 + i * (D * 0.75), easing: "cubic-bezier(.45,.05,.35,1)", fill: "both" };
+      const ease = "cubic-bezier(.45,.05,.35,1)", opts = { duration: D, delay: 120 + i * (D * 0.75), fill: "both" };
       clip.style.transformBox = "fill-box";
       clip.style.transformOrigin = "left center";
-      beam.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${w}px)`, opacity: 1 }, { transform: `translateX(${w}px)`, opacity: 0 }],
+      // the beam arrives with the edge of the outline, then fades
+      beam.animate([{ transform: "translateX(0)", opacity: 1, easing: ease }, { transform: `translateX(${w}px)`, opacity: 1, offset: D / (D + 250) }, { transform: `translateX(${w}px)`, opacity: 0 }],
         { ...opts, duration: D + 250 });
-      return clip.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], opts).finished;
+      return clip.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { ...opts, easing: ease }).finished;
     }));
     await new Promise((r) => setTimeout(r, 250));
     root.classList.remove("scope-pending");

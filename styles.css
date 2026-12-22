@@ -368,7 +368,8 @@ a:hover { color: var(--accent); }
 html.scope-pending .hero h1 { color: transparent; }
 .hero h1 { position: relative; transition: color .7s ease; }
 .scope { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.scope text { fill: none; stroke: var(--mask); stroke-width: 1.8; stroke-linejoin: round; }
+.scope text { fill: #fff; }
+.scope .scope-ink { flood-color: var(--mask); }
 .scope .beam { fill: var(--mask); }
 .hero.scoping .hero-trace .line, .hero.scoping .hero-trace .via { animation-play-state: paused; }
 
