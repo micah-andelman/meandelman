@@ -155,6 +155,12 @@
         svgEl("path", { d: `M${x + 3},22 L${x + 6},19 L${x + 17},31 L${x + 14},34 Z`, class: "on" }, g);
         svgEl("path", { d: `M${x + 14},19 L${x + 17},22 L${x + 6},34 L${x + 3},31 Z`, class: "on" }, g);
         x += 20;
+      } else if (ch === "<") {
+        svgEl("path", { d: `M${x + 18},16 L${x + 20},20 L${x + 9},27 L${x + 20},34 L${x + 18},38 L${x + 2},27 Z`, class: "on" }, g);
+        x += 24;
+      } else if (ch === "~") {
+        svgEl("path", { d: `M${x + 1},30 C${x + 4},21 ${x + 9},21 ${x + 13},25 C${x + 16},28 ${x + 18},27 ${x + 20},23 L${x + 23},25 C${x + 20},33 ${x + 15},33 ${x + 11},29 C${x + 8},26 ${x + 6},27 ${x + 4},32 Z`, class: "on" }, g);
+        x += 27;
       } else x += 14;
     }
     svg.setAttribute("viewBox", `-2 0 ${x + 6} 58`);

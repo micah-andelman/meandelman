@@ -292,7 +292,7 @@
       "clear, exit",
     ].forEach((l) => print_(esc(l))),
     whoami: () => print_("Micah Andelman. First-year electrical engineering student at the University of Maryland, graduating December 2029."),
-    projects: () => ["BuildFest         1st place: 988-training insights tool for EveryMind", "ENES100 OTV       autonomous water-sampling robot for my ENES100 class", "Pluto             personal agent on Telegram", "BrimCam           camera cap that logs dining-hall meals", "Hippocampus       see and search what Claude Code remembers", "Science Library   interactive pictures of real science"].forEach((l) => print_(l)),
+    projects: () => ["BuildFest         1st place: 988-training insights tool for EveryMind", "ENES100 OTV       autonomous water-sampling robot for my ENES100 class", "Pluto             personal agent on Telegram", "BrimCam           camera cap in progress for dining-hall trays", "Hippocampus       see and search what Claude Code remembers", "Science Library   interactive pictures of real science"].forEach((l) => print_(l)),
     open: (a) => {
       const map = { buildfest: "/buildfest.html#buildfest", otv: "/otv.html#otv", pluto: "/pluto.html#pluto", brimcam: "/brimcam.html#brimcam", hippocampus: "/hippocampus.html#hippocampus", science: "/science.html#science", brain: "/hippocampus.html#hippo-3d", glasses: "/brimcam.html#brimcam", route: "/otv.html#otv-route", experience: "/#experience", skills: "/#skills", contact: "/#contact" };
       if (!map[a]) return print_(`open: unknown section "${esc(a || "")}". Try open otv.`, "err");

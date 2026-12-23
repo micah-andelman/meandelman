@@ -36,7 +36,7 @@
       <ul class="pmenu-list" id="pmenu-list" hidden>
         <li><a href="buildfest.html"><small aria-hidden="true">U1</small><span>BuildFest</span><em>1st place: 988-training insights tool</em></a></li>
         <li><a href="otv.html"><small aria-hidden="true">U2</small><span>ENES100 OTV</span><em>Autonomous water-sampling robot</em></a></li>
-        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap that logs dining-hall macros</em></a></li>
+        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap in progress for dining-hall trays</em></a></li>
         <li><a href="pluto.html"><small aria-hidden="true">U4</small><span>Pluto</span><em>Personal agent on Telegram</em></a></li>
         <li><a href="hippocampus.html" aria-current="page"><small aria-hidden="true">U5</small><span>Hippocampus</span><em>See and search what Claude Code remembers</em></a></li>
         <li><a href="science.html"><small aria-hidden="true">U6</small><span>Science Library</span><em>Interactive pictures of real science</em></a></li>
@@ -72,19 +72,19 @@
         <div><dt>When</dt><dd>Dec 2026 to now</dd></div>
         <div><dt>Role</dt><dd>Solo</dd></div>
         <div><dt>Status</dt><dd>Open source (MIT), published on PyPI</dd></div>
-        <div><dt>Built with</dt><dd>Claude Code, Python (standard library only), SQLite full-text search, JavaScript, three.js, MCP, Cloudflare Workers</dd></div>
+        <div><dt>Built with</dt><dd>Python (no added packages), SQLite, MCP, Claude Code</dd></div>
         <div><dt>Links</dt><dd><a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://pypi.org/project/hippocampus-memory/" target="_blank" rel="noopener">PyPI</a></dd></div>
       </dl>
     </div>
     <div class="p-body">
       <p class="lede">An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer unless you choose to share it with Claude Duet and claude.ai.</p>
       <dl class="specs">
-        <div><dt>3</dt><dd>milliseconds to search 100,000 messages from 1,000 past sessions</dd></div>
+        <div><dt>&lt;0.1</dt><dd>seconds to search 100,000 messages from 1,000 past sessions</dd></div>
         <div><dt>0</dt><dd>packages to install beyond Python itself: no dependencies, no build step, no account</dd></div>
         <div><dt>889,109</dt><dd>words of my own memories and past sessions it searches, and counting</dd></div>
       </dl>
       <p>Claude Code saves what it learns about you as small notes, then loads only a one-line index of them into each session. The folder fills up, and nothing shows you what is in it, what has gone out of date, or what Claude never loads at all. I wanted to see mine, so I built the tool to do it.</p>
-      <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list you can filter by kind, section and date, and a page of totals, and any note can be edited, or a new one written, right there in the app. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it lets Claude save what it learns straight into the folder, with the index kept in step. Typing <code>/hippoignore</code> in a chat keeps that chat out of both the search and the memory.</p>
+      <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list you can filter by kind, section and date, and a page of totals, and any note can be edited, or a new one written, right there in the app. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it lets Claude save what it learns straight into the folder, with the index kept in step. A Skills page searches every skill and command Claude Code can use, a past session can be opened and read, and every finding in the health report has a button that settles it. Typing <code>/hippoignore</code> in a chat keeps that chat out of both the search and the memory.</p>
       <p>The brain and screenshots on this page use the app's demo folder, a made-up grad student named Sam. My own memories stay on my laptop. You can try the same demo in your browser at <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">hippocampus.meandelman.com</a>, editing and adding notes included (changes stay in your own tab), and the code is at <a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">github.com/micah-andelman/hippocampus</a>.</p>
     </div>
 
@@ -99,7 +99,7 @@
         <p class="hb-hint" aria-hidden="true">Drag sideways to turn it</p>
         <ol class="o3-steps">
           <li><span class="o3-n">01 / 07</span><h3>Hippocampus</h3><p>The app is named after the part of the brain that files new memories. It is drawn first, and everything else grows out of it.</p></li>
-          <li><span class="o3-n">02 / 07</span><h3>Surface</h3><p>The cerebrum is real data: the average surface of 40 people's MRI scans, from the FreeSurfer project, drawn as a cloud of points. The cerebellum and brain stem under it are modelled.</p></li>
+          <li><span class="o3-n">02 / 07</span><h3>Surface</h3><p>The cerebrum is made from an MRI template: the average surface of 40 people's scans, from the FreeSurfer project, drawn as a cloud of points. The cerebellum and brain stem under it are modelled.</p></li>
           <li><span class="o3-n">03 / 07</span><h3>Lobes</h3><p>Claude Code's index file, MEMORY.md, is split into sections. Each section gets a lobe, so related memories sit together.</p></li>
           <li><span class="o3-n">04 / 07</span><h3>Memories</h3><p>Every disc is one memory file. These 34 are the demo folder: a made-up grad student named Sam, not me.</p></li>
           <li><span class="o3-n">05 / 07</span><h3>Links</h3><p>Memories point at each other, and each link is drawn as an arc. Here the tide pool logger is tied to ten others, so it is the note the rest lean on.</p></li>
@@ -241,6 +241,7 @@ FINISH with a short summary, in this order:
           <div><dt>memory_save</dt><dd>Saves a memory and its line in MEMORY.md. A memory it replaces is kept in a holding folder, and with the inbox on it waits for approval instead.</dd></div>
           <div><dt>memory_read</dt><dd>One memory in full.</dd></div>
           <div><dt>session_read</dt><dd>A past session, opened around a search hit.</dd></div>
+          <div><dt>skill_search</dt><dd>Finds a skill you already have for the task at hand.</dd></div>
           <div><dt>memory_review</dt><dd>The health report, so Claude can offer fixes.</dd></div>
           <div><dt>open_app</dt><dd>Opens the app's window when you ask Claude to show Hippocampus.</dd></div>
         </dl>
@@ -254,7 +255,7 @@ FINISH with a short summary, in this order:
           <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, the Claude desktop app, ChatGPT or all three, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
           <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
           <div class="wide"><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes (never past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. They can read, search and save, following the same inbox setting.</dd></div>
-          <div class="wide"><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 5,000 sessions, the first index took about a minute and later refreshes about a second. In a second test, 1,000 made-up sessions holding 100,000 messages (2.5 million words) took 5 seconds to index; a typical search then took about 3 ms, 19 in 20 finished within 10 ms, and one sentence planted in the middle came back as the first result. In a third, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
+          <div class="wide"><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 1,000 sessions holding 100,000 messages, a search took under a tenth of a second. In a second test, on the demo data, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
         </dl>
       </div>
     </div>

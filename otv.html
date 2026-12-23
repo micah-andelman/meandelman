@@ -36,7 +36,7 @@
       <ul class="pmenu-list" id="pmenu-list" hidden>
         <li><a href="buildfest.html"><small aria-hidden="true">U1</small><span>BuildFest</span><em>1st place: 988-training insights tool</em></a></li>
         <li><a href="otv.html" aria-current="page"><small aria-hidden="true">U2</small><span>ENES100 OTV</span><em>Autonomous water-sampling robot</em></a></li>
-        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap that logs dining-hall macros</em></a></li>
+        <li><a href="brimcam.html"><small aria-hidden="true">U3</small><span>BrimCam</span><em>Camera cap in progress for dining-hall trays</em></a></li>
         <li><a href="pluto.html"><small aria-hidden="true">U4</small><span>Pluto</span><em>Personal agent on Telegram</em></a></li>
         <li><a href="hippocampus.html"><small aria-hidden="true">U5</small><span>Hippocampus</span><em>See and search what Claude Code remembers</em></a></li>
         <li><a href="science.html"><small aria-hidden="true">U6</small><span>Science Library</span><em>Interactive pictures of real science</em></a></li>
@@ -73,15 +73,15 @@
         <div><dt>When</dt><dd>Fall 2026</dd></div>
         <div><dt>Role</dt><dd>Electrical and software lead on an eight-person team</dd></div>
         <div><dt>Built with</dt><dd>Arduino UNO R4 WiFi, C++, arduino-cli, GitHub Actions, Claude Code</dd></div>
-        <div><dt>Status</dt><dd>Complete: 200 of 200 points across both Milestone 7 full runs</dd></div>
+        <div><dt>Status</dt><dd>Complete: only robot in its section to finish the full course, a perfect 120 of 120 in 3 min 13 s</dd></div>
         <div><dt>Links</dt><dd><a href="https://otv.meandelman.com/" target="_blank" rel="noopener">Team design report at otv.meandelman.com</a></dd></div>
       </dl>
     </div>
     <div class="p-body">
       <p class="lede">An autonomous vehicle for ENES100's water-sampling mission. An overhead camera tells it where it is in the arena. At the pool it lowers an arm, measures the water's depth, checks it for pollution and pumps a sample. Then it looks down each lane through the obstacles with a front ultrasonic sensor, takes an open one and drives under the limbo to the goal.</p>
-      <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I tested everything in ENES100's browser simulator first, and a single build flag switched the same code between the simulator and the real robot. Across our two Milestone 7 full runs in the real arena, the robot scored 200 out of 200 points.</p>
+      <p>I designed the robot's entire electrical subsystem: power, motor drivers, sensors and wiring. I also implemented my navigation code with subsystem sketches from my teammates, who each wrote and calibrated one part as its own Arduino sketch, and I merged everything into one codebase and fixed whatever broke. I tested everything in ENES100's browser simulator first, and a single build flag switched the same code between the simulator and the real robot. In the real arena, it was the only robot in its section to finish the full course: a perfect 120 of 120 in 3 min 13 s.</p>
       <dl class="specs">
-        <div><dt>200/200</dt><dd>points across both Milestone 7 full runs</dd></div>
+        <div><dt>120/120</dt><dd>only robot in its section to finish the full course, in 3 min 13 s</dd></div>
         <div><dt>3/3</dt><dd>randomized simulator runs passed</dd></div>
         <div><dt>3,062</dt><dd>lines of firmware</dd></div>
       </dl>
