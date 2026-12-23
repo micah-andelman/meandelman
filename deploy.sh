@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 rm -rf dist
 mkdir -p dist
 python photos.py
-cp styles.css layout.js main.js extras.js visuals.js otv3d.js hippo3d.js brimcam-elec.js brimcam-elec.css favicon.svg og-v3.png favicon.ico favicon-48.png favicon-96.png favicon-192.png favicon-512.png apple-touch-icon.png micahandelman-resume.pdf _redirects og.png og-buildfest.jpg og-otv-v3.jpg og-brimcam-v2.jpg og-brimcam-v3.jpg og-pluto.jpg og-pluto-v2.jpg og-hippocampus.jpg og-science.jpg og-v4.jpg og-buildfest-v2.jpg og-otv-v4.jpg og-brimcam-v4.jpg og-pluto-v3.jpg og-hippocampus-v2.jpg og-science-v2.jpg sitemap.xml robots.txt _headers dist/
+cp styles.css layout.js main.js extras.js visuals.js otv3d.js hippo3d.js brimcam-elec.js brimcam-elec.css favicon.svg og-v3.png favicon.ico favicon-48.png favicon-96.png favicon-192.png favicon-512.png apple-touch-icon.png micahandelman-resume.pdf _redirects og.png og-buildfest.jpg og-otv-v3.jpg og-brimcam-v2.jpg og-brimcam-v3.jpg og-pluto.jpg og-pluto-v2.jpg og-hippocampus.jpg og-science.jpg og-v4.jpg og-buildfest-v2.jpg og-otv-v5.jpg og-brimcam-v5.jpg og-pluto-v3.jpg og-hippocampus-v2.jpg og-science-v2.jpg sitemap.xml robots.txt _headers dist/
 cp -r fonts dist/
 cp -r img dist/
 [ -d photos ] && cp -r photos dist/
