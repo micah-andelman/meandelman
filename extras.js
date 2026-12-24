@@ -371,3 +371,44 @@
     });
   });
 })();
+
+// 3D walkthroughs: how to move through them. Each stage stays put while the page scrolls, which people don't
+// expect, so every caption ends in a button that names the next stop. Scrolling and the button do the same thing.
+(() => {
+  const RUN = [0.5, 0.7, 1.4, 0.5, 0.5, 1.6, 1.1, 0.8]; // otv3d.js: share of the scroll per chapter of the course run
+  const runAt = (k) => (RUN.slice(0, k).reduce((a, b) => a + b, 0) / RUN.reduce((a, b) => a + b, 0)) + 0.002;
+  // where in the section's scroll (0 to 1) stop k of n is at rest
+  const AT = {
+    "otv-3d": (k, n) => k / (n - 1),
+    "bc-elec": (k, n) => k / (n - 1),
+    "otv-run": runAt,
+    "cap-3d": (k) => [0, 0.2, 0.38, 0.62, 0.92][k],
+  };
+  const middle = (k, n) => (k + 0.5) / n;
+  document.querySelectorAll(".o3[id], .et[id]").forEach((sec) => {
+    const stage = sec.querySelector(".o3-stage, .et-stage"), items = [...sec.querySelectorAll(".o3-steps > li, .et-steps > li")];
+    if (!stage || items.length < 2) return;
+    const n = items.length, at = AT[sec.id] || middle;
+    const names = [...sec.querySelectorAll(".o3-bar span")].map((s) => s.textContent.trim());
+    const go = (k) => {
+      const travel = sec.offsetHeight - stage.offsetHeight;
+      const top = Math.round(sec.getBoundingClientRect().top + scrollY + (k < n ? at(k, n) * travel + 2 : sec.offsetHeight - 40));
+      if (typeof lenis !== "undefined" && lenis) lenis.scrollTo(top, { duration: 1.5 });
+      else scrollTo({ top, behavior: REDUCED ? "auto" : "smooth" });
+    };
+    const edges = [], fit = () => edges.forEach((f) => f()); // the strip runs to the card's own edges, whatever its padding
+    items.forEach((li, k) => {
+      const b = document.createElement("button"), last = k === n - 1;
+      b.type = "button"; b.className = "tour-next" + (k ? "" : " first");
+      const name = last ? "" : names[k + 1] || li.nextElementSibling.querySelector("h3").textContent;
+      b.innerHTML = '<span></span><svg viewBox="0 0 16 18" width="16" height="18" aria-hidden="true"><path d="M8 1.5v14M2.5 10 8 15.5 13.5 10" /></svg>';
+      b.style.setProperty("--at", (k / (n - 1)).toFixed(3)); // the line along the top edge fills as the tour goes on
+      b.firstChild.textContent = last ? "Continue down the page" : k ? name : "Scroll to take the tour";
+      if (k && !last) b.firstChild.insertAdjacentHTML("afterbegin", "<small>Next</small>");
+      b.addEventListener("click", () => go(k + 1));
+      li.append(b);
+      edges.push(() => { const c = getComputedStyle(li); b.style.setProperty("--px", c.paddingLeft); b.style.setProperty("--pb", c.paddingBottom); b.style.setProperty("--r", `calc(${c.borderBottomLeftRadius} - 1px)`); });
+    });
+    new ResizeObserver(fit).observe(stage);
+  });
+})();

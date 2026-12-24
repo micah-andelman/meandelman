@@ -2130,3 +2130,24 @@ html.explode .hero.exploding::after { opacity: calc(var(--mask-tex) * var(--fade
 .otv-run button { flex: none; min-width: 72px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line, #2c3833); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 .otv-run button:hover { border-color: var(--accent); }
 @media print { .otv-run { display: none; } }
+
+/* 3D walkthroughs: the bottom edge of each caption moves to the next stop (extras.js). Its top line fills, stop by stop. */
+.tour-next { display: none; }
+:is(.o3-live, .et-live) .tour-next { --px: 18px; --pb: 18px; --r: 10px; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% + 2 * var(--px)); min-height: 48px; margin: 16px calc(-1 * var(--px)) calc(-1 * var(--pb)); padding: 0 var(--px); border: 0; border-radius: 0 0 var(--r) var(--r); background: none; color: var(--ink); font: 600 16px/1.2 var(--text); text-align: left; cursor: pointer; transition: background .2s, color .2s; }
+.et-live .tour-next { --px: 20px; --pb: 20px; --r: 12px; }
+.tour-next::before, .tour-next::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--rule); }
+.tour-next::after { height: 2px; background: var(--accent); transform: scaleX(var(--at)); transform-origin: left; }
+li.on > .tour-next:not(.first)::after { animation: tour-fill .7s .1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes tour-fill { from { transform: scaleX(calc(var(--at) * .6)); } }
+.tour-next small { margin-right: 9px; font-size: 13px; font-weight: 400; color: var(--ink-3); transition: color .2s; }
+.tour-next svg { flex: none; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s, transform .2s; }
+.tour-next:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 12%, transparent); } .tour-next:hover svg { transform: translateY(2px); }
+.tour-next:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+/* the first one is the invitation: solid, with the arrow moving */
+:is(.o3-live, .et-live) .tour-next.first { background: var(--accent); color: var(--paper); } .tour-next.first::before, .tour-next.first::after { display: none; }
+:is(.o3-live, .et-live) .tour-next.first:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 82%, white); }
+.tour-next.first svg { stroke: currentColor; animation: tour-bob 1.6s ease-in-out infinite; }
+@keyframes tour-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .tour-next svg, .tour-next::after { animation: none !important; } }
+@media screen and (max-width: 760px) { :is(.o3-live, .et-live) .tour-next { --px: 16px; --pb: 14px; margin-top: 12px; } .et-live .tour-next { --pb: 16px; } }
+@media print { .tour-next { display: none !important; } }
