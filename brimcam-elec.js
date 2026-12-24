@@ -516,6 +516,7 @@ async function start() {
   const prog = sec.querySelector(".et-prog b");
   let shown = 0, labelFor = -1;
 
+  let s = progress();
   const clock = new THREE.Clock();
   let t = 0;
   function frame() {
@@ -525,7 +526,7 @@ async function start() {
     t += dt;
 
     // Scroll -> eased step value: rest at each stop, glide between.
-    const s = progress();
+    s += (progress() - s) * (REDUCED ? 1 : 1 - Math.exp(-dt * 8));
     const i = Math.min(Math.floor(s), N - 2), f = s - i;
     const g = ease(clamp01((f - 0.28) / 0.44));
     const se = i + g;
@@ -533,8 +534,7 @@ async function start() {
     const A = CAM[i], B = CAM[i + 1];
     tgt.lx = lerp(A[0], B[0], g); tgt.ly = lerp(A[1], B[1], g); tgt.lz = lerp(A[2], B[2], g);
     tgt.az = lerp(A[3], B[3], g); tgt.el = lerp(A[4], B[4], g); tgt.d = lerp(A[5], B[5], g);
-    const k = REDUCED ? 1 : 1 - Math.exp(-dt * 5);
-    for (const key in cur) cur[key] += (tgt[key] - cur[key]) * k;
+    Object.assign(cur, tgt);
 
     const aspectFit = camera.aspect < 1 ? lerp(1.55, 1, clamp01((camera.aspect - 0.45) / 0.55)) : 1;
     pointer.sx += (pointer.x - pointer.sx) * (REDUCED ? 1 : 0.05);
