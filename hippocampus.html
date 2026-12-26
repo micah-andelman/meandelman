@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hippocampus, Micah Andelman</title>
-<meta name="description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer.">
+<meta name="description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and nothing is sent anywhere by default.">
 <link rel="canonical" href="https://meandelman.com/hippocampus">
 <meta property="og:url" content="https://meandelman.com/hippocampus">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Hippocampus, Micah Andelman">
-<meta property="og:description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and everything stays on your own computer.">
+<meta property="og:description" content="An open-source app that shows what Claude Code remembers about you and lets Claude search it. Every memory is a point on a 3D brain, Claude files new ones as it learns them, and nothing is sent anywhere by default.">
 <meta property="og:image" content="https://meandelman.com/og-hippocampus-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -81,10 +81,11 @@
       <dl class="specs">
         <div><dt>&lt;0.1</dt><dd>seconds to search 100,000 messages from 1,000 past sessions</dd></div>
         <div><dt>0</dt><dd>packages to install beyond Python itself: no dependencies, no build step, no account</dd></div>
-        <div><dt>889,109</dt><dd>words of my own memories and past sessions it searches, and counting</dd></div>
+        <div><dt>1.5</dt><dd>million words of my own memories and past sessions it searches, as of December 2026</dd></div>
       </dl>
       <p>Claude Code saves what it learns about you as small notes, then loads only a one-line index of them into each session. The folder fills up, and nothing shows you what is in it, what has gone out of date, or what Claude never loads at all. I wanted to see mine, so I built the tool to do it.</p>
-      <p>It does three jobs. It draws the folder so you can read it: as a brain, a timeline, a list you can filter by kind, section and date, and a page of totals, and any note can be edited, or a new one written, right there in the app. It gives Claude a search over the memories and every past session, so something decided three weeks ago can be found again. And it lets Claude save what it learns straight into the folder, with the index kept in step. A Skills page searches every skill and command Claude Code can use, a past session can be opened and read, and every finding in the health report has a button that settles it. Typing <code>/hippoignore</code> in a chat keeps that chat out of both the search and the memory.</p>
+      <p>It does three jobs. It draws the folder so you can read it, as a brain, a timeline, a list you can filter by kind, section and date, and an Insights page that shows how it has grown. Any note can be edited, put back to an earlier version, or written new, right there in the app. It gives Claude a search over the memories and the past sessions Claude Code still keeps (30 days by default), so something decided three weeks ago can be found again. And it lets Claude save what it learns straight into the folder, with the index kept in step. Typing <code>/hippoignore</code> in a chat keeps that chat out of the search and asks Claude to save nothing from it.</p>
+      <p>Three more pages look after the rest. Skills searches every skill and command Claude Code can use, Sessions says what each recent session did and lets you read it, and Health lists what is wrong with the folder, with a button beside each finding that settles it.</p>
       <p>The brain and screenshots on this page use the app's demo folder, a made-up grad student named Sam. My own memories stay on my laptop. You can try the same demo in your browser at <a href="https://hippocampus.meandelman.com/" target="_blank" rel="noopener">hippocampus.meandelman.com</a>, editing and adding notes included (changes stay in your own tab), and the code is at <a href="https://github.com/micah-andelman/hippocampus" target="_blank" rel="noopener">github.com/micah-andelman/hippocampus</a>.</p>
     </div>
 
@@ -103,7 +104,7 @@
           <li><span class="o3-n">03 / 07</span><h3>Lobes</h3><p>Claude Code's index file, MEMORY.md, is split into sections. Each section gets a lobe, so related memories sit together.</p></li>
           <li><span class="o3-n">04 / 07</span><h3>Memories</h3><p>Every disc is one memory file. These 34 are the demo folder: a made-up grad student named Sam, not me.</p></li>
           <li><span class="o3-n">05 / 07</span><h3>Links</h3><p>Memories point at each other, and each link is drawn as an arc. Here the tide pool logger is tied to ten others, so it is the note the rest lean on.</p></li>
-          <li><span class="o3-n">06 / 07</span><h3>Recall</h3><p>Claude gets the same folder as tools. A search runs over the memories and every past session, and what it finds comes back with the note it came from.</p></li>
+          <li><span class="o3-n">06 / 07</span><h3>Recall</h3><p>Claude gets the same folder as tools. A search runs over the memories and the past sessions Claude Code still keeps, and what it finds comes back with the note it came from.</p></li>
           <li><span class="o3-n">07 / 07</span><h3>Review</h3><p>A red ring marks a memory that may be out of date. The health report quotes the line that may no longer hold and asks whether it is still true, and lists memories that disagree, overlap or never get loaded.</p></li>
         </ol>
         <div class="o3-bar" aria-hidden="true"><span>Hippocampus</span><span>Surface</span><span>Lobes</span><span>Memories</span><span>Links</span><span>Recall</span><span>Review</span></div>
@@ -113,106 +114,107 @@
 
     <section class="bc-photos hp-app" id="hp-app" aria-labelledby="hp-app-t">
       <h2 id="hp-app-t">The app</h2>
-      <p>One memory open in the brain view. Its links to other memories are drawn as arcs, and the panel on the right shows the note as Claude wrote it. Pressing Edit, or double-clicking the note, turns the panel into a form for its title, description and text. Saving keeps the old version in a holding folder, and it refuses if the file changed on disk while you were typing, so it never overwrites an edit Claude made in the meantime. With a mouse, the pointer is a small glowing dot whose ring snaps around the memory under it and fires when you click.</p>
-      <figure class="bf-photo hp-shot"><a href="img/hippocampus/detail.jpg" target="_blank" rel="noopener" aria-label="Open the detail screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/detail-800.webp 800w, img/hippocampus/detail.webp 1456w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/hippocampus/detail.jpg" srcset="img/hippocampus/detail-800.jpg 800w, img/hippocampus/detail.jpg 1456w" sizes="(max-width: 760px) 100vw, 1100px" width="1456" height="825" decoding="async" alt="The Hippocampus app: a brain drawn in points of light with coloured discs for memories. One memory is selected, arcs run from it to the memories it links to, and a panel on the right shows its text."></picture></a></figure>
+      <p>One memory open in the brain view. Its links to other memories are drawn as arcs, and the panel on the right shows the note as Claude wrote it. Pressing Edit, or double-clicking the note, turns the panel into a form for its title, description and text. Saving keeps the old version, and History shows what changed and can put it back. If Claude changed the same note while you were typing, nothing is saved until you have seen both versions. With a mouse, the pointer is a small glowing dot whose ring snaps around the memory under it and fires when you click.</p>
+      <figure class="bf-photo hp-shot"><a href="img/hippocampus/detail-v2.jpg" target="_blank" rel="noopener" aria-label="Open the detail screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/detail-v2-800.webp 800w, img/hippocampus/detail-v2.webp 1456w" sizes="(max-width: 760px) 100vw, 1100px"><img src="img/hippocampus/detail-v2.jpg" srcset="img/hippocampus/detail-v2-800.jpg 800w, img/hippocampus/detail-v2.jpg 1456w" sizes="(max-width: 760px) 100vw, 1100px" width="1456" height="825" decoding="async" alt="The Hippocampus app: a brain drawn in points of light with coloured discs for memories. One memory is selected, arcs run from it to the memories it links to, and a panel on the right shows its text."></picture></a></figure>
     </section>
     <section class="bc-photos hp-views" id="hp-views" aria-labelledby="hp-views-t">
       <h2 id="hp-views-t">The other views</h2>
-      <p>The brain is the way in. The other pages show the same folder in the ways a brain is bad at: by date, by count, and by what needs attention.</p>
+      <p>The brain is the way in. The other pages show the same folder in the ways a brain is bad at: by date, by growth, by session, and by what needs attention.</p>
       <div class="hp-grid">
-        <figure class="bf-photo hp-shot"><a href="img/hippocampus/timeline.jpg" target="_blank" rel="noopener" aria-label="Open the timeline screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/timeline-800.webp 800w, img/hippocampus/timeline.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/timeline.jpg" srcset="img/hippocampus/timeline-800.jpg 800w, img/hippocampus/timeline.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The timeline view: one lane per section, with each memory placed by the latest date it mentions."></picture></a><figcaption><b>Timeline.</b> One lane per section, with each memory placed by the latest date it mentions. Scrolling widens it down to single days.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="img/hippocampus/insights.jpg" target="_blank" rel="noopener" aria-label="Open the insights screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/insights-800.webp 800w, img/hippocampus/insights.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/insights.jpg" srcset="img/hippocampus/insights-800.jpg 800w, img/hippocampus/insights.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The insights page: large totals, a band showing how the memories divide by section, and a grid of dots by section and kind."></picture></a><figcaption><b>Insights.</b> What the folder adds up to: totals, how the memories divide by section and kind, when each was last dated, and every link as an arc.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="img/hippocampus/inbox.jpg" target="_blank" rel="noopener" aria-label="Open the inbox screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/inbox-800.webp 800w, img/hippocampus/inbox.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/inbox.jpg" srcset="img/hippocampus/inbox-800.jpg 800w, img/hippocampus/inbox.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The inbox: a memory Claude has suggested, shown as it will read once saved, with buttons to approve or reject it."></picture></a><figcaption><b>Inbox (optional).</b> Memories normally go straight in. Turn the inbox on and each one waits here first, shown the way it will read once saved, to edit, approve or reject. A rejected one is moved to a holding folder, not deleted.</figcaption></figure>
-        <figure class="bf-photo hp-shot"><a href="img/hippocampus/health-v3.jpg" target="_blank" rel="noopener" aria-label="Open the health screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/health-v3-800.webp 800w, img/hippocampus/health-v3.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/health-v3.jpg" srcset="img/hippocampus/health-v3-800.jpg 800w, img/hippocampus/health-v3.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The health report, headed 8 things need you: two notes that disagree, and memories that may be out of date, each with the reason it was flagged, the line to check and the question to answer."></picture></a><figcaption><b>Health.</b> It opens with how many things need you. Each finding says what was found, why it was flagged and why it matters, then asks one question with the answers as buttons. What was checked and found fine is listed too.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/timeline-v2.jpg" target="_blank" rel="noopener" aria-label="Open the timeline screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/timeline-v2-800.webp 800w, img/hippocampus/timeline-v2.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/timeline-v2.jpg" srcset="img/hippocampus/timeline-v2-800.jpg 800w, img/hippocampus/timeline-v2.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The timeline view: one lane per section, with each memory placed by the latest date it mentions."></picture></a><figcaption><b>Timeline.</b> One lane per section, with each memory placed by the latest date it mentions. Scrolling widens it down to single days.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/insights-v2.jpg" target="_blank" rel="noopener" aria-label="Open the insights screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/insights-v2-800.webp 800w, img/hippocampus/insights-v2.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/insights-v2.jpg" srcset="img/hippocampus/insights-v2-800.jpg 800w, img/hippocampus/insights-v2.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The insights page: a stepped chart of the number of memories growing to 34 over five months, with counts of recent and out-of-date ones under it."></picture></a><figcaption><b>Insights.</b> How the memories have grown, how fresh each section is, and which notes the others lean on. Click any figure to see the memories behind it.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/sessions.jpg" target="_blank" rel="noopener" aria-label="Open the sessions screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/sessions-800.webp 800w, img/hippocampus/sessions.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/sessions.jpg" srcset="img/hippocampus/sessions-800.jpg 800w, img/hippocampus/sessions.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The sessions page: recent sessions by date, each with a title, its project and one sentence on what it did."></picture></a><figcaption><b>Sessions.</b> A line or two on what each session of the last 30 days did, written by the optional nightly read. Click one to read what was said.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/skills.jpg" target="_blank" rel="noopener" aria-label="Open the skills screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/skills-800.webp 800w, img/hippocampus/skills.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/skills.jpg" srcset="img/hippocampus/skills-800.jpg 800w, img/hippocampus/skills.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The skills page: a search box over 17 skills, then a list with where each one comes from and when it was last used."></picture></a><figcaption><b>Skills.</b> Say what you want to do and the best match comes first, from your own skills, plugins and Claude Code itself. It counts which ones you use, and suggests new ones from requests you keep repeating.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/inbox-v2.jpg" target="_blank" rel="noopener" aria-label="Open the inbox screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/inbox-v2-800.webp 800w, img/hippocampus/inbox-v2.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/inbox-v2.jpg" srcset="img/hippocampus/inbox-v2-800.jpg 800w, img/hippocampus/inbox-v2.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The inbox: two memories waiting, each shown as it will read once saved, with buttons to approve or reject it."></picture></a><figcaption><b>Inbox (optional).</b> Memories normally go straight in. Turn on asking first and each one waits here, shown the way it will read once saved, to edit, approve or reject. A rejected one is moved to a holding folder, not deleted.</figcaption></figure>
+        <figure class="bf-photo hp-shot"><a href="img/hippocampus/health-v4.jpg" target="_blank" rel="noopener" aria-label="Open the health screenshot at full size"><picture><source type="image/webp" srcset="img/hippocampus/health-v4-800.webp 800w, img/hippocampus/health-v4.webp 1456w" sizes="(max-width: 760px) 100vw, 640px"><img src="img/hippocampus/health-v4.jpg" srcset="img/hippocampus/health-v4-800.jpg 800w, img/hippocampus/health-v4.jpg 1456w" sizes="(max-width: 760px) 100vw, 640px" width="1456" height="825" loading="lazy" decoding="async" alt="The health report, headed 1 thing needs you: two notes that disagree, with a button to fix either one, then a folded list of older notes and a list of checks that passed."></picture></a><figcaption><b>Health.</b> It opens with how many things need you, and each finding has a button that settles it. Older notes that may still be true are folded away for when you feel like it, and what was checked and found fine is listed too.</figcaption></figure>
       </div>
     </section>
 
     <section class="bc-photos hp-install" id="hp-install" aria-labelledby="hp-install-t">
       <h2 id="hp-install-t">Installing it</h2>
-      <p>It is on PyPI, so one line installs it: <code>pipx install hippocampus-memory</code>, then <code>hippocampus setup</code>. For anyone who would rather not open a terminal, there is a second way: paste this into Claude Code (or the Code tab of the Claude desktop app) and it does the whole install, asking before each step. It looks first at what the computer already has, installs or upgrades one copy, and knows what to do when a step fails. If there is no Python, it asks once and installs that too.</p>
-      <pre class="hp-code"><button class="hp-copy" type="button" aria-label="Copy the install prompt">Copy prompt</button><code>Install Hippocampus on this computer for me, start to finish, or bring it up
-to date if it is already here. It is the hippocampus-memory package on PyPI
-(source: github.com/micah-andelman/hippocampus). Run every command yourself
-and never ask me to type in a terminal. Ask me only where this says to.
+      <p>It is on PyPI, so one line installs it: <code>pipx install hippocampus-memory</code>, then <code>hippocampus setup</code>. For anyone who would rather not open a terminal, there is a second way: paste this into Claude Code (or the Code tab of the Claude desktop app) and it does the whole install. It looks first at what the computer already has, says what it will change and waits for your yes, then installs or upgrades one copy, and knows what to do when a step fails. If there is no Python, it installs that too.</p>
+      <pre class="hp-code"><button class="hp-copy" type="button" aria-label="Copy the install prompt">Copy prompt</button><code>Install Hippocampus on this computer for me, or bring it up to date if it is
+already here. It is the hippocampus-memory package on PyPI (source:
+github.com/micah-andelman/hippocampus). Run the commands yourself; never ask
+me to type in a terminal.
 
-LOOK FIRST. Before changing anything, find out and tell me in a few lines:
+RULES
+- Start every command with "cd ~; ", so it runs in my home folder. The project
+  that is open may hold files that would run in place of the real programs,
+  and your shell may go back to it between commands.
+- No sudo, no administrator window, no changes to permission or security
+  settings, and do not delete my files. If a step needs one of these, stop and
+  tell me.
+- Keep one copy. Never add a second one another way.
+
+1. LOOK. Change nothing yet. Find out:
 - which system this is (macOS, Windows or Linux);
-- whether Hippocampus is already installed, how, and which version: try
-  "hippocampus --version" and "python3 -m hippocampus --version" (on Windows
-  "python -m hippocampus --version"), and look in "uv tool list" and
-  "pipx list". Compare with the newest version on PyPI;
-- whether its app is running now (does http://127.0.0.1:8377/api/ping answer);
-- which Python there is ("python3 --version", "python --version", on Windows
-  "py -3 --version"). It must be 3.10 or newer; the python3 that comes with
-  macOS is often 3.9, which is too old;
-- which of uv, pipx, Homebrew and winget are here (uv may be at ~/.local/bin/uv);
-- which Claude apps I have: the "claude" command, and the Claude desktop app.
+- whether Hippocampus is already here, how it was installed and which version:
+  "uv tool list", "pipx list" and "python3 -m pip show hippocampus-memory" (on
+  Windows, write "python" for "python3" here and below). The newest version is
+  at https://pypi.org/pypi/hippocampus-memory/json;
+- whether its app is running: does http://127.0.0.1:8377/api/ping answer?
+- which of uv (it may be at ~/.local/bin/uv), pipx, Homebrew and winget I have;
+- the Python version. It must be 3.10 or newer; the one that comes with macOS
+  is often too old.
 
-INSTALL OR UPGRADE. One copy only.
-- Already installed: upgrade it the way it was installed ("uv tool upgrade
-  hippocampus-memory", "pipx upgrade hippocampus-memory", or "python3 -m pip
-  install --user --upgrade hippocampus-memory"). Never add a second copy
-  another way. If its app was running, close it first (see IF SOMETHING GOES
-  WRONG).
-- Not installed, and uv is here or there is no Python 3.10 or newer: use uv,
-  which needs no password and brings its own Python. If uv is missing, ask me
-  once, "Hippocampus needs Python. OK to install it with uv?". When I say
-  yes: "brew install uv" if I have Homebrew, else
-  "curl -LsSf https://astral.sh/uv/install.sh | sh" on macOS or Linux, or
-  "winget install --id=astral-sh.uv -e" on Windows. A new uv is at
-  ~/.local/bin/uv until a new terminal opens, so call it by that path. Then
-  "uv tool install hippocampus-memory".
-- Not installed, Python 3.10 or newer, no uv: "pipx install
-  hippocampus-memory" if pipx is here, else "python3 -m pip install --user
+2. ASK ME ONCE. In a few lines, say what you found, the exact install command
+you will run, and that setup will then add: its search tools to Claude Code
+and the Claude desktop app (whichever I have), the /openhippo and /hippoignore
+commands, a search index of my past sessions in ~/.hippocampus, and an app
+icon. Wait for my yes.
+
+3. INSTALL. Use the first line that fits:
+- Already here: if the app is running, ask me to close its window and wait
+  until the address above stops answering (up to three minutes). Then upgrade
+  it the way it was installed: "uv tool upgrade hippocampus-memory", "pipx
+  upgrade hippocampus-memory", or "python3 -m pip install --user --upgrade
   hippocampus-memory".
+- uv is here: "uv tool install hippocampus-memory".
+- Python is new enough: "pipx install hippocampus-memory", or without pipx
+  "python3 -m pip install --user hippocampus-memory".
+- Otherwise install uv, which needs no password and brings its own Python, then
+  use the uv line: "brew install uv" if I have Homebrew, else "winget install
+  --id=astral-sh.uv -e" on Windows, or "curl -LsSf
+  https://astral.sh/uv/install.sh | sh" on macOS and Linux.
 
-CHECK WHAT RUNS. Find the command that runs the new copy and call it HIPPO:
-"hippocampus", or its full path (in the folder "uv tool dir --bin" prints, or
-~/.local/bin), or "python3 -m hippocampus". "HIPPO --version" must print the
-newest version on PyPI.
+4. CHECK. Find the full path of the new "hippocampus" program: in the folder
+"uv tool dir --bin" prints, in ~/.local/bin, or, after pip, in the list from
+"python3 -m pip show -f hippocampus-memory". Below, HIPPO means that full path.
+"HIPPO --version" must print the newest version.
 
-SET UP. Run "HIPPO setup --yes", then "HIPPO doctor". Read what both print.
-Fix what doctor reports and run it again; after two tries, stop and tell me
+5. SET UP. Run "HIPPO setup --yes", then "HIPPO doctor". Fix what doctor
+reports the way it says and run it again. After two tries, stop and tell me
 what is left.
 
-OPEN IT. On a Mac, "open ~/Applications/Hippocampus.app". Otherwise start
-"HIPPO ui --auto-exit" in the background. With no screen to open it on, give
-me the address instead.
+6. OPEN IT. On a Mac, "open ~/Applications/Hippocampus.app". Otherwise start
+"HIPPO ui --auto-exit" in the background. With no screen, start "HIPPO ui
+--no-open" in the background and give me the address it prints.
 
 IF SOMETHING GOES WRONG
-- "command not found" after installing: use the full path, or
-  "python3 -m hippocampus".
-- The version printed is old: an earlier copy is in front. Tell me where both
-  are, use the new one by its full path, and offer to remove the old one.
-- pip says "externally-managed-environment": use the uv way instead.
-- Windows says an Application Control policy blocked a file: install with
-  "python -m pip install --user hippocampus-memory" and use
-  "python -m hippocampus" as HIPPO.
-- I say no to uv, or the download is refused: tell me to install Python from
-  python.org, wait until I say it is done, then carry on.
-- No internet, or PyPI cannot be reached: stop and say so.
-- The app was running before an upgrade: it is still the old version. Close
-  its window, wait until http://127.0.0.1:8377/api/ping stops answering (up
-  to three minutes) or stop that process, then open it again.
-- Setup says the "claude" command was not found, yet you are Claude Code:
-  find your own claude program and run the "claude mcp add" line doctor
-  prints, with its full path.
-- Doctor says a tool is connected to a different copy: run "HIPPO setup
-  --yes" again with the new HIPPO.
-- Doctor says another server is already named hippocampus: leave it alone and
+- The version is old: another copy is in front. Tell me where both are.
+- pip says "externally-managed-environment": use uv.
+- Windows says an Application Control policy blocked a file: install with pip
+  if you have not, then let HIPPO mean: python -E -X utf8 "&lt;launch.py&gt;", with
+  the full path of hippocampus\launch.py from "python -m pip show -f
+  hippocampus-memory".
+- Setup cannot find the "claude" command, yet you are Claude Code: run the
+  "claude mcp add" line doctor prints, with your own program's full path.
+- Doctor says another program is already named hippocampus: leave it alone and
   tell me.
-- Anything else: show me the exact error and what you tried. Do not guess.
+- Anything else, or no internet: show me the exact error. Do not guess and do
+  not work around it.
 
-FINISH with a short summary, in this order:
+FINISH with a short summary:
 1. what you installed or upgraded, and the version;
-2. where the app is now (setup prints it) and that /openhippo opens it from
-   Claude Code;
+2. where the app is, and that /openhippo opens it from Claude Code;
 3. if setup said my memory is empty, the request it printed for me to paste
    into a Claude chat, word for word, in a box I can copy;
-4. last, if setup connected the Claude desktop app: that I should now quit it
-   completely (Cmd+Q on a Mac; from the tray too on Windows) and reopen it.
-   Say this last, because quitting may end this session.</code></pre>
-      <p>Setup finds the memory folder, connects the tools to Claude Code, indexes past sessions and puts the app on the desktop (on a Mac, in Applications). It also adds <code>/openhippo</code>, a command that opens the app from Claude Code. The same tools also work in the Claude desktop app and in ChatGPT's desktop app and Codex. Setup connects whichever of these you have and only asks when there is more than one, so for most people it is still one command and no questions. Without Claude Code, setup keeps the notes in a plain folder of their own. That folder starts empty, because what Claude's chat app remembers is kept by Claude, not on your computer, so setup ends with a short request to paste into a chat and Claude saves what it knows about you, one memory per topic.</p>
+4. last, because it may end this session: that I should close every Claude Code
+   session and start a new one, and quit the Claude desktop app completely
+   (Cmd+Q on a Mac, from the tray on Windows) and open it again. Until then the
+   old version keeps running.</code></pre>
+      <p>Setup finds the memory folder, connects the tools to Claude Code, indexes past sessions and puts the app on the desktop (on a Mac, in Applications). It also adds two commands to Claude Code: <code>/openhippo</code>, which opens the app, and <code>/hippoignore</code>. The same tools also work in the Claude desktop app and in ChatGPT's desktop app and Codex. Setup connects whichever of these you have and only asks when there is more than one, so for most people it is still one command and no questions. Without Claude Code, setup keeps the notes in a plain folder of their own. That folder starts empty, because what Claude's chat app remembers is kept by Claude, not on your computer, so setup ends with a short request to paste into a chat and Claude saves what it knows about you, one memory per topic.</p>
     </section>
 
     <div class="pluto-parts hp-parts" id="hp-parts" aria-label="What Hippocampus is made of">
@@ -220,14 +222,14 @@ FINISH with a short summary, in this order:
         <h3>Why it is useful</h3>
         <dl>
           <div><dt>You can see it</dt><dd>Claude Code's memory is a folder of text files most people never open. The app makes it something you can look over in a minute.</dd></div>
-          <div><dt>Claude can find it</dt><dd>Claude Code loads the first 200 lines of its index and cuts the rest off without a warning. Search reaches every memory and every old session.</dd></div>
-          <div><dt>You stay in charge</dt><dd>Type <code>/hippoignore</code> and a chat is left out of the search and saves nothing. Turn the inbox on to approve every memory first. The health report says what to fix.</dd></div>
+          <div><dt>Claude can find it</dt><dd>Claude Code loads the first 200 lines of its index and cuts the rest off without a warning. Search reaches every memory, and every past session Claude Code still keeps.</dd></div>
+          <div><dt>You stay in charge</dt><dd>Type <code>/hippoignore</code> and a chat is left out of the search, and Claude is asked to save nothing from it. Turn the inbox on to approve every memory first. The health report says what to fix.</dd></div>
         </dl>
       </div>
       <div class="pp-col">
         <h3>Ground rules</h3>
         <dl>
-          <div><dt>Local only</dt><dd>Nothing is sent by default. The page only talks to the app on your own machine, and requests from other websites are refused. Two options send text out, and both are off until you turn them on: remote mode, and a nightly read that uses your own Claude account.</dd></div>
+          <div><dt>Local only</dt><dd>Nothing is sent by default. The page only talks to the app on your own machine, and the app answers only the window it opened. Two options send text out, and both are off until you turn them on: remote mode, and a nightly read that uses your own Claude account.</dd></div>
           <div><dt>Python and nothing else</dt><dd>No packages, no build step, no account. The one library it draws with, three.js, ships inside it.</dd></div>
           <div><dt>Deletes only when you say so</dt><dd>Rejected and replaced memories are moved to holding folders. A memory is removed for good only when you press Delete, check what will go, and confirm. Claude's tools cannot delete.</dd></div>
           <div><dt>Nothing in the background</dt><dd>No hooks and no process left running. Claude saves through the tools while you work with it.</dd></div>
@@ -248,13 +250,13 @@ FINISH with a short summary, in this order:
         <h4>Commands you type</h4>
         <dl>
           <div><dt>/openhippo</dt><dd>Opens the app's window from Claude Code.</dd></div>
-          <div><dt>/hippoignore</dt><dd>The whole chat, before and after it, stays out of the search index, and nothing from it is saved. Claude never runs it for you.</dd></div>
+          <div><dt>/hippoignore</dt><dd>The whole chat, before and after it, stays out of the search index, and Claude is asked to save nothing from it. Claude never runs it for you.</dd></div>
         </dl>
         <h4>Setting up and staying safe</h4>
         <dl>
           <div><dt>Setup and doctor</dt><dd>One command connects everything, to Claude Code, the Claude desktop app, ChatGPT or all three, and says what each step will change. Another checks every part and says how to fix what is broken.</dd></div>
           <div><dt>Stored text is not instructions</dt><dd>Everything the tools return is marked as text to read, not obey, so an old session cannot quietly give Claude orders.</dd></div>
-          <div class="wide"><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes (never past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. They can read, search and save, following the same inbox setting.</dd></div>
+          <div class="wide"><dt>Remote mode (optional)</dt><dd>Only for Claude Duet and claude.ai, which run in the cloud and cannot reach your computer. If you choose it, your memory notes and their health report (never the text of past sessions) go to a small server on your own Cloudflare account, behind a passphrase, and Claude connects to it as a custom connector. A note that looks as if it holds a password or key is held back. They can read, search and save, following the same inbox setting.</dd></div>
           <div class="wide"><dt>Tested</dt><dd>The tests run on Windows, macOS and Linux on every push. On a made-up history of 1,000 sessions holding 100,000 messages, a search took under a tenth of a second. In a second test, on the demo data, a fresh Claude session answered 9 of 12 questions whose answers existed only in old conversations, and none without the tools.</dd></div>
         </dl>
       </div>
